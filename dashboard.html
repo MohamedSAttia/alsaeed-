@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحتي — منصة السعيد PMP®</title>
+<style>
+:root{--navy:#122b45;--navy2:#0b1d31;--blue:#2f6fb2;--blue2:#4a90d9;--gold:#c9a13b;--gold2:#e2bf67;--ink:#1c2733;--mut:#7a8896;--line:#dbe4ec;--bg:#eef2f6;--ok:#1e8e4e;--bad:#b3261e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;min-height:100vh}
+button{font-family:inherit;cursor:pointer}
+.bar{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:12px 22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar .logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);font-weight:bold;font-size:21px;display:flex;align-items:center;justify-content:center}
+.bar h1{font-size:16px}
+.bar .sub{font-size:11px;opacity:.75}
+.bar .spacer{flex:1}
+.sbtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;padding:8px 15px;font-size:12.5px;text-decoration:none;display:inline-block}
+.sbtn:hover{background:rgba(255,255,255,.22)}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 18px 70px}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#1b3a5b 60%,#24507c 100%);border-radius:20px;color:#fff;padding:30px 30px;box-shadow:0 12px 36px rgba(12,30,52,.3);margin-bottom:22px}
+.hero h2{font-size:21px;margin-bottom:8px}
+.hero p{font-size:13.5px;line-height:2.1;opacity:.92;max-width:760px}
+.big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-bottom:24px}
+.big{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:24px;transition:.25s;display:flex;flex-direction:column;box-shadow:0 4px 16px rgba(15,35,60,.06)}
+.big:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(15,35,60,.14);border-color:var(--blue2)}
+.big .ic{font-size:32px;margin-bottom:10px}
+.big h3{font-size:16px;color:var(--navy);margin-bottom:8px}
+.big p{font-size:12.5px;color:var(--mut);line-height:1.95;flex:1;margin-bottom:16px}
+.big a{display:block;text-align:center;text-decoration:none;background:linear-gradient(135deg,var(--navy),#1b3a5b);color:#fff;border-radius:12px;padding:12px;font-size:14px;transition:.2s}
+.big a:hover{background:linear-gradient(135deg,var(--blue),var(--blue2))}
+.big.gold{background:linear-gradient(135deg,#fdf9ef,#fff);border:1.5px solid var(--gold)}
+.big.gold a{background:linear-gradient(135deg,var(--gold),#b08a2e)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:20px;box-shadow:0 4px 16px rgba(15,35,60,.06)}
+.card h2{font-size:16px;color:var(--navy);margin-bottom:14px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.ccard{border:1.5px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.ccard .ic{font-size:24px}
+.ccard b{font-size:13.5px;line-height:1.7}
+.ccard .d{font-size:11.5px;color:var(--mut);flex:1;line-height:1.8}
+.pill{border-radius:14px;padding:3px 11px;font-size:11px;font-weight:bold;display:inline-block}
+.p-ok{background:#e8f6ee;color:var(--ok)}.p-soon{background:#eef4fa;color:var(--blue)}
+.ccard button{border:none;border-radius:11px;padding:10px;font-size:12.5px;background:linear-gradient(135deg,var(--gold),#b08a2e);color:#fff}
+.ccard button[disabled]{background:#e7edf3;color:var(--mut);cursor:default}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{background:#f2f6fa;color:var(--navy);padding:9px 10px;text-align:start}
+td{border-bottom:1px solid var(--line);padding:9px 10px}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:26px;text-align:center;color:var(--mut);font-size:13px}
+.foot{text-align:center;font-size:12px;color:var(--mut);line-height:2.2;margin-top:26px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.step{background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:12px;text-align:center;font-size:12px;line-height:1.9}
+.step .n{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;font-size:12px}
+.step.on{border-color:var(--gold);background:#fdf9ef}
+.step.on .n{background:var(--gold)}
+.statrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{border:1.5px solid var(--line);border-radius:13px;padding:13px;text-align:center}
+.stat .v{font-size:23px;font-weight:bold;color:var(--navy)}
+.stat .l{font-size:11px;color:var(--mut);margin-top:3px;line-height:1.7}
+.pbig{height:13px;background:#e7edf3;border-radius:12px;overflow:hidden;margin-top:8px}
+.pbig .f{height:100%;border-radius:12px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .6s}
+@media(max-width:640px){.wrap{padding:16px 12px 60px}.hero{padding:20px}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="logo">س</div>
+  <div><h1>منصة السعيد — لوحة المتدرب</h1><div class="sub">PMBOK® 8 • ECO يوليو 2026 • Al Saeed ETC</div></div>
+  <span class="spacer"></span>
+  <a class="sbtn" href="study.html">📚 المواد الدراسية</a>
+  <a class="sbtn" href="index.html">🏠 الرئيسية</a>
+  <a class="sbtn" href="https://al-ltc.com" target="_blank">🏫 باقي الدورات</a>
+</div>
+
+<div id="accBar" style="display:none;background:#e8f6ee;border-bottom:1.5px solid #bfe4cc;padding:10px 22px;font-size:12.5px;color:#14602f;align-items:center;gap:10px;flex-wrap:wrap"></div>
+<div class="wrap">
+  <div class="hero">
+    <h2>أهلًا بك 👋 — رحلتك نحو PMP®‎ تبدأ من هنا</h2>
+    <p>ادرس أولًا من <b>المواد الدراسية المفصّلة</b> المرتبة على فصول المنهج ومجالات الاختبار الثلاثة، ثم اختبر نفسك في <b>منصة المحاكاة</b> بتوقيت الاختبار الرسمي (240 دقيقة / 185 سؤالًا) وكل أنماط الأسئلة الجديدة — وراجع أداءك بتقرير بنمط PMI.</p>
+  </div>
+
+  <div class="card" id="progressCard">
+    <h2>📊 تقدمي في رحلة PMP®‎</h2>
+    <div class="steps" id="dashSteps"></div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:14px"><span>📖 تقدم قراءة المواد الدراسية</span><b id="readTxt" style="color:var(--navy)">0%</b></div>
+    <div class="pbig"><div class="f" id="readFill" style="width:0%"></div></div>
+    <div class="statrow" id="statRow"></div>
+  </div>
+
+  <div class="big3">
+    <div class="big">
+      <div class="ic">📚</div><h3>المواد الدراسية</h3>
+      <p>شرح مفصّل بالعربية والإنجليزية وفق PMBOK®‎ الإصدار الثامن وECO يوليو 2026: إطار العمل، الرشيق، التنبؤي، المختلط، والمجالات الثلاثة — مع «نقاط الاختبار» المركزة والصيغ الحسابية والمقارنات.</p>
+      <a href="study.html">📖 ابدأ الدراسة</a>
+    </div>
+    <div class="big gold">
+      <div class="ic">🎯</div><h3>محاكاة اختبار PMP®‎</h3>
+      <p>198 سؤال سيناريوهات بمستوى الاختبار الفعلي — اختيار متعدد، إجابات متعددة، سحب وإفلات، قوائم منسدلة، نقر على المخططات، ورسوم بيانية. وضع تدريبي بشرح فوري ووضع محاكاة حقيقي.</p>
+      <a href="exam.html?course=pmp">🚀 دخول المحاكاة</a>
+    </div>
+    <div class="big">
+      <div class="ic">🏅</div><h3>الملخص الذهبي</h3>
+      <p>مرجع سريع مركّز يربط مهام ECO الحرفية بأقسام PMBOK®‎ 8 — للمراجعة النهائية قبل الاختبار وترسيخ أهم النقاط في كل مجال.</p>
+      <a href="summary.html">⚡ فتح الملخص</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎓 كتالوج منصات المحاكاة</h2>
+    <div class="cgrid" id="courseGrid"></div>
+  </div>
+
+  <div class="card">
+    <h2>🎖️ شهاداتي</h2>
+    <p style="font-size:12.5px;color:var(--mut);margin-bottom:14px">شهاداتك تُفتح تلقائيًا باكتمال شروطها وتُحمَّل بصيغة صورة باسمك — شهادة الحضور بإتمام قراءة المنهج 100%، وشهادة الاجتياز بالنجاح في المحاكاة الكاملة (70%+).</p>
+    <div id="certGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px"></div>
+  </div>
+
+  <div class="card">
+    <h2>📊 سجل محاولاتي (على هذا الجهاز)</h2>
+    <div id="resWrap"></div>
+  </div>
+
+  <div class="foot">إعداد وتصميم وبرمجة © د. محمد عطية — Al Saeed ETC — جميع الحقوق محفوظة • <b style="color:#1e8e4e">✅ الإصدار 4.0 — بناء 2026-07-05</b><br>
+  للتواصل: <b style="direction:ltr;display:inline-block">+966 54 437 5447</b> • <a href="https://wa.me/966544375447" style="color:var(--blue)">al-ltc.com</a></div>
+</div>
+
+<script>
+/* الوضع المزدوج: ثابتة كضيف + شريط حساب تلقائي عند الاتصال بقاعدة البيانات */
+(async()=>{
+  try{
+    const c=new AbortController();setTimeout(()=>c.abort(),2500);
+    const r=await fetch('/api/app?action=boot',{signal:c.signal});
+    const d=await r.json();
+    if(!d||!d.ok)return;
+    const bar=document.getElementById('accBar');
+    if(d.me){
+      const st=d.me.status==='active'?'<b style="color:#14602f">✅ مفعّل</b>':d.me.status==='pending'?'<b style="color:#a07f24">⏳ بانتظار التفعيل — أبلغ بالسداد واتساب</b>':'<b style="color:#b3261e">⛔ موقوف</b>';
+      bar.innerHTML='🟢 <b>وضع الحسابات المتكامل</b> — مرحبًا '+(d.me.name||d.me.email)+' • الحالة: '+st
+        +(d.me.role==='admin'?' <a href="admin.html" style="background:#122b45;color:#fff;border-radius:9px;padding:6px 14px;text-decoration:none;font-weight:bold">⚙️ لوحة التحكم</a>':'')
+        +' <a onclick="fetch(\'/api/app?action=logout\',{method:\'POST\'}).then(()=>location.href=\'auth.html\')" style="cursor:pointer;color:#b3261e;font-weight:bold;text-decoration:none">🚪 خروج</a>';
+      if(d.me.name)try{localStorage.setItem('saeed_name',d.me.name);}catch(e){}
+    } else {
+      bar.innerHTML='🟢 <b>قاعدة البيانات متصلة</b> — <a href="auth.html" style="color:#14602f;font-weight:bold">سجّل دخولك أو أنشئ حسابك للوضع المتكامل ←</a>';
+    }
+    bar.style.display='flex';
+  }catch(e){/* وضع الضيف — لا شيء */}
+})();
+
+/* الوضع الضيف: صفحة ثابتة بالكامل — لا نداءات API إطلاقًا */
+const COURSES=[
+ {code:'pmp', icon:'🏆', name:'محاكاة PMP®‎ — ECO 2026', d:'198 سؤالًا موائمًا لـ PMBOK®‎ 8 وECO يوليو 2026 بكل أنماط الأسئلة الجديدة.', active:true},
+ {code:'rmp', icon:'🛡️', name:'PMI-RMP®‎ — إدارة مخاطر المشاريع', d:'442 سؤالًا أصليًا + محتوى تدريبي كامل للمجالات الخمسة + نظام محاكاة تطبيقية RMS.', active:true, exam:'exam-rmp.html', study:'study-rmp.html', sim:'sim-rmp.html'},
+ {code:'pba', icon:'📊', name:'PMI-PBA®‎ — تحليل الأعمال الاحترافي', d:'محاكي بأسلوب تقارير PMI + محتوى المجالات الخمسة — بنك مبدئي يتوسع تباعًا.', active:true, exam:'exam-pba.html', study:'study-pba.html'},
+ {code:'acp', icon:'🔄', name:'محاكاة PMI-ACP®‎ — الرشاقة', d:'الممارسات الرشيقة المتقدمة عبر الأطر المتعددة.', active:false},
+ {code:'grcp',icon:'⚖️', name:'GRCP™‎ — الحوكمة والمخاطر والامتثال', d:'منهج LAPR بتقرير قدرات مختلف + النظام التطبيقي itGRC + محتوى تدريبي.', active:true, exam:'exam-grcp.html', study:'study-grcp.html', sim:'sim-grcp.html'},
+ {code:'p3o', icon:'🏛️', name:'محاكاة P3O®‎ — مكاتب المحافظ والبرامج والمشاريع', d:'تصميم وتشغيل مكاتب إدارة المشاريع.', active:false},
+ {code:'cphm',icon:'🏥', name:'محاكاة CPHM — إدارة المرافق الصحية', d:'إدارة المنشآت الصحية والجودة والاعتماد.', active:false},
+ {code:'lss', icon:'📊', name:'محاكاة Lean Six Sigma', d:'التحسين المستمر ومنهجية DMAIC.', active:false},
+ {code:'comp',icon:'📋', name:'محاكاة الامتثال Compliance', d:'الامتثال التنظيمي وإدارة الرقابة.', active:false}
+];
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+document.getElementById('courseGrid').innerHTML=COURSES.map(c=>
+ '<div class="ccard"><div class="ic">'+c.icon+'</div><b>'+esc(c.name)+'</b><div class="d">'+esc(c.d)+'</div>'
+ +'<div>'+(c.active?'<span class="pill p-ok">✅ متاح الآن</span>':'<span class="pill p-soon">🔜 قريبًا</span>')+'</div>'
+ +(c.active?('<button onclick="location.href=\''+(c.exam||('exam.html?course='+c.code))+'\'">🚀 دخول المحاكاة</button>'+(c.study?'<button style="background:#2f6fb2" onclick="location.href=\''+c.study+'\'">📚 المحتوى التدريبي</button>':'')+(c.sim?'<button style="background:#c9a13b;color:#1c2733" onclick="location.href=\''+c.sim+'\'">🧪 المحاكاة التطبيقية</button>':'')):'<button disabled>قريبًا</button>')
+ +'</div>').join('');
+
+/* ===== ملخص التقدم: القراءة (من study.html) + الاختبارات ===== */
+(function(){
+  let prog={};try{prog=JSON.parse(localStorage.getItem('saeed_study_progress')||'{}');}catch(e){}
+  const total=+(localStorage.getItem('saeed_study_total')||20)||20;
+  const done=Object.keys(prog).length;
+  const readPct=Math.min(100,Math.round(done/total*100));
+  document.getElementById('readTxt').textContent=done+'/'+total+' موضوعًا — '+readPct+'%';
+  document.getElementById('readFill').style.width=readPct+'%';
+  let h=[];try{h=JSON.parse(localStorage.getItem('saeed_guest_results')||'[]');}catch(e){}
+  const attempts=h.length, solved=h.reduce((a,x)=>a+(+x.total||0),0);
+  const avg=attempts?Math.round(h.reduce((a,x)=>a+(+x.pct||0),0)/attempts):0;
+  const best=attempts?Math.max(...h.map(x=>+x.pct||0)):0;
+  const fullSim=h.some(x=>+x.ch===0);
+  const ready=Math.round(readPct*0.5+(attempts?avg:0)*0.5);
+  document.getElementById('statRow').innerHTML=
+    '<div class="stat"><div class="v">'+attempts+'</div><div class="l">محاولة اختبار</div></div>'
+   +'<div class="stat"><div class="v">'+solved+'</div><div class="l">سؤالًا تم حله</div></div>'
+   +'<div class="stat"><div class="v" style="color:'+(avg>=70?'var(--ok)':'var(--bad)')+'">'+(attempts?avg+'%':'—')+'</div><div class="l">متوسط النتائج</div></div>'
+   +'<div class="stat"><div class="v">'+(attempts?best+'%':'—')+'</div><div class="l">أفضل نتيجة</div></div>'
+   +'<div class="stat"><div class="v" style="color:'+(ready>=75?'var(--ok)':ready>=50?'var(--gold)':'var(--bad)')+'">'+ready+'%</div><div class="l">مؤشر الجاهزية</div></div>';
+  const steps=[
+    {t:'ادرس المواد',on:done>0},{t:'تدرب بالفصول',on:attempts>0},
+    {t:'محاكاة كاملة 185',on:fullSim},{t:'راجع نقاط ضعفك',on:attempts>=2}];
+  document.getElementById('dashSteps').innerHTML=steps.map((s,i)=>'<div class="step'+(s.on?' on':'')+'"><div class="n">'+(s.on?'✓':(i+1))+'</div>'+s.t+'</div>').join('');
+})();
+
+
+/* ===== الشهادات ===== */
+function drawCert(o){
+  const W=1600,H=1131;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const g=cv.getContext('2d');
+  const pass=o.type==='pass';
+  /* خلفية عاجية بتدرج ناعم */
+  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#fffdf7');bg.addColorStop(1,'#f7f3e8');
+  g.fillStyle=bg;g.fillRect(0,0,W,H);
+  /* إطار خارجي كحلي + داخلي ذهبي مزدوج */
+  g.strokeStyle='#122b45';g.lineWidth=14;g.strokeRect(28,28,W-56,H-56);
+  g.strokeStyle='#c9a13b';g.lineWidth=3;g.strokeRect(52,52,W-104,H-104);
+  g.strokeStyle='#e2bf67';g.lineWidth=1.2;g.strokeRect(62,62,W-124,H-124);
+  /* زخارف الزوايا */
+  g.strokeStyle='#c9a13b';g.lineWidth=2.5;
+  [[80,80,1,1],[W-80,80,-1,1],[80,H-80,1,-1],[W-80,H-80,-1,-1]].forEach(([x,y,dx,dy])=>{
+    g.beginPath();g.moveTo(x+dx*70,y);g.lineTo(x,y);g.lineTo(x,y+dy*70);g.stroke();
+    g.beginPath();g.arc(x+dx*18,y+dy*18,7,0,7);g.stroke();
+  });
+  /* ترويسة */
+  g.textAlign='center';
+  g.fillStyle='#122b45';g.font='bold 42px Georgia,Tahoma';
+  g.fillText('AL SAEED  •  EDUCATION & TRAINING',W/2,128);
+  g.fillStyle='#c9a13b';g.font='24px Tahoma';
+  g.fillText('منصة السعيد للتعليم والتدريب والاستشارات — PMI-ATP Aligned Programs',W/2,166);
+  g.strokeStyle='#c9a13b';g.lineWidth=1.5;
+  g.beginPath();g.moveTo(W/2-260,186);g.lineTo(W/2+260,186);g.stroke();
+  /* العنوان */
+  g.fillStyle='#122b45';g.font='bold 62px Tahoma';
+  g.fillText(pass?'شهادة اجتياز اختبار المحاكاة':'شهادة حضور برنامج تدريبي',W/2,300);
+  g.fillStyle='#8a94a0';g.font='italic 28px Georgia,Tahoma';
+  g.fillText(pass?'Certificate of Simulation Exam Achievement':'Certificate of Professional Training Attendance',W/2,344);
+  /* النص */
+  g.fillStyle='#3b4045';g.font='27px Tahoma';
+  g.fillText('تشهد إدارة المنصة بأن',W/2,428);
+  /* الاسم بخط فخم وخط سفلي مزدوج */
+  g.fillStyle='#122b45';g.font='bold 76px Georgia,Tahoma';
+  g.fillText(o.name||'—',W/2,522);
+  g.strokeStyle='#c9a13b';g.lineWidth=2.5;
+  g.beginPath();g.moveTo(W/2-360,548);g.lineTo(W/2+360,548);g.stroke();
+  g.strokeStyle='#e2bf67';g.lineWidth=1;
+  g.beginPath();g.moveTo(W/2-300,558);g.lineTo(W/2+300,558);g.stroke();
+  g.fillStyle='#3b4045';g.font='26px Tahoma';
+  if(pass){
+    g.fillText('قد اجتاز بنجاح اختبار المحاكاة الكامل لبرنامج التحضير لشهادة إدارة المشاريع الاحترافية \u200EPMP\u00AE',W/2,624);
+    g.fillText('وفق منهج \u200EPMBOK\u00AE Guide الإصدار الثامن ومخطط محتوى الاختبار ECO — يوليو 2026',W/2,668);
+    g.fillStyle='#14602f';g.font='bold 44px Tahoma';
+    g.fillText('النتيجة: '+o.pct+'%  —  '+(o.pct>=85?'بتقدير امتياز':o.pct>=75?'بتقدير جيد جدًا':'ناجح'),W/2,742);
+  } else {
+    g.fillText('قد أتم بنجاح حضور البرنامج التدريبي للتحضير لشهادة إدارة المشاريع الاحترافية \u200EPMP\u00AE',W/2,624);
+    g.fillText('بواقع 35 ساعة تدريبية معتمدة وفق \u200EPMBOK\u00AE 8 وECO يوليو 2026 — مواد ومحاكاة كاملة',W/2,668);
+    g.fillStyle='#14602f';g.font='bold 38px Tahoma';
+    g.fillText('أتم قراءة موضوعات المنهج كاملة بنسبة 100%',W/2,742);
+  }
+  /* الختم الذهبي بشريطة */
+  const sx=W/2, sy=908;
+  g.save();
+  /* الشريطتان */
+  g.fillStyle='#b3261e';
+  g.beginPath();g.moveTo(sx-26,sy+38);g.lineTo(sx-58,sy+128);g.lineTo(sx-30,sy+112);g.lineTo(sx-14,sy+138);g.lineTo(sx-4,sy+52);g.closePath();g.fill();
+  g.beginPath();g.moveTo(sx+26,sy+38);g.lineTo(sx+58,sy+128);g.lineTo(sx+30,sy+112);g.lineTo(sx+14,sy+138);g.lineTo(sx+4,sy+52);g.closePath();g.fill();
+  /* القرص المسنن */
+  g.fillStyle='#c9a13b';
+  g.beginPath();
+  for(let i=0;i<28;i++){const a1=i/28*Math.PI*2,a2=(i+0.5)/28*Math.PI*2;
+    g.lineTo(sx+Math.cos(a1)*66,sy+Math.sin(a1)*66);
+    g.lineTo(sx+Math.cos(a2)*58,sy+Math.sin(a2)*58);}
+  g.closePath();g.fill();
+  g.fillStyle='#e2bf67';g.beginPath();g.arc(sx,sy,52,0,7);g.fill();
+  g.fillStyle='#c9a13b';g.beginPath();g.arc(sx,sy,44,0,7);g.fill();
+  g.fillStyle='#122b45';g.font='bold 40px Tahoma';g.fillText('س',sx,sy+14);
+  g.fillStyle='#122b45';g.font='bold 12px Tahoma';
+  g.fillText('AL SAEED ETC',sx,sy+32);
+  g.restore();
+  /* رقم وتاريخ */
+  g.fillStyle='#8a94a0';g.font='22px Tahoma';g.textAlign='center';
+  g.fillText('حُررت في '+o.date+'   •   رقم الشهادة: '+o.id+'   •   للتحقق: al-ltc.com',W/2,1040);
+  /* التوقيعان */
+  g.strokeStyle='#8a94a0';g.lineWidth=1.2;
+  g.beginPath();g.moveTo(190,950);g.lineTo(520,950);g.stroke();
+  g.beginPath();g.moveTo(W-520,950);g.lineTo(W-190,950);g.stroke();
+  g.fillStyle='#122b45';g.font='bold 27px Georgia,Tahoma';
+  g.fillText('د. محمد عطية',355,990);
+  g.fillText('Al Saeed ETC',W-355,990);
+  g.fillStyle='#8a94a0';g.font='20px Tahoma';
+  g.fillText('المدرب المعتمد PMI-ATP',355,1018);
+  g.fillText('+966 54 437 5447',W-355,1018);
+  return cv;
+}
+function dlCert(type,name,pct){
+  const id='ASE-'+new Date().getFullYear()+'-'+String(Math.floor(Math.random()*90000)+10000);
+  const date=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
+  const cv=drawCert({type,name,pct,date,id});
+  const a=document.createElement('a');
+  a.download=(type==='pass'?'Exam-Pass-Certificate':'Attendance-Certificate')+'-'+(name||'trainee').replace(/\s+/g,'-')+'.png';
+  a.href=cv.toDataURL('image/png');a.click();
+}
+(function renderCerts(){
+  const g=document.getElementById('certGrid');if(!g)return;
+  const name=localStorage.getItem('saeed_name')||'';
+  let prog={};try{prog=JSON.parse(localStorage.getItem('saeed_study_progress')||'{}');}catch(e){}
+  const total=+(localStorage.getItem('saeed_study_total')||20)||20;
+  const readDone=Object.keys(prog).length>=total;
+  let h2=[];try{h2=JSON.parse(localStorage.getItem('saeed_guest_results')||'[]');}catch(e){}
+  const fulls=h2.filter(x=>+x.ch===0&&+x.pct>=70);
+  const best=fulls.length?Math.max(...fulls.map(x=>+x.pct||0)):0;
+  const bestName=fulls.length?(fulls.find(x=>+x.pct===best)||{}).name||name:name;
+  const box=(icon,title,cond,desc,btn)=>'<div style="border:1.5px solid '+(cond?'var(--gold)':'var(--line)')+';border-radius:14px;padding:18px;'+(cond?'background:linear-gradient(135deg,#fdf9ef,#fff)':'opacity:.75')+'">'
+    +'<div style="font-size:26px">'+icon+'</div><b style="font-size:13.5px;display:block;margin:6px 0">'+title+'</b>'
+    +'<div style="font-size:11.5px;color:var(--mut);line-height:1.9;margin-bottom:10px">'+desc+'</div>'+btn+'</div>';
+  g.innerHTML=
+    box('🎓','شهادة حضور الدورة التدريبية',readDone,
+      readDone?'مبروك! أكملت قراءة المنهج كاملًا (100%)':'أكمل قراءة كل موضوعات المواد الدراسية (حاليًا '+Math.min(100,Math.round(Object.keys(prog).length/total*100))+'%)',
+      readDone?'<button class="mini" style="background:linear-gradient(135deg,var(--gold),#b08a2e);color:#fff;border:none;border-radius:10px;padding:10px 16px;cursor:pointer;font-family:inherit;font-weight:bold" onclick="dlCert(\'attend\',\''+(name||'').replace(/'/g,'')+'\',0)">⬇️ تحميل الشهادة</button>':'<span style="font-size:11px;color:var(--mut)">🔒 تُفتح باكتمال القراءة</span>')
+   +box('🏅','شهادة اجتياز اختبار المحاكاة',fulls.length>0,
+      fulls.length?'مبروك! اجتزت المحاكاة الكاملة — أفضل نتيجة '+best+'%':'انجح في المحاكاة الكاملة (185 سؤالًا) بنسبة 70% فأكثر',
+      fulls.length?'<button class="mini" style="background:linear-gradient(135deg,var(--gold),#b08a2e);color:#fff;border:none;border-radius:10px;padding:10px 16px;cursor:pointer;font-family:inherit;font-weight:bold" onclick="dlCert(\'pass\',\''+(bestName||'').replace(/'/g,'')+'\','+best+')">⬇️ تحميل الشهادة</button>':'<span style="font-size:11px;color:var(--mut)">🔒 تُفتح بالاجتياز</span>');
+})();
+
+/* سجل المحاولات المحلي (يكتبه exam.html بعد كل اختبار) */
+const CHR={0:'المحاكاة الكاملة',1:'إطار العمل',2:'النهج الرشيق',3:'النهج التنبؤي',4:'النهج المختلط'};
+let hist=[];try{hist=JSON.parse(localStorage.getItem('saeed_guest_results')||'[]');}catch(e){}
+document.getElementById('resWrap').innerHTML = hist.length
+ ? '<div style="overflow-x:auto"><table><thead><tr><th>التاريخ</th><th>الاسم</th><th>الاختبار</th><th>الوضع</th><th>النتيجة</th><th>%</th></tr></thead><tbody>'
+   +hist.map(x=>'<tr><td style="white-space:nowrap;font-size:12px">'+String(x.created).slice(0,10)+'</td><td>'+esc(x.name||'')+'</td>'
+   +'<td>'+(CHR[x.ch]||x.ch)+'</td><td>'+(x.mode==='e'?'محاكاة':'تدريبي')+'</td><td>'+x.score+'/'+x.total+'</td>'
+   +'<td><b style="color:'+(x.pct>=70?'var(--ok)':'var(--bad)')+'">'+x.pct+'%</b></td></tr>').join('')+'</tbody></table></div>'
+ : '<div class="empty">لم تُسجَّل محاولات على هذا الجهاز بعد — ابدأ أول محاكاة لك 💪</div>';
+</script>
+<a style="position:fixed;bottom:20px;inset-inline-start:20px;width:54px;height:54px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;z-index:70;box-shadow:0 8px 24px rgba(37,211,102,.45);text-decoration:none" href="https://wa.me/966544375447" target="_blank" title="تواصل مع د. محمد عطية">💬</a>
+</body>
+</html>

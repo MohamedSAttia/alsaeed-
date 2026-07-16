@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة السعيد — التدريب والتعليم والاستشارات والذكاء الاصطناعي | Al Saeed ETC</title>
+<meta name="description" content="منصة السعيد بقيادة د. محمد عطية: باقات تدريب معتمدة PMP® RMP® PBA®، منصة تعليم إلكتروني متكاملة، استشارات إدارية، وحلول ذكاء اصطناعي.">
+<style>
+:root{--navy:#122b45;--navy2:#0b1d31;--blue:#2f6fb2;--blue2:#4a90d9;--gold:#c9a13b;--gold2:#e2bf67;
+--ink:#1c2733;--mut:#7a8896;--line:#dbe4ec;--bg:#f4f6f9;--ok:#1e8e4e;--bad:#b3261e;--purple:#6b4fa1}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:Tahoma,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+button{font-family:inherit;cursor:pointer}a{text-decoration:none;color:inherit}
+img{max-width:100%}
+/* ===== التنقل ===== */
+.nav{position:sticky;top:0;z-index:100;background:rgba(11,29,49,.94);backdrop-filter:blur(14px);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 24px;box-shadow:0 2px 18px rgba(5,15,30,.35)}
+.nav .logoImg{height:46px;border-radius:10px;background:#fff;padding:4px 8px}
+.nav .logoFall{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);font-weight:bold;font-size:22px;display:none;align-items:center;justify-content:center}
+.nav h1{font-size:15px}.nav .tag{font-size:10px;opacity:.7}
+.nav .links{margin-inline-start:auto;display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+.nav .links a{padding:9px 13px;border-radius:10px;font-size:12.5px;transition:.15s;opacity:.9}
+.nav .links a:hover{background:rgba(255,255,255,.12);opacity:1}
+.nav .cta{background:linear-gradient(135deg,var(--gold),#b08a2e);font-weight:bold}
+/* ===== البطل ===== */
+.hero{background:radial-gradient(1100px 500px at 85% -10%,rgba(74,144,217,.35),transparent 60%),radial-gradient(900px 480px at 8% 110%,rgba(201,161,59,.22),transparent 55%),linear-gradient(150deg,var(--navy2) 0%,var(--navy) 45%,#1b3a5b 100%);color:#fff;padding:64px 26px 0;position:relative;overflow:hidden}
+.heroGrid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.12fr .88fr;gap:34px;align-items:center}
+.kicker{display:inline-block;background:rgba(201,161,59,.15);border:1px solid rgba(201,161,59,.45);color:var(--gold2);border-radius:22px;padding:8px 18px;font-size:12px;font-weight:bold;margin-bottom:20px}
+.hero h2{font-size:clamp(25px,4.2vw,42px);line-height:1.7;margin-bottom:16px}
+.hero h2 b{background:linear-gradient(90deg,var(--gold2),#fff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:14.5px;line-height:2.15;opacity:.9;margin-bottom:28px;max-width:560px}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap}
+.hbtns a{border-radius:14px;padding:15px 30px;font-size:15px;font-weight:bold;transition:.2s}
+.b1{background:linear-gradient(135deg,var(--gold),#b08a2e);color:#fff;box-shadow:0 10px 28px rgba(201,161,59,.4)}
+.b2{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.35);color:#fff}
+.hbtns a:hover{transform:translateY(-3px);filter:brightness(1.08)}
+.heroArt svg{width:100%;height:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))}
+.wave{display:block;width:100%;height:70px;margin-top:44px}
+.stats{max-width:1000px;margin:-52px auto 0;position:relative;z-index:5;background:#fff;border-radius:20px;box-shadow:0 16px 44px rgba(12,30,52,.16);display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));overflow:hidden}
+.stats div{padding:22px 12px;text-align:center;border-inline-end:1px solid var(--line)}
+.stats div:last-child{border:none}
+.stats b{display:block;font-size:25px;color:var(--navy)}.stats span{font-size:11.5px;color:var(--mut)}
+/* ===== عام ===== */
+.wrap{max-width:1140px;margin:0 auto;padding:66px 22px 0}
+.sec-h{text-align:center;margin-bottom:36px}
+.sec-h .k{color:var(--gold);font-size:12.5px;font-weight:bold;letter-spacing:1px}
+.sec-h h3{font-size:clamp(21px,3vw,29px);color:var(--navy);margin:8px 0 10px}
+.sec-h p{color:var(--mut);font-size:13.5px;line-height:2;max-width:660px;margin:0 auto}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}
+.reveal.in{opacity:1;transform:none}
+/* ===== الكتالوج الهرمي ===== */
+.lvl1{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.lvl1 button{border:1.5px solid var(--line);background:#fff;border-radius:22px;padding:10px 20px;font-size:13px;font-weight:bold;color:var(--mut);transition:.15s}
+.lvl1 button.on{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 6px 16px rgba(18,43,69,.25)}
+.lvl2{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:26px}
+.lvl2 button{border:1.5px dashed var(--gold);background:#fdf9ef;border-radius:18px;padding:8px 17px;font-size:12px;font-weight:bold;color:#a07f24;transition:.15s}
+.lvl2 button.on{background:linear-gradient(135deg,var(--gold),#b08a2e);color:#fff;border-style:solid}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.pkg{background:#fff;border-radius:20px;border:1.5px solid var(--line);overflow:hidden;transition:.25s;display:flex;flex-direction:column;position:relative}
+.pkg:hover{transform:translateY(-6px);box-shadow:0 18px 42px rgba(12,30,52,.15);border-color:var(--gold)}
+.pkg .ph{padding:20px 22px 14px;background:linear-gradient(135deg,#f7fafd,#fff);border-bottom:1px solid var(--line)}
+.pkg .tag2{position:absolute;top:14px;inset-inline-end:14px;border-radius:14px;padding:4px 12px;font-size:10px;font-weight:bold;color:#fff}
+.pkg .cic{font-size:30px}
+.pkg h4{font-size:15px;color:var(--navy);margin:7px 0 5px;line-height:1.7}
+.pkg .sub2{font-size:10.5px;color:var(--blue);background:#eef4fa;display:inline-block;border-radius:12px;padding:3px 10px;font-weight:bold}
+.pkg .pb{padding:15px 22px;flex:1;display:flex;flex-direction:column}
+.pkg .desc{font-size:12px;color:var(--mut);line-height:1.95;flex:1}
+.pkg .meta2{display:flex;gap:11px;flex-wrap:wrap;font-size:11px;color:var(--mut);margin:11px 0;padding-top:11px;border-top:1px dashed var(--line)}
+.stars{color:var(--gold);font-size:12px;letter-spacing:1px}
+.pkg .pr{display:flex;align-items:baseline;gap:9px;margin-bottom:11px}
+.pkg .pr b{font-size:21px;color:var(--navy)}
+.pkg .pr small{font-size:10.5px;color:var(--mut)}
+.pkg .pr s{font-size:12px;color:var(--mut)}
+.bookBtn{width:100%;border:none;border-radius:12px;padding:13px;font-size:13.5px;font-weight:bold;color:#fff;background:linear-gradient(135deg,var(--navy),#1b3a5b);transition:.15s}
+.bookBtn:hover{filter:brightness(1.15)}
+/* ===== نافذة الحجز ===== */
+#bkOv{display:none;position:fixed;inset:0;background:rgba(8,20,36,.7);backdrop-filter:blur(4px);z-index:200;align-items:flex-start;justify-content:center;overflow:auto;padding:26px 14px}
+#bkOv.on{display:flex}
+.bk{background:#fff;border-radius:22px;max-width:640px;width:100%;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.4);animation:bkIn .3s}
+@keyframes bkIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.bk .bh2{background:linear-gradient(150deg,var(--navy2),var(--navy));color:#fff;padding:22px 26px;display:flex;gap:14px;align-items:center}
+.bk .bh2 .i{font-size:36px}
+.bk .bh2 h4{font-size:16.5px;line-height:1.7}
+.bk .bh2 .r2{font-size:11.5px;color:var(--gold2);margin-top:3px}
+.bk .bh2 .x{margin-inline-start:auto;border:none;background:rgba(255,255,255,.15);color:#fff;border-radius:10px;width:34px;height:34px;font-size:15px}
+.bk .bcont{padding:22px 26px;max-height:calc(100vh - 210px);overflow:auto}
+.bk h5{font-size:13px;color:var(--navy);margin:16px 0 9px}
+.bk h5:first-child{margin-top:0}
+.feat2{font-size:12px;line-height:2.1;color:var(--ink)}
+.feat2 li{margin-inline-start:18px}
+.durs{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:9px}
+.dur{border:1.5px solid var(--line);border-radius:13px;padding:11px 8px;text-align:center;cursor:pointer;transition:.15s;position:relative}
+.dur.on{border-color:var(--gold);background:#fdf9ef;box-shadow:0 5px 14px rgba(201,161,59,.2)}
+.dur b{display:block;font-size:13px;color:var(--navy)}
+.dur .dp{font-size:14px;font-weight:bold;color:var(--gold);margin-top:4px}
+.dur .best{position:absolute;top:-9px;inset-inline-start:50%;transform:translateX(50%);background:var(--ok);color:#fff;font-size:9px;border-radius:9px;padding:2px 8px;font-weight:bold;white-space:nowrap}
+.ccy{display:flex;gap:8px;flex-wrap:wrap}
+.ccy button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 14px;font-size:12px;font-weight:bold;color:var(--mut)}
+.ccy button.on{border-color:var(--blue);background:#eef4fa;color:var(--navy)}
+.pays{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px}
+.pay{border:1.5px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;font-size:11px;font-weight:bold;color:var(--ink);cursor:pointer;transition:.15s}
+.pay .pi{font-size:19px;display:block;margin-bottom:3px}
+.pay.on{border-color:var(--ok);background:#e8f6ee}
+.total{background:linear-gradient(135deg,#fdf9ef,#fff);border:1.5px solid var(--gold);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:10px;margin-top:16px}
+.total b{font-size:22px;color:var(--navy)}
+.total .sv{font-size:10.5px;background:#e8f6ee;color:var(--ok);border-radius:10px;padding:3px 9px;font-weight:bold}
+.confirmBtn{width:100%;margin-top:14px;border:none;border-radius:14px;padding:15px;font-size:15px;font-weight:bold;color:#fff;background:linear-gradient(135deg,var(--gold),#b08a2e);box-shadow:0 8px 22px rgba(201,161,59,.35)}
+.gwnote{font-size:10.5px;color:var(--mut);line-height:1.9;margin-top:10px;text-align:center}
+/* ملخص الطلب */
+#orderDone{display:none;text-align:center;padding:10px 4px}
+#orderDone .ok2{font-size:52px}
+#orderDone .code{font-family:Consolas,monospace;font-size:18px;font-weight:bold;color:var(--navy);background:#eef4fa;border-radius:10px;padding:8px 18px;display:inline-block;margin:10px 0}
+#orderDone .bank{background:#fbfcfe;border:1.5px dashed var(--line);border-radius:12px;padding:13px;font-size:12px;line-height:2.1;text-align:start;margin:12px 0}
+.odBtn{display:block;width:100%;border:none;border-radius:13px;padding:13px;font-size:13.5px;font-weight:bold;margin-top:9px;cursor:pointer}
+/* ===== أقسام الركائز ===== */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.duo.rev{direction:ltr}.duo.rev>*{direction:rtl}
+.duo svg{width:100%;height:auto}
+.fgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:13px;margin-top:18px}
+.fbox{background:#fff;border:1.5px solid var(--line);border-radius:15px;padding:16px;transition:.2s}
+.fbox:hover{transform:translateY(-4px);border-color:var(--blue2);box-shadow:0 12px 28px rgba(12,30,52,.12)}
+.fbox .fi{font-size:24px}
+.fbox b{display:block;font-size:13px;color:var(--navy);margin:7px 0 4px}
+.fbox p{font-size:11px;color:var(--mut);line-height:1.9}
+.steps2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:20px}
+.st2{background:#fff;border:1.5px solid var(--line);border-radius:15px;padding:17px;text-align:center;position:relative}
+.st2 .n2{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);font-weight:bold;display:flex;align-items:center;justify-content:center;margin:0 auto 9px}
+.st2 b{font-size:13px;color:var(--navy)}.st2 p{font-size:11px;color:var(--mut);line-height:1.9;margin-top:4px}
+.svc{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:22px;transition:.2s;position:relative;overflow:hidden}
+.svc::before{content:'';position:absolute;top:0;inset-inline-start:0;width:100%;height:4px;background:var(--sc,var(--gold))}
+.svc:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(12,30,52,.13)}
+.svc .si{font-size:28px}
+.svc b{display:block;font-size:14.5px;color:var(--navy);margin:8px 0 6px}
+.svc p{font-size:12px;color:var(--mut);line-height:2}
+.consForm{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 12px 34px rgba(12,30,52,.1)}
+.consForm label{display:block;font-size:12px;color:var(--mut);font-weight:bold;margin:12px 0 5px}
+.consForm input,.consForm select,.consForm textarea{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 13px;font-family:inherit;font-size:13.5px}
+.consForm input:focus,.consForm textarea:focus{outline:none;border-color:var(--blue)}
+/* ===== عن + آراء + مدونة + CTA + تذييل ===== */
+.about{background:linear-gradient(150deg,var(--navy2),var(--navy) 60%,#1b3a5b);border-radius:26px;color:#fff;padding:42px 38px;display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;box-shadow:0 18px 50px rgba(12,30,52,.3)}
+.about .ava{width:140px;height:140px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-size:56px;color:var(--navy);font-weight:bold;box-shadow:0 0 0 8px rgba(201,161,59,.22)}
+.about h4{font-size:21px;margin-bottom:5px}
+.about .role{color:var(--gold2);font-size:12.5px;font-weight:bold;margin-bottom:13px}
+.about p{font-size:12.5px;line-height:2.15;opacity:.92;margin-bottom:15px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:6px 13px;font-size:11px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:17px}
+.tcard{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:22px}
+.tcard p{font-size:12.5px;line-height:2.1;margin:9px 0 13px}
+.tcard .who{display:flex;align-items:center;gap:10px}
+.tcard .who .av{width:37px;height:37px;border-radius:50%;background:#eef4fa;color:var(--blue);font-weight:bold;display:flex;align-items:center;justify-content:center}
+.tcard .who b{font-size:12px;color:var(--navy);display:block}
+.tcard .who span{font-size:10px;color:var(--mut)}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:17px}
+.bcard{background:#fff;border:1.5px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s}
+.bcard:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(12,30,52,.13)}
+.bcard .bh{height:100px;display:flex;align-items:center;justify-content:center;font-size:38px;color:#fff}
+.bcard .bb{padding:17px 19px}
+.bcard h5{font-size:13.5px;color:var(--navy);line-height:1.8;margin-bottom:7px}
+.bcard p{font-size:11px;color:var(--mut);line-height:1.95;margin-bottom:10px}
+.bcard a{font-size:11.5px;font-weight:bold;color:var(--blue)}
+.cta-band{background:linear-gradient(135deg,var(--gold),#b08a2e);border-radius:24px;color:#fff;text-align:center;padding:40px 28px;margin-top:66px;box-shadow:0 16px 44px rgba(201,161,59,.35)}
+.cta-band h3{font-size:22px;margin-bottom:9px}.cta-band p{font-size:13px;opacity:.95;margin-bottom:20px}
+.cta-band a{display:inline-block;background:var(--navy);color:#fff;border-radius:14px;padding:14px 34px;font-weight:bold}
+footer{background:var(--navy2);color:#cfd9e4;margin-top:66px;padding:42px 26px 28px}
+.fgrid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:26px}
+footer h5{color:#fff;font-size:13.5px;margin-bottom:11px}
+footer a,footer p{display:block;font-size:11.5px;line-height:2.2;opacity:.85}
+footer a:hover{color:var(--gold2);opacity:1}
+.fbottom{max-width:1120px;margin:26px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);text-align:center;font-size:11px;opacity:.75;line-height:2}
+.waFab{position:fixed;bottom:20px;inset-inline-start:20px;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:27px;z-index:150;box-shadow:0 8px 24px rgba(37,211,102,.45);animation:waP 2.4s infinite}
+@keyframes waP{50%{box-shadow:0 8px 24px rgba(37,211,102,.45),0 0 0 13px rgba(37,211,102,.12)}}
+@media(max-width:880px){.heroGrid,.duo{grid-template-columns:1fr}.heroArt{max-width:430px;margin:0 auto}.about{grid-template-columns:1fr;text-align:center}.about .ava{margin:0 auto}.nav .links a:not(.cta){display:none}.duo.rev{direction:rtl}}
+</style>
+</head>
+<body>
+<noscript><div style="background:#b3261e;color:#fff;padding:16px;text-align:center;font-size:14px;line-height:2">⚠️ هذا العارض لا يشغّل JavaScript — افتح الملف في متصفح Chrome/Safari لتعمل كل المزايا.</div></noscript>
+
+<nav class="nav">
+  <img class="logoImg" src="https://alsaeed-etc.com/main/images/logo/logo3.png" alt="Al Saeed" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+  <div class="logoFall">س</div>
+  <div><h1>منصة السعيد</h1><div class="tag">Al Saeed for Education, Training & Consulting</div></div>
+  <div class="links">
+    <a href="#training">🎓 التدريب</a><a href="#education">📚 التعليم</a><a href="#consulting">💼 الاستشارات</a><a href="#ai">🤖 الذكاء الاصطناعي</a><a href="#blog">📰 المدونة</a>
+    <a class="cta" href="dashboard.html">🚀 دخول المنصة</a>
+  </div>
+</nav>
+
+<header class="hero">
+ <div class="heroGrid">
+  <div>
+    <span class="kicker">⭐ PMI-ATP Aligned • PMBOK® 8 • ECO يوليو 2026</span>
+    <h2>نصنع <b>محترفين معتمدين</b><br>ونبني منظومات ناجحة</h2>
+    <p>أربع ركائز متكاملة بقيادة د. محمد عطية: باقات تدريب معتمدة بمحاكاة حقيقية، منصة تعليم إلكتروني بشهادات، استشارات إدارية للمنشآت، وحلول ذكاء اصطناعي عملية.</p>
+    <div class="hbtns">
+      <a class="b1" href="#training">🎓 استعرض الباقات والأسعار</a>
+      <a class="b2" href="exam.html?course=pmp">🎯 جرّب المحاكاة مجانًا</a>
+    </div>
+  </div>
+  <div class="heroArt" aria-hidden="true">
+    <svg viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b3a5b"/><stop offset="1" stop-color="#0b1d31"/></linearGradient>
+        <linearGradient id="gld" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2bf67"/><stop offset="1" stop-color="#c9a13b"/></linearGradient>
+      </defs>
+      <circle cx="440" cy="70" r="58" fill="rgba(201,161,59,.18)"><animate attributeName="r" values="58;66;58" dur="5s" repeatCount="indefinite"/></circle>
+      <circle cx="60" cy="330" r="42" fill="rgba(74,144,217,.2)"><animate attributeName="r" values="42;50;42" dur="6s" repeatCount="indefinite"/></circle>
+      <g>
+        <rect x="90" y="52" width="320" height="216" rx="16" fill="url(#scr)" stroke="rgba(201,161,59,.6)" stroke-width="2"/>
+        <rect x="90" y="52" width="320" height="34" rx="16" fill="rgba(255,255,255,.08)"/>
+        <circle cx="112" cy="69" r="5" fill="#ff6b6b"/><circle cx="130" cy="69" r="5" fill="#ffd93d"/><circle cx="148" cy="69" r="5" fill="#6bcb77"/>
+        <text x="250" y="74" fill="#e2bf67" font-size="13" text-anchor="middle" font-family="Tahoma" font-weight="bold">PMI-Style Report — Pass ✓</text>
+        <rect x="120" y="106" width="260" height="15" rx="4" fill="#f7d4d9" opacity=".5"/>
+        <rect x="120" y="130" width="260" height="15" rx="4" fill="#fce8c8" opacity=".5"/>
+        <rect x="120" y="154" width="260" height="15" rx="4" fill="#d3ecec" opacity=".6"/>
+        <rect x="120" y="178" width="260" height="17" rx="4" fill="#00a3a1"><animate attributeName="width" values="0;260" dur="1.4s" fill="freeze"/></rect>
+        <polygon points="330,172 338,160 322,160" fill="#fff"/>
+        <text x="250" y="228" fill="#9fb8d4" font-size="12" text-anchor="middle" font-family="Tahoma">People 33% • Process 41% • BE 26%</text>
+        <rect x="120" y="240" width="75" height="11" rx="5" fill="rgba(74,144,217,.5)"/>
+        <rect x="205" y="240" width="75" height="11" rx="5" fill="rgba(74,144,217,.35)"/>
+        <rect x="290" y="240" width="90" height="11" rx="5" fill="rgba(201,161,59,.5)"/>
+      </g>
+      <g transform="rotate(-8 130 330)">
+        <rect x="40" y="262" width="185" height="122" rx="10" fill="#fffdf7" stroke="url(#gld)" stroke-width="3"/>
+        <rect x="55" y="280" width="155" height="9" rx="4" fill="#122b45" opacity=".85"/>
+        <rect x="70" y="299" width="125" height="7" rx="3" fill="#c9c9c9"/>
+        <rect x="80" y="314" width="105" height="7" rx="3" fill="#dedede"/>
+        <circle cx="190" cy="352" r="19" fill="url(#gld)"/>
+        <text x="190" y="359" font-size="16" text-anchor="middle" fill="#122b45" font-family="Tahoma" font-weight="bold">س</text>
+        <path d="M183 369 l-7 19 8-5 5 8 4-20 M197 369 l7 19 -8-5 -5 8 -4-20" fill="#b3261e"/>
+        <rect x="58" y="343" width="70" height="6" rx="3" fill="#e0e0e0"/>
+        <rect x="58" y="355" width="52" height="6" rx="3" fill="#eaeaea"/>
+      </g>
+      <g transform="translate(360,248)">
+        <rect width="130" height="54" rx="14" fill="#fff" stroke="#dbe4ec"/>
+        <text x="28" y="35" font-size="23">⏱️</text>
+        <text x="85" y="33" font-size="16" text-anchor="middle" fill="#122b45" font-family="Consolas" font-weight="bold">3:59:47</text>
+        <animateTransform attributeName="transform" type="translate" values="360,248;360,240;360,248" dur="3.5s" repeatCount="indefinite"/>
+      </g>
+      <g transform="translate(398,112)">
+        <rect width="80" height="56" rx="12" fill="#6b4fa1"/>
+        <text x="40" y="29" font-size="15" text-anchor="middle" fill="#fff" font-family="Tahoma" font-weight="bold">AI</text>
+        <text x="40" y="46" font-size="9" text-anchor="middle" fill="#d9ccf5" font-family="Tahoma">PMBOK® 8 · X3</text>
+        <animateTransform attributeName="transform" type="translate" values="398,112;398,104;398,112" dur="4.2s" repeatCount="indefinite"/>
+      </g>
+    </svg>
+  </div>
+ </div>
+ <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,50 C240,95 480,0 720,35 C960,70 1200,20 1440,55 L1440,90 L0,90 Z" fill="#f4f6f9"/></svg>
+</header>
+
+<div class="stats reveal">
+  <div><b>+14</b><span>سنة خبرة</span></div>
+  <div><b>+70</b><span>شهادة للمدرب</span></div>
+  <div><b>%95+</b><span>نسب نجاح</span></div>
+  <div><b>+5000</b><span>متدرب</span></div>
+  <div><b>4.9 ★</b><span>تقييم عام</span></div>
+</div>
+
+<!-- ================= 🎓 التدريب: كتالوج هرمي ================= -->
+<section class="wrap" id="training">
+  <div class="sec-h reveal"><span class="k">— 🎓 قسم التدريب —</span><h3>الشهادات والباقات — اختر مسارك</h3>
+  <p>اختر التصنيف ← الشهادة ← الباقة المناسبة لك. كل باقة بتفاصيلها وتقييمها ومدد اشتراك مرنة (شهر حتى سنة) وأسعار بعملة بلدك.</p></div>
+  <div class="lvl1" id="lvl1"></div>
+  <div class="lvl2" id="lvl2"></div>
+  <div class="pgrid" id="pkgGrid"></div>
+</section>
+
+<!-- ================= 📚 التعليم ================= -->
+<section class="wrap" id="education">
+  <div class="sec-h reveal"><span class="k">— 📚 قسم التعليم —</span><h3>منصة تعلّم إلكتروني متكاملة (LMS)</h3>
+  <p>ليست مجرد فيديوهات: منظومة تعلّم كاملة ترافقك من أول درس حتى شهادتك — متاحة الآن مجانًا للتجربة.</p></div>
+  <div class="duo">
+    <div class="reveal">
+      <div class="fgrid2">
+        <div class="fbox"><span class="fi">📖</span><b>مواد تفاعلية ثنائية اللغة</b><p>فصول أكورديون عربي/إنجليزي وفق PMBOK® 8 وECO 2026 مع نقاط اختبار ذهبية</p></div>
+        <div class="fbox"><span class="fi">📊</span><b>تتبع تقدم وجاهزية</b><p>شريط تقدم لكل فصل وتقرير يجمع قراءتك ونتائجك بمؤشر جاهزية ذكي</p></div>
+        <div class="fbox"><span class="fi">🎯</span><b>محاكاة بكل الأنماط</b><p>211 سؤال سيناريو بأنماط 2026 السبعة وترتيب عشوائي كل محاولة</p></div>
+        <div class="fbox"><span class="fi">🏅</span><b>شهادات رقمية</b><p>شهادة حضور بإتمام المنهج وشهادة اجتياز بالنجاح في المحاكاة الكاملة</p></div>
+      </div>
+      <div class="steps2">
+        <div class="st2"><div class="n2">1</div><b>سجّل مجانًا</b><p>ادخل المنصة وابدأ فورًا</p></div>
+        <div class="st2"><div class="n2">2</div><b>ادرس المنهج</b><p>وعلّم كل موضوع تنهيه</p></div>
+        <div class="st2"><div class="n2">3</div><b>حاكِ الاختبار</b><p>وتتبع أداءك بتقرير PMI</p></div>
+        <div class="st2"><div class="n2">4</div><b>حمّل شهادتك</b><p>واستعد ليوم اختبارك بثقة</p></div>
+      </div>
+      <div class="hbtns" style="margin-top:20px">
+        <a class="b1" style="color:#fff" href="study.html">📚 ابدأ التعلم الآن</a>
+        <a class="b2" style="background:#eef4fa;border-color:var(--blue2);color:var(--navy)" href="dashboard.html">لوحة المتدرب ←</a>
+      </div>
+    </div>
+    <div class="reveal" aria-hidden="true">
+      <svg viewBox="0 0 460 380" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="230" cy="195" r="165" fill="#eef4fa"/>
+        <!-- طالبة على مكتب -->
+        <rect x="90" y="255" width="280" height="14" rx="7" fill="#c9a13b"/>
+        <rect x="110" y="269" width="12" height="70" rx="5" fill="#a98429"/>
+        <rect x="338" y="269" width="12" height="70" rx="5" fill="#a98429"/>
+        <rect x="150" y="185" width="120" height="74" rx="9" fill="#122b45"/>
+        <rect x="158" y="193" width="104" height="50" rx="5" fill="#2f6fb2"/>
+        <rect x="166" y="201" width="60" height="6" rx="3" fill="#cfe0f2"/>
+        <rect x="166" y="213" width="80" height="6" rx="3" fill="#9fc0e2"/>
+        <rect x="166" y="225" width="45" height="6" rx="3" fill="#cfe0f2"/>
+        <!-- الشخصية -->
+        <circle cx="315" cy="150" r="27" fill="#f2c9a4"/>
+        <path d="M288 145 a27 27 0 0 1 54 2 l-6 -22 a30 30 0 0 0 -44 -2 z" fill="#3b2a20"/>
+        <rect x="288" y="178" width="55" height="72" rx="20" fill="#1e8e4e"/>
+        <rect x="268" y="188" width="26" height="52" rx="12" fill="#1e8e4e" transform="rotate(28 268 188)"/>
+        <circle cx="262" cy="235" r="9" fill="#f2c9a4"/>
+        <!-- كتب -->
+        <rect x="300" y="238" width="66" height="10" rx="3" fill="#b3261e"/>
+        <rect x="306" y="228" width="54" height="10" rx="3" fill="#2f6fb2"/>
+        <rect x="312" y="218" width="42" height="10" rx="3" fill="#c9a13b"/>
+        <!-- قبعة تخرج طائرة -->
+        <g transform="translate(120,90)">
+          <polygon points="0,18 34,0 68,18 34,36" fill="#122b45"/>
+          <rect x="24" y="26" width="20" height="12" fill="#122b45"/>
+          <line x1="34" y1="18" x2="58" y2="44" stroke="#c9a13b" stroke-width="2.5"/>
+          <circle cx="58" cy="47" r="4" fill="#c9a13b"/>
+          <animateTransform attributeName="transform" type="translate" values="120,90;120,80;120,90" dur="4s" repeatCount="indefinite"/>
+        </g>
+        <!-- فقاعة شهادة -->
+        <g transform="translate(60,150)">
+          <rect width="76" height="54" rx="10" fill="#fff" stroke="#dbe4ec"/>
+          <text x="38" y="34" font-size="24" text-anchor="middle">🏅</text>
+          <animateTransform attributeName="transform" type="translate" values="60,150;60,142;60,150" dur="3.6s" repeatCount="indefinite"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 💼 الاستشارات ================= -->
+<section class="wrap" id="consulting">
+  <div class="sec-h reveal"><span class="k">— 💼 قسم الاستشارات —</span><h3>استشارات إدارية تصنع الفارق لمنشأتك</h3>
+  <p>خبرة عملية في السوق السعودي والمصري: من بناء مكاتب إدارة المشاريع إلى دراسات الجدوى والحوكمة — بمنهجيات PMI وOCEG المعتمدة.</p></div>
+  <div class="duo rev">
+    <div class="reveal" aria-hidden="true">
+      <svg viewBox="0 0 460 360" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="230" cy="185" r="158" fill="#fdf6e3"/>
+        <!-- طاولة اجتماع -->
+        <ellipse cx="230" cy="255" rx="150" ry="26" fill="#c9a13b"/>
+        <!-- مستشار -->
+        <circle cx="150" cy="150" r="24" fill="#f2c9a4"/>
+        <path d="M126 146 a24 24 0 0 1 48 0 l-4 -18 a26 26 0 0 0 -40 0 z" fill="#4a3626"/>
+        <rect x="126" y="176" width="48" height="62" rx="17" fill="#122b45"/>
+        <rect x="143" y="176" width="14" height="34" fill="#fff"/>
+        <polygon points="150,176 158,190 150,208 142,190" fill="#b3261e"/>
+        <!-- عميلة -->
+        <circle cx="310" cy="150" r="24" fill="#e8b48a"/>
+        <path d="M286 148 a24 24 0 0 1 48 0 l-3 -20 a27 27 0 0 0 -42 -1 z" fill="#241a12"/>
+        <rect x="286" y="176" width="48" height="62" rx="17" fill="#6b4fa1"/>
+        <!-- لوح عرض -->
+        <rect x="188" y="105" width="86" height="62" rx="8" fill="#fff" stroke="#dbe4ec" stroke-width="2"/>
+        <polyline points="198,150 216,132 232,142 262,116" stroke="#1e8e4e" stroke-width="3.5" fill="none"/>
+        <circle cx="262" cy="116" r="4" fill="#1e8e4e"/>
+        <rect x="222" y="167" width="8" height="26" fill="#8a94a0"/>
+        <!-- فقاعات -->
+        <g transform="translate(70,80)"><rect width="64" height="46" rx="9" fill="#fff" stroke="#dbe4ec"/><text x="32" y="30" font-size="20" text-anchor="middle">📋</text>
+        <animateTransform attributeName="transform" type="translate" values="70,80;70,72;70,80" dur="3.8s" repeatCount="indefinite"/></g>
+        <g transform="translate(330,70)"><rect width="64" height="46" rx="9" fill="#fff" stroke="#dbe4ec"/><text x="32" y="30" font-size="20" text-anchor="middle">⚖️</text>
+        <animateTransform attributeName="transform" type="translate" values="330,70;330,62;330,70" dur="4.4s" repeatCount="indefinite"/></g>
+      </svg>
+    </div>
+    <div class="reveal">
+      <div class="fgrid2" style="grid-template-columns:1fr 1fr">
+        <div class="svc" style="--sc:#2f6fb2"><span class="si">🏛️</span><b>بناء مكاتب إدارة المشاريع PMO</b><p>تصميم وتشغيل PMO بمنهجية P3O®: الحوكمة، النماذج، المؤشرات، والتقارير التنفيذية.</p></div>
+        <div class="svc" style="--sc:#1e8e4e"><span class="si">📈</span><b>خطط الأعمال ودراسات الجدوى</b><p>دراسات مالية وتشغيلية وتسويقية كاملة للمشاريع الجديدة والتوسعات — بنماذج مالية ثلاثية السنوات.</p></div>
+        <div class="svc" style="--sc:#c9a13b"><span class="si">⚖️</span><b>الحوكمة والمخاطر والامتثال GRC</b><p>بناء منظومات الامتثال وسجلات المخاطر وسياسات الحوكمة وفق OCEG والأنظمة السعودية.</p></div>
+        <div class="svc" style="--sc:#6b4fa1"><span class="si">🎯</span><b>تطوير الأداء المؤسسي وOKRs</b><p>مواءمة الاستراتيجية بالأهداف والنتائج الرئيسية، ولوحات قياس أداء تنفيذية.</p></div>
+      </div>
+      <div class="consForm" style="margin-top:18px">
+        <b style="color:var(--navy);font-size:14px">🗓️ اطلب استشارتك — نرد خلال 24 ساعة</b>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 12px">
+          <div><label>الاسم</label><input id="cnName"></div>
+          <div><label>الجوال / واتساب</label><input id="cnPhone" style="direction:ltr"></div>
+        </div>
+        <label>الجهة / المنشأة</label><input id="cnOrg">
+        <label>نوع الاستشارة</label>
+        <select id="cnType"><option>بناء مكتب إدارة مشاريع PMO</option><option>دراسة جدوى / خطة أعمال</option><option>حوكمة ومخاطر وامتثال GRC</option><option>تطوير أداء مؤسسي وOKRs</option><option>حلول ذكاء اصطناعي</option><option>أخرى</option></select>
+        <label>وصف مختصر للاحتياج</label><textarea id="cnMsg" rows="3"></textarea>
+        <button class="confirmBtn" style="margin-top:14px" onclick="sendConsult()">📨 إرسال الطلب</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 🤖 الذكاء الاصطناعي ================= -->
+<section class="wrap" id="ai">
+  <div class="sec-h reveal"><span class="k">— 🤖 قسم الذكاء الاصطناعي —</span><h3>مكّن مشاريعك ومنشأتك بالذكاء الاصطناعي</h3>
+  <p>وفق ملحق الذكاء الاصطناعي في PMBOK®‎ 8 (X3): تطبيقات عملية مسؤولة تعزز القرار ولا تستبدل المساءلة البشرية.</p></div>
+  <div class="fgrid2" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+    <div class="svc reveal" style="--sc:#6b4fa1"><span class="si">🧠</span><b>ورشة AI لمديري المشاريع</b><p>أدوات الذكاء الاصطناعي في التقدير والتخطيط والمتابعة والتنبؤ بالمخاطر — بتمارين حية على مشاريعك.</p></div>
+    <div class="svc reveal" style="--sc:#2f6fb2"><span class="si">🛡️</span><b>حوكمة استخدام AI</b><p>سياسات الاستخدام المسؤول: الخصوصية، التحيز، حدود التفويض، ومصفوفة القرارات البشرية/الآلية.</p></div>
+    <div class="svc reveal" style="--sc:#1e8e4e"><span class="si">⚙️</span><b>أتمتة التقارير والمتابعة</b><p>لوحات متابعة ذكية وتقارير حالة تتولد آليًا من بياناتك — وقت أقل في التوثيق، وأكثر في القيادة.</p></div>
+    <div class="svc reveal" style="--sc:#c9a13b"><span class="si">🤝</span><b>مساعدات تدريبية ذكية</b><p>مساعد ذكي مدرب على منهجك يجيب متدربيك على مدار الساعة — مثل مساعد منصة السعيد.</p></div>
+  </div>
+  <div style="text-align:center;margin-top:24px" class="reveal">
+    <a class="b1 hbtns" style="display:inline-block;border-radius:14px;padding:14px 32px;font-weight:bold;color:#fff;background:linear-gradient(135deg,#6b4fa1,#4a3480)" href="https://wa.me/966544375447?text=%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AD%D9%84%D9%88%D9%84%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A" target="_blank">🤖 احجز جلسة استكشاف مجانية</a>
+  </div>
+</section>
+
+<!-- ================= عن المدرب ================= -->
+<section class="wrap" id="about">
+  <div class="about reveal">
+    <div class="ava">م</div>
+    <div>
+      <h4>د. محمد عطية</h4>
+      <div class="role">المؤسس والرئيس التنفيذي — مدرب معتمد PMI-ATP®‎</div>
+      <p>خبرة تتجاوز 14 عامًا في التدريب الاحترافي والاستشارات، وأكثر من 70 شهادة مهنية دولية. درّب آلاف المتخصصين في السعودية ومصر والخليج بنسب نجاح تتجاوز 95%، ويجمع بين العمق الأكاديمي (دكتوراه في الإدارة الاستراتيجية) والتطبيق الميداني.</p>
+      <div class="chips">
+        <span>🎖️ PMI-ATP</span><span>📕 PMP®‎ • RMP®‎ • PBA®‎</span><span>⚖️ GRCP • P3O®‎</span><span>🛡️ NEBOSH</span><span>📊 Lean Six Sigma</span><span>🎓 دكتوراه إدارة استراتيجية</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= آراء ================= -->
+<section class="wrap">
+  <div class="sec-h reveal"><span class="k">— قالوا عنا —</span><h3>آراء متدربينا</h3></div>
+  <div class="tgrid">
+    <div class="tcard reveal"><span class="stars">★★★★★</span><p>«شرح المفاهيم المعقدة ببساطة كان الفارق — اجتزت PMP®‎ من أول محاولة بتقييم Above Target في المجالات الثلاثة.»</p><div class="who"><div class="av">أ</div><div><b>م. أحمد الشمري</b><span>مدير مشاريع — الرياض</span></div></div></div>
+    <div class="tcard reveal"><span class="stars">★★★★★</span><p>«المحاكاة أصعب من الاختبار نفسه — دخلت القاعة وحسيت إني حليته قبل كده، والتقرير عرّفني نقاط ضعفي بالضبط.»</p><div class="who"><div class="av">س</div><div><b>سارة العتيبي</b><span>PMP®‎ — جدة</span></div></div></div>
+    <div class="tcard reveal"><span class="stars">★★★★★</span><p>«الباقة الذهبية استثمار ممتاز: فيديوهات منظمة وبنك ضخم ومتابعة شخصية على الواتساب لأي سؤال.»</p><div class="who"><div class="av">خ</div><div><b>خالد منصور</b><span>PMO Lead — القاهرة</span></div></div></div>
+  </div>
+</section>
+
+<!-- ================= المدونة ================= -->
+<section class="wrap" id="blog">
+  <div class="sec-h reveal"><span class="k">— المدونة —</span><h3>مقالات ومراجع مجانية</h3></div>
+  <div class="bgrid" id="blogGrid">
+    <div class="bcard reveal"><div class="bh" style="background:linear-gradient(135deg,#2f6fb2,#4a90d9)">📘</div><div class="bb"><h5>ما الجديد في PMBOK®‎ 8؟ المبادئ الستة ومجالات الأداء السبعة</h5><p>عودة مجموعات العمليات باسم مناطق التركيز، ومبدأ الاستدامة الجديد كليًا...</p><a href="study.html#framework">اقرأ المقال ←</a></div></div>
+    <div class="bcard reveal"><div class="bh" style="background:linear-gradient(135deg,#c9a13b,#e2bf67)">🎯</div><div class="bb"><h5>مفاجأة ECO 2026: بيئة الأعمال قفزت من 8% إلى 26%</h5><p>انتقلت المخاطر وضبط التغيير لبيئة الأعمال — من ذاكر على القديم سيتفاجأ...</p><a href="study.html#be">اقرأ المقال ←</a></div></div>
+    <div class="bcard reveal"><div class="bh" style="background:linear-gradient(135deg,#1e8e4e,#34b26b)">🧮</div><div class="bb"><h5>كل صيغ EVM في صفحة واحدة بأمثلة محسوبة</h5><p>CPI وSPI وEAC بأنواعها وTCPI: متى تستخدم كلًا منها وكيف تقرأ الإشارات...</p><a href="study.html#predictive">اقرأ المقال ←</a></div></div>
+  </div>
+  <div class="cta-band reveal">
+    <h3>🚀 جاهز تبدأ رحلتك نحو الشهادة؟</h3>
+    <p>مواد دراسية كاملة ومحاكاة حقيقية وتقارير أداء وشهادات — كلها في مكان واحد.</p>
+    <a href="dashboard.html">دخول المنصة مجانًا</a>
+  </div>
+</section>
+
+<footer>
+  <div class="fgrid">
+    <div><h5>منصة السعيد — Al Saeed ETC</h5><p>منظومة متكاملة: تدريب معتمد، تعليم إلكتروني، استشارات إدارية، وحلول ذكاء اصطناعي — بقيادة د. محمد عطية.</p></div>
+    <div><h5>روابط سريعة</h5><a href="dashboard.html">لوحة المتدرب</a><a href="study.html">المواد الدراسية</a><a href="exam.html?course=pmp">محاكاة PMP®‎</a><a href="summary.html">الملخص الذهبي</a><a href="auth.html">تسجيل الدخول</a></div>
+    <div><h5>الأقسام</h5><a href="#training">التدريب والباقات</a><a href="#education">التعليم الإلكتروني</a><a href="#consulting">الاستشارات</a><a href="#ai">الذكاء الاصطناعي</a></div>
+    <div><h5>تواصل معنا</h5><a href="https://wa.me/966544375447" target="_blank">💬 واتساب: +966 54 437 5447</a><a href="mailto:info@alsaeed-etc.com">✉️ info@alsaeed-etc.com</a><a href="https://al-ltc.com" target="_blank">🌐 al-ltc.com</a><a href="https://alsaeed-etc.com" target="_blank">🏫 alsaeed-etc.com</a></div>
+  </div>
+  <div class="fbottom">إعداد وتصميم وبرمجة © د. محمد عطية — Al Saeed ETC — جميع الحقوق محفوظة • <b style="color:#7fc79a">✅ الإصدار 4.0 — بناء 2026-07-05</b><br>PMI®‎ وPMP®‎ وPMBOK®‎ علامات مسجلة لمعهد إدارة المشاريع — هذه المنصة برنامج تحضيري مستقل.</div>
+</footer>
+
+<a class="waFab" href="https://wa.me/966544375447" target="_blank" title="تواصل مع د. محمد عطية">💬</a>
+
+<!-- ================= نافذة الحجز والدفع ================= -->
+<div id="bkOv" onclick="if(event.target===this)closeBk()">
+  <div class="bk">
+    <div class="bh2"><span class="i" id="bkIc">🎓</span>
+      <div><h4 id="bkTitle">—</h4><div class="r2" id="bkRate"></div></div>
+      <button class="x" onclick="closeBk()">✕</button></div>
+    <div class="bcont">
+      <div id="bkMain">
+        <h5>📦 ماذا تتضمن الباقة؟</h5>
+        <ul class="feat2" id="bkFeat"></ul>
+        <h5>⏳ مدة الاشتراك</h5>
+        <div class="durs" id="bkDurs"></div>
+        <h5>🌍 بلدك / العملة <small style="color:var(--mut);font-weight:normal">(أسعار تقريبية حسب الصرف — الفوترة النهائية عند الدفع)</small></h5>
+        <div class="ccy" id="bkCcy"></div>
+        <h5>💳 طريقة الدفع</h5>
+        <div class="pays" id="bkPays"></div>
+        <div class="total"><span style="font-size:12px;color:var(--mut)">الإجمالي:</span><b id="bkTotal">—</b><span class="sv" id="bkSave" style="display:none"></span></div>
+        <button class="confirmBtn" onclick="confirmOrder()">✅ تأكيد الحجز والانتقال للدفع</button>
+        <div class="gwnote">🔐 الدفع الإلكتروني المباشر (مدى / بطاقات / Apple Pay) عبر بوابة معتمدة، وتُسوَّى المبالغ إلى حساب المنشأة (بما في ذلك حساب Payoneer عبر رابط «Request a Payment» الذي يصلك بعد تأكيد الطلب) — عند اختيار «تحويل بنكي» تظهر بيانات الحساب فورًا، ويُفعَّل اشتراكك خلال ساعات من تأكيد السداد.</div>
+      </div>
+      <div id="orderDone">
+        <div class="ok2">🎉</div>
+        <h4 style="color:var(--navy)">تم إنشاء طلب الحجز بنجاح!</h4>
+        <div class="code" id="odCode">—</div>
+        <div style="font-size:12.5px;color:var(--mut);line-height:2" id="odSum"></div>
+        <div class="bank" id="odBank"></div>
+        <a class="odBtn" id="odWa" style="background:#25d366;color:#fff;text-decoration:none" target="_blank">💬 إرسال الطلب لإتمام الدفع والتفعيل</a>
+        <button class="odBtn" style="background:#eef2f6;color:var(--navy)" onclick="closeBk()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+/* ============ الكتالوج الهرمي: تصنيف ← شهادة ← باقات ============ */
+/* الأسعار الأساسية = اشتراك 3 شهور (أسعار alsaeed-etc.com) */
+const CATALOG={
+ 'PMI':{
+  'PMP®‎':[
+   {id:'pmp-full',ic:'🏆',n:'PMP®‎ Full Package — الباقة الذهبية',tag:'الأكثر مبيعًا',tc:'#c9a13b',r:4.9,st:1240,p:120,old:200,
+    d:'التحضير الشامل: شرح المنهج كاملًا وفق PMBOK® 8 وECO 2026 مع متابعة شخصية حتى الاجتياز.',
+    f:['114 فيديو شرح عالي الجودة بالعربية','10 اختبارات تدريبية + محاكاة كاملة','ملخصات ذهبية وخرائط ذهنية','متابعة مباشرة مع د. محمد عطية','شهادة 35 ساعة معتمدة لمتطلبات التقديم']},
+   {id:'pmp-sim',ic:'🎯',n:'PMP®‎ Simulator — محاكاة الاختبار',tag:'جرّبه الآن',tc:'#2f6fb2',r:5.0,st:2130,p:75,old:90,
+    d:'211 سؤال سيناريو بكل أنماط 2026 السبعة، ترتيب عشوائي، تقرير PMI، وشهادة اجتياز.',
+    f:['211 سؤالًا أصليًا بترتيب عشوائي كل محاولة','كل الأنماط: سحب وإفلات، نقر مخطط، رسوم','تفسير لكل خيار + مراجع بأرقام الصفحات','تقرير PMI رسمي + شهادة اجتياز'],go:'exam.html?course=pmp'},
+   {id:'pmp-rev',ic:'⚡',n:'PMP®‎ Final Revision — VIP',tag:'مكثف',tc:'#b3261e',r:4.9,st:680,p:99,old:150,
+    d:'مراجعة نهائية مكثفة قبل الاختبار بأسبوع: 27 فيديو يلخص المنهج وأهم الأسئلة المتوقعة.',
+    f:['27 فيديو مراجعة مركزة','خلاصات الأسئلة عالية التكرار','جلسة أسئلة وأجوبة مباشرة','خطة الأسبوع الأخير يومًا بيوم']}],
+  'PMI-RMP®‎':[
+   {id:'rmp-full',ic:'🛡️',n:'RMP®‎ Full Package — إدارة المخاطر',r:4.8,st:420,p:100,old:160,tc:'#1e8e4e',
+    d:'التأهيل الكامل لمحترف إدارة المخاطر: التحليل النوعي والكمي والاستجابات والمراقبة.',
+    f:['67 فيديو شرح تفصيلي','بنوك أسئلة ومحاكاة','قوالب سجلات مخاطر جاهزة','متابعة حتى الاجتياز'],go:'exam-rmp.html'},
+   {id:'rmp-sim',ic:'🎯',n:'RMP®‎ Simulator',r:4.7,st:310,p:45,old:60,tc:'#2f6fb2',
+    d:'بنك محاكاة بنمط اختبار RMP®‎ الفعلي مع تقارير أداء تفصيلية.',
+    f:['بنك أسئلة سيناريوهات مخاطر','تقارير حسب مجالات الاختبار','مراجعات مركزة'],go:'exam-rmp.html'}],
+  'PMI-PBA®‎':[
+   {id:'pba-full',ic:'📊',n:'PBA®‎ Full Package — تحليل الأعمال',r:4.8,st:290,p:120,old:190,tc:'#6b4fa1',
+    d:'شهادة محترف تحليل الأعمال: المتطلبات والتتبع والتحقق وحلقة الوصل بين الأعمال والحلول.',
+    f:['103 فيديوهات شاملة','حالات عملية تطبيقية','بنوك أسئلة بمستوى الاختبار','متابعة شخصية'],go:'exam-pba.html'}],
+  'PMI-ACP®‎':[
+   {id:'acp-sim',ic:'🔄',n:'ACP®‎ Simulator — الرشاقة',r:4.7,st:350,p:60,old:85,tc:'#2f6fb2',
+    d:'محاكاة شهادة ممارس الأجايل عبر سكرم وكانبان وXP وLean.',
+    f:['بنك سيناريوهات رشيقة','تقارير أداء','مراجعات قبل الاختبار']}]},
+ 'AXELOS':{
+  'P3O®‎':[{id:'p3o',ic:'🏛️',n:'P3O®‎ — مكاتب المحافظ والمشاريع',r:4.7,st:180,p:110,old:170,tc:'#2f6fb2',
+    d:'تصميم وتشغيل مكاتب إدارة المشاريع بمنهجية AXELOS — الأساس والممارس.',
+    f:['إطار P3O كاملًا','نماذج تشغيل PMO','تحضير Foundation وPractitioner']}]},
+ 'الجودة':{
+  'Lean Six Sigma':[{id:'lss',ic:'📈',n:'الحزام الأخضر — Green Belt',r:4.7,st:260,p:95,old:140,tc:'#1e8e4e',
+    d:'منهجية DMAIC للتحسين المستمر بمشاريع تطبيقية حقيقية.',
+    f:['DMAIC بمشروع متكامل','أدوات الجودة السبع','قوالب Minitab وExcel']}]},
+ 'الحوكمة GRC':{
+  'GRCP™‎':[{id:'grcp',ic:'⚖️',n:'GRCP™‎ — الحوكمة والمخاطر والامتثال',r:4.8,st:210,p:120,old:180,tc:'#c9a13b',
+    d:'شهادة OCEG الدولية بمنهج LAPR لبناء منظومات الامتثال.',
+    f:['27 فيديو بمنهج LAPR','حالات سعودية وخليجية','بنك أسئلة المحاكاة'],go:'exam-grcp.html'}]},
+ 'السلامة':{
+  'NEBOSH IGC':[{id:'nebosh',ic:'🦺',n:'NEBOSH IGC — السلامة المهنية',r:4.8,st:390,p:130,old:200,tc:'#b3261e',
+    d:'الشهادة الدولية الأشهر: المخاطر المهنية والتشريعات والتحقيق في الحوادث.',
+    f:['IG1 وIG2 كاملة','تقييمات مخاطر عملية','تدريب الإجابة المقالية']}]},
+ 'المالية':{
+  'المالية لغير الماليين':[{id:'fin',ic:'💰',n:'الإدارة المالية لغير الماليين',r:4.6,st:230,p:70,old:110,tc:'#1e8e4e',
+    d:'قراءة القوائم والموازنات ومؤشرات الأداء المالي للمشاريع.',
+    f:['القوائم الثلاث عمليًا','موازنة مشروع خطوة بخطوة','مؤشرات EVM المالية']}]},
+ 'الذكاء الاصطناعي':{
+  'AI لمديري المشاريع':[{id:'aiw',ic:'🤖',n:'AI لمديري المشاريع — وفق X3',tag:'جديد',tc:'#6b4fa1',r:4.9,st:150,p:85,old:130,
+    d:'أدوات الذكاء الاصطناعي في التخطيط والتقدير والمتابعة وحوكمة الاستخدام المسؤول.',
+    f:['تطبيقات على أدوات AI','حدود الاستخدام والمساءلة','ورشة برومبتات لإدارة المشاريع']}]},
+ 'المهارات الناعمة':{
+  'القيادة وحل النزاعات':[{id:'lead',ic:'🗣️',n:'القيادة وحل النزاعات لقادة الفرق',r:4.7,st:310,p:60,old:95,tc:'#c9a13b',
+    d:'مهارات مجال الأشخاص (33% من PMP®‎): القيادة الموقفية والتفاوض والفرق الممكّنة.',
+    f:['تاكمان وهيرزبرغ عمليًا','سيناريوهات نزاع وحلول','قيادة الفرق الافتراضية']}]}
+};
+/* المدد والعملات */
+const DURS=[{m:1,l:'شهر',x:.45},{m:3,l:'3 شهور',x:1,def:1},{m:6,l:'6 شهور',x:1.7,save:'وفّر 15%'},{m:12,l:'سنة كاملة',x:2.8,save:'الأوفر 22%'}];
+const CCYS=[{c:'USD',s:'$',x:1,f:'🌍',n:'دولار'},{c:'SAR',s:'ر.س',x:3.75,f:'🇸🇦',n:'السعودية'},{c:'EGP',s:'ج.م',x:48,f:'🇪🇬',n:'مصر'},{c:'AED',s:'د.إ',x:3.67,f:'🇦🇪',n:'الإمارات'}];
+const PAYS=[{i:'💳',n:'مدى mada'},{i:'💳',n:'Visa / MC'},{i:'',n:' Apple Pay'},{i:'📱',n:'STC Pay'},{i:'🏦',n:'تحويل بنكي'}];
+function stars(r){const f=Math.round(r);return '★'.repeat(f)+'☆'.repeat(5-f)+' '+r.toFixed(1);}
+function guessCcy(){
+  try{const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+    if(tz.includes('Riyadh'))return 1;if(tz.includes('Cairo'))return 2;if(tz.includes('Dubai'))return 3;
+  }catch(e){}return 1; /* افتراضي: السعودية */
+}
+let L1=Object.keys(CATALOG)[0], L2=null, BK={pkg:null,dur:1,ccy:guessCcy(),pay:0};
+function renderL1(){
+  $('lvl1').innerHTML=Object.keys(CATALOG).map(c=>'<button class="'+(c===L1?'on':'')+'" onclick="setL1(\''+c+'\')">'+c+'</button>').join('');
+}
+function setL1(c){L1=c;L2=Object.keys(CATALOG[c])[0];renderAll();}
+function setL2(s){L2=s;renderAll();}
+function renderAll(){
+  renderL1();
+  const subs=Object.keys(CATALOG[L1]);
+  if(!L2||!subs.includes(L2))L2=subs[0];
+  $('lvl2').innerHTML=subs.map(s=>'<button class="'+(s===L2?'on':'')+'" onclick="setL2(\''+s.replace(/'/g,"\\'")+'\')">'+s+' <span style="opacity:.7">('+CATALOG[L1][s].length+')</span></button>').join('');
+  const pkgs=CATALOG[L1][L2];
+  $('pkgGrid').innerHTML=pkgs.map(p=>{
+    const off=p.old?Math.round((1-p.p/p.old)*100):0;
+    return '<div class="pkg reveal in">'
+     +(p.tag?'<span class="tag2" style="background:'+(p.tc||'#2f6fb2')+'">'+p.tag+'</span>':'')
+     +'<div class="ph"><div class="cic">'+p.ic+'</div><h4>'+esc(p.n)+'</h4><span class="sub2">'+L1+' • '+L2+'</span></div>'
+     +'<div class="pb"><div class="desc">'+esc(p.d)+'</div>'
+     +'<div class="meta2"><span class="stars">'+stars(p.r)+'</span><span>👥 '+p.st+' متدرب</span></div>'
+     +'<div class="pr"><small>يبدأ من</small><b>$'+Math.round(p.p*0.45)+'</b><small>/ شهر</small>'+(p.old?'<s>$'+p.old+'</s><span style="font-size:10px;background:#e8f6ee;color:var(--ok);border-radius:9px;padding:2px 8px;font-weight:bold">خصم '+off+'%</span>':'')+'</div>'
+     +'<button class="bookBtn" onclick="openBk(\''+p.id+'\')">📦 التفاصيل والحجز</button>'
+     +(p.go?'<button class="bookBtn" style="background:linear-gradient(135deg,#2f6fb2,#1f4e80);margin-top:6px" onclick="location.href=\''+p.go+'\'">🎯 جرّب المحاكي الآن</button>':'')
+     +'</div></div>';
+  }).join('');
+}
+function findPkg(id){for(const c in CATALOG)for(const s in CATALOG[c])for(const p of CATALOG[c][s])if(p.id===id)return {...p,cat:c,sub:s};return null;}
+/* ============ نافذة الحجز ============ */
+function openBk(id){
+  const p=findPkg(id);if(!p)return;
+  BK={pkg:p,dur:1,ccy:BK.ccy,pay:0};
+  $('bkIc').textContent=p.ic;$('bkTitle').textContent=p.n;
+  $('bkRate').innerHTML='★ '+p.r.toFixed(1)+' ('+p.st+' متدرب) — '+p.cat+' / '+p.sub;
+  $('bkFeat').innerHTML=p.f.map(x=>'<li>'+esc(x)+'</li>').join('');
+  $('bkMain').style.display='block';$('orderDone').style.display='none';
+  renderBk();$('bkOv').classList.add('on');document.body.style.overflow='hidden';
+}
+function closeBk(){$('bkOv').classList.remove('on');document.body.style.overflow='';}
+function renderBk(){
+  const p=BK.pkg, ccy=CCYS[BK.ccy];
+  $('bkDurs').innerHTML=DURS.map((d,i)=>{
+    const amt=Math.round(p.p*d.x*ccy.x);
+    return '<div class="dur'+(i===BK.dur?' on':'')+'" onclick="BK.dur='+i+';renderBk()">'+(d.save?'<span class="best">'+d.save+'</span>':'')+'<b>'+d.l+'</b><span class="dp">'+amt.toLocaleString()+' '+ccy.s+'</span></div>';
+  }).join('');
+  $('bkCcy').innerHTML=CCYS.map((c,i)=>'<button class="'+(i===BK.ccy?'on':'')+'" onclick="BK.ccy='+i+';renderBk()">'+c.f+' '+c.n+' ('+c.s+')</button>').join('');
+  $('bkPays').innerHTML=PAYS.map((pm,i)=>'<div class="pay'+(i===BK.pay?' on':'')+'" onclick="BK.pay='+i+';renderBk()"><span class="pi">'+pm.i+'</span>'+pm.n+'</div>').join('');
+  const total=Math.round(p.p*DURS[BK.dur].x*CCYS[BK.ccy].x);
+  $('bkTotal').textContent=total.toLocaleString()+' '+CCYS[BK.ccy].s;
+  const sv=$('bkSave');
+  if(DURS[BK.dur].save){sv.style.display='inline-block';sv.textContent=DURS[BK.dur].save;}else sv.style.display='none';
+}
+function confirmOrder(){
+  const p=BK.pkg,d=DURS[BK.dur],c=CCYS[BK.ccy],pm=PAYS[BK.pay];
+  const total=Math.round(p.p*d.x*c.x);
+  const code='ASO-'+new Date().getFullYear()+'-'+String(Math.floor(Math.random()*90000)+10000);
+  /* حفظ للخادم عند توفره (يفشل بصمت في الوضع الثابت) */
+  try{fetch('/api/app?action=create_order',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({code,pkg:p.id,pkg_name:p.n,months:d.m,price:total,currency:c.c,method:pm.n})}).catch(()=>{});}catch(e){}
+  $('bkMain').style.display='none';$('orderDone').style.display='block';
+  $('odCode').textContent=code;
+  $('odSum').innerHTML='<b>'+esc(p.n)+'</b><br>الاشتراك: '+d.l+' • الإجمالي: <b>'+total.toLocaleString()+' '+c.s+'</b> • الدفع: '+pm.n;
+  $('odBank').innerHTML=pm.n==='تحويل بنكي'
+    ?'<b>🏦 بيانات التحويل:</b><br>البنك: (يُحدد في الفاتورة) — أرسل الطلب وستصلك بيانات الحساب والـIBAN فورًا مع الفاتورة الرسمية.'
+    :'<b>💳 الدفع الإلكتروني ('+pm.n+'):</b><br>أرسل الطلب وسيصلك <b>رابط دفع آمن</b> عبر بوابة الدفع المعتمدة لإتمام العملية فورًا — ويُفعَّل اشتراكك تلقائيًا بعد السداد.';
+  const msg='🧾 طلب حجز جديد — منصة السعيد%0aرقم الطلب: '+code+'%0aالباقة: '+encodeURIComponent(p.n)+'%0aالاشتراك: '+encodeURIComponent(d.l)+'%0aالإجمالي: '+total+' '+c.c+'%0aطريقة الدفع: '+encodeURIComponent(pm.n)+'%0a—%0aالاسم: %0aالجوال: ';
+  $('odWa').href='https://wa.me/966544375447?text='+msg;
+}
+/* ============ نموذج الاستشارات ============ */
+function sendConsult(){
+  const n=$('cnName').value.trim(),ph=$('cnPhone').value.trim();
+  if(!n||!ph){alert('⚠️ أدخل الاسم ورقم الجوال');return;}
+  const msg='📋 طلب استشارة — منصة السعيد%0aالاسم: '+encodeURIComponent(n)
+   +'%0aالجوال: '+encodeURIComponent(ph)
+   +'%0aالجهة: '+encodeURIComponent($('cnOrg').value.trim())
+   +'%0aالنوع: '+encodeURIComponent($('cnType').value)
+   +'%0aالتفاصيل: '+encodeURIComponent($('cnMsg').value.trim().slice(0,300));
+  window.open('https://wa.me/966544375447?text='+msg,'_blank');
+}
+/* ============ محتوى حي عند اتصال قاعدة البيانات ============ */
+(async()=>{
+  try{
+    const ac=new AbortController();setTimeout(()=>ac.abort(),2500);
+    const r=await fetch('/api/app?action=blogs',{signal:ac.signal});
+    const d=await r.json();
+    if(d&&d.ok&&d.blogs&&d.blogs.length){
+      $('blogGrid').innerHTML=d.blogs.slice(0,6).map(b=>'<div class="bcard reveal in"><div class="bh" style="background:linear-gradient(135deg,'+(b.color||'#2f6fb2')+',#4a90d9)">'+(b.icon||'📝')+'</div><div class="bb"><h5>'+esc(b.title)+'</h5><p>'+esc(String(b.body||'').slice(0,110))+'...</p>'+(b.link?'<a href="'+esc(b.link)+'">اقرأ المقال ←</a>':'')+'</div></div>').join('');
+    }
+  }catch(e){}
+})();
+renderAll();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

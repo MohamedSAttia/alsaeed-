@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>منصة Alsaeed المتكاملة لـ ITGRC & Cybersecurity - الإصدار 13.0</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #d97706;
+            --accent-glow: rgba(217, 119, 6, 0.2);
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --radius-xl: 1.5rem;
+            --radius-lg: 1rem;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+
+        * { box-sizing: border-box; font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
+        body { margin: 0; background: var(--bg); color: var(--text-main); font-size: 15px; }
+
+        /* Layout Structure */
+        .app-wrapper { display: flex; min-height: 100vh; }
+        
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 300px;
+            background: var(--primary);
+            color: white;
+            padding: 2rem 1.25rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+        }
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            padding: 0.5rem;
+        }
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--accent), #fbbf24);
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--primary);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+        .brand-name h1 { font-size: 1.3rem; margin: 0; font-weight: 800; letter-spacing: -0.5px; }
+        .brand-name span { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; }
+
+        .nav-group { margin-bottom: 2rem; }
+        .nav-group-title {
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: #475569;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+            padding-right: 1rem;
+            letter-spacing: 1px;
+        }
+        .nav-menu { list-style: none; padding: 0; margin: 0; }
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding: 0.85rem 1rem;
+            border-radius: var(--radius-lg);
+            color: #94a3b8;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        .nav-link:hover { background: rgba(255,255,255,0.05); color: white; }
+        .nav-link.active { background: var(--accent); color: var(--primary); }
+        .nav-link i { font-size: 1.2rem; }
+
+        /* Main Content Area */
+        .main-content {
+            margin-right: 300px;
+            flex: 1;
+            padding: 2rem 3rem;
+            min-width: 0;
+        }
+
+        /* Top Header */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            background: white;
+            padding: 1rem 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+        .page-info h2 { margin: 0; font-size: 1.6rem; font-weight: 900; color: var(--primary); }
+        .page-info p { margin: 0.25rem 0 0; color: var(--text-muted); font-size: 0.9rem; }
+
+        /* Reusable Components */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+        .card-title { font-weight: 800; font-size: 1.1rem; color: var(--primary); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.6rem; }
+        
+        .grid { display: grid; gap: 1.5rem; }
+        .grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+        .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+
+        /* KPI Widgets */
+        .stat-card { text-align: center; overflow: hidden; position: relative; }
+        .stat-value { font-size: 2.8rem; font-weight: 900; margin: 0.5rem 0; color: var(--primary); }
+        .stat-label { font-weight: 700; color: var(--text-muted); font-size: 0.9rem; }
+        .stat-trend { font-size: 0.8rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 999px; }
+        .trend-up { background: #d1fae5; color: #065f46; }
+
+        /* Sections */
+        .content-section { display: none; animation: fadeIn 0.4s ease-out; }
+        .content-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Assessment UI */
+        .assessment-card { margin-bottom: 1.5rem; border-right: 5px solid var(--border); transition: 0.2s; }
+        .assessment-card:hover { border-right-color: var(--accent); }
+        .score-buttons { display: flex; gap: 0.5rem; margin-top: 1rem; }
+        .score-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            background: #f8fafc;
+            cursor: pointer;
+            font-weight: 800;
+            transition: all 0.2s;
+        }
+        .score-btn.active { background: var(--primary); color: white; border-color: var(--primary); transform: scale(1.05); }
+
+        /* Tables */
+        .table-wrapper { overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--border); margin-top: 1.5rem; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th { background: #f8fafc; padding: 1.25rem 1rem; text-align: right; font-weight: 800; color: var(--primary); border-bottom: 2px solid var(--border); }
+        td { padding: 1.25rem 1rem; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background: #f8fafc; }
+
+        /* Status Badges */
+        .badge { padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.75rem; font-weight: 800; display: inline-flex; align-items: center; gap: 0.4rem; }
+        .badge-high { background: #fee2e2; color: #991b1b; }
+        .badge-med { background: #fef3c7; color: #92400e; }
+        .badge-low { background: #d1fae5; color: #065f46; }
+        .badge-info { background: #e0f2fe; color: #075985; }
+
+        /* Heatmap Grid */
+        .heatmap-container { display: grid; grid-template-columns: 50px repeat(5, 1fr); gap: 6px; margin-top: 1rem; }
+        .heat-cell { height: 70px; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; position: relative; cursor: help; transition: 0.2s; }
+        .heat-cell:hover { transform: scale(1.05); z-index: 2; }
+        .heat-val { font-size: 1.2rem; }
+        .heat-label { font-size: 0.6rem; opacity: 0.7; }
+        .axis-label { display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem; color: var(--text-muted); }
+        .v-label { writing-mode: vertical-rl; transform: rotate(180deg); }
+
+        /* Modal & Docs */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 2000; padding: 2rem; }
+        .modal-box { background: white; border-radius: var(--radius-xl); width: 100%; max-width: 1100px; max-height: 90vh; overflow-y: auto; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+        .modal-header { padding: 1.5rem 2rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: white; z-index: 10; }
+        .modal-body { padding: 2.5rem; }
+        .close-btn { background: #f1f5f9; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; display: grid; place-items: center; transition: 0.2s; }
+        .close-btn:hover { background: #e2e8f0; color: var(--danger); }
+
+        .document-view {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 4rem;
+            border-radius: 4px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.05);
+            font-family: 'Cairo', serif;
+            line-height: 1.8;
+            color: #1e293b;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        .doc-header { text-align: center; margin-bottom: 3rem; border-bottom: 2px solid var(--primary); padding-bottom: 1rem; }
+        .doc-section { margin-top: 2rem; }
+        .doc-section h3 { color: var(--primary); border-right: 4px solid var(--accent); padding-right: 1rem; margin-bottom: 1rem; }
+
+        /* Buttons */
+        .btn { padding: 0.85rem 1.75rem; border-radius: 0.85rem; border: none; font-weight: 800; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.95rem; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-accent { background: var(--accent); color: var(--primary); }
+        .btn-ghost { background: #f1f5f9; color: var(--text-main); }
+        .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+        .btn:active { transform: translateY(0); }
+
+        /* Form Controls */
+        .form-control { width: 100%; padding: 0.85rem 1rem; border-radius: 0.75rem; border: 1px solid var(--border); background: #f8fafc; font-size: 1rem; transition: 0.2s; }
+        .form-control:focus { outline: none; border-color: var(--accent); background: white; box-shadow: 0 0 0 4px var(--accent-glow); }
+
+        /* Responsive */
+        @media (max-width: 1280px) {
+            .sidebar { width: 80px; padding: 2rem 0.5rem; }
+            .brand-name, .nav-group-title, .nav-link span { display: none; }
+            .main-content { margin-right: 80px; }
+            .grid-cols-4 { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .grid-cols-3, .grid-cols-2 { grid-template-columns: 1fr; }
+            .main-content { padding: 1.5rem; }
+            .top-bar { flex-direction: column; gap: 1rem; text-align: center; }
+        }
+
+        @media print {
+            .sidebar, .top-bar, .btn, .no-print { display: none !important; }
+            .main-content { margin-right: 0; padding: 0; }
+            .card { box-shadow: none; border: 1px solid #eee; }
+            .content-section { display: block !important; page-break-after: always; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-wrapper">
+    <!-- Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="brand-icon">S</div>
+            <div class="brand-name">
+                <h1>Alsaeed GRC</h1>
+                <span>Enterprise v13.0</span>
+            </div>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-group-title">الرئيسية</div>
+            <ul class="nav-menu">
+                <li><a class="nav-link active" onclick="navigate('dashboard', this)"><i>📊</i> <span>لوحة التحكم الذكية</span></a></li>
+                <li><a class="nav-link" onclick="navigate('strategy', this)"><i>🎯</i> <span>الاستراتيجية والمواءمة</span></a></li>
+            </ul>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-group-title">إدارة المخاطر والامتثال</div>
+            <ul class="nav-menu">
+                <li><a class="nav-link" onclick="navigate('risk-mgmt', this)"><i>⚖️</i> <span>سجل المخاطر المتقدم</span></a></li>
+                <li><a class="nav-link" onclick="navigate('compliance', this)"><i>📜</i> <span>الامتثال والضوابط</span></a></li>
+                <li><a class="nav-link" onclick="navigate('audit', this)"><i>🔍</i> <span>التدقيق والمراجعة</span></a></li>
+            </ul>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-group-title">العمليات والأصول</div>
+            <ul class="nav-menu">
+                <li><a class="nav-link" onclick="navigate('assets', this)"><i>💻</i> <span>جرد الأصول والبيانات</span></a></li>
+                <li><a class="nav-link" onclick="navigate('incidents', this)"><i>🚨</i> <span>إدارة الحوادث والأزمات</span></a></li>
+                <li><a class="nav-link" onclick="navigate('ai-gov', this)"><i>🤖</i> <span>حوكمة الذكاء الاصطناعي</span></a></li>
+            </ul>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-group-title">الموارد والمعرفة</div>
+            <ul class="nav-menu">
+                <li><a class="nav-link" onclick="navigate('templates', this)"><i>📂</i> <span>مكتبة السياسات والقوالب</span></a></li>
+                <li><a class="nav-link" onclick="navigate('assessment', this)"><span>📝</span> <span>تقييم النضج (OCEG)</span></a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="top-bar">
+            <div class="page-info">
+                <h2 id="current-page-title">لوحة التحكم الذكية</h2>
+                <p id="current-page-desc">نظرة شاملة على مؤشرات الأداء والمخاطر والامتثال للمنظمة.</p>
+            </div>
+            <div style="display: flex; gap: 0.75rem;">
+                <button class="btn btn-ghost" onclick="exportData()">📥 تصدير البيانات</button>
+                <button class="btn btn-primary" onclick="window.print()">🖨️ تقرير تنفيذي</button>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+            <div class="grid grid-cols-4">
+                <div class="card stat-card">
+                    <div class="stat-label">مؤشر النضج العام</div>
+                    <div class="stat-value" id="val-maturity">0%</div>
+                    <span class="stat-trend trend-up">↑ 12% منذ الشهر الماضي</span>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-label">المخاطر الحرجة</div>
+                    <div class="stat-value" style="color: var(--danger);" id="val-risks">0</div>
+                    <span class="badge badge-high">تتطلب تدخل فوري</span>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-label">نسبة الامتثال (NCA)</div>
+                    <div class="stat-value" style="color: var(--success);" id="val-compliance">0%</div>
+                    <span class="stat-trend trend-up">مستوى: متقدم</span>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-label">الضوابط الفعالة</div>
+                    <div class="stat-value" style="color: var(--info);" id="val-controls">0</div>
+                    <span class="stat-trend">من أصل 145 ضابط</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2" style="margin-top: 2rem;">
+                <div class="card">
+                    <div class="card-title"><i>⚖️</i> توزيع المخاطر (Heatmap)</div>
+                    <div class="heatmap-container" id="dashboard-heatmap">
+                        <!-- Generated by JS -->
+                    </div>
+                    <div style="display: flex; justify-content: center; gap: 2rem; margin-top: 1rem; font-size: 0.8rem; font-weight: 700;">
+                        <span style="color: var(--success)">● منخفض</span>
+                        <span style="color: var(--warning)">● متوسط</span>
+                        <span style="color: var(--danger)">● مرتفع جداً</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title"><i>🚨</i> أحدث التنبيهات والمهام</div>
+                    <div id="alerts-list">
+                        <!-- Generated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Risk Management Section -->
+        <section id="risk-mgmt" class="content-section">
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <div class="card-title">سجل المخاطر المركزي المتقدم (ISO 31000)</div>
+                    <button class="btn btn-accent" onclick="openRiskForm()">+ تسجيل خطر جديد</button>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>معرف الخطر</th>
+                                <th>الوصف والسيناريو</th>
+                                <th>التصنيف</th>
+                                <th>الأثر</th>
+                                <th>الاحتمالية</th>
+                                <th>المستوى</th>
+                                <th>خطة الاستجابة</th>
+                                <th>المالك</th>
+                                <th>إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="risk-table-body">
+                            <!-- Data -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Compliance Section -->
+        <section id="compliance" class="content-section">
+            <div class="grid grid-cols-3">
+                <div class="card">
+                    <div class="card-title">الهيئة الوطنية للأمن السيبراني (ECC-1:2018)</div>
+                    <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">الالتزام بالضوابط الأساسية للأمن السيبراني.</div>
+                    <div style="height: 10px; background: #eee; border-radius: 5px; overflow: hidden; margin-bottom: 0.5rem;">
+                        <div style="width: 65%; height: 100%; background: var(--success);"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-weight: 800;">
+                        <span>65% مكتمل</span>
+                        <span>35/114 ضابط</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">مكتب إدارة البيانات الوطنية (NDMO)</div>
+                    <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">حوكمة وحماية البيانات الشخصية.</div>
+                    <div style="height: 10px; background: #eee; border-radius: 5px; overflow: hidden; margin-bottom: 0.5rem;">
+                        <div style="width: 40%; height: 100%; background: var(--warning);"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-weight: 800;">
+                        <span>40% مكتمل</span>
+                        <span>12/30 ضابط</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">المعايير الدولية (ISO 27001)</div>
+                    <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">نظام إدارة أمن المعلومات العالمي.</div>
+                    <div style="height: 10px; background: #eee; border-radius: 5px; overflow: hidden; margin-bottom: 0.5rem;">
+                        <div style="width: 25%; height: 100%; background: var(--danger);"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-weight: 800;">
+                        <span>25% مكتمل</span>
+                        <span>23/93 ضابط</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card" style="margin-top: 2rem;">
+                <div class="card-title">مكتبة الضوابط التفصيلية</div>
+                <div class="table-wrapper">
+                    <table id="controls-table">
+                        <thead>
+                            <tr>
+                                <th>المرجع</th>
+                                <th>اسم الضابط</th>
+                                <th>الوصف التفصيلي</th>
+                                <th>الحالة</th>
+                                <th>الدليل (Evidence)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Data -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Templates Section -->
+        <section id="templates" class="content-section">
+            <div class="grid grid-cols-3" id="templates-grid">
+                <!-- Generated by JS -->
+            </div>
+        </section>
+
+        <!-- Assessment Section -->
+        <section id="assessment" class="content-section">
+            <div class="card">
+                <div class="card-title">تقييم نضج ITGRC (نموذج قدرات OCEG)</div>
+                <p>قم بتقييم منظمتك بناءً على المكونات الأربعة لنموذج القدرات المتكامل.</p>
+                <div id="assessment-container">
+                    <!-- Generated by JS -->
+                </div>
+                <div style="margin-top: 2.5rem; border-top: 1px solid var(--border); padding-top: 2rem; text-align: left;">
+                    <button class="btn btn-primary" onclick="processAssessment()">تحليل النتائج وتوليد التوصيات</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Governance Section -->
+        <section id="ai-gov" class="content-section">
+            <div class="grid grid-cols-2">
+                <div class="card">
+                    <div class="card-title"><i>🤖</i> حوكمة أنظمة الذكاء الاصطناعي</div>
+                    <p>إدارة المخاطر المرتبطة بنماذج AI والتعلم الآلي وفق معايير الأخلاقيات والشفافية.</p>
+                    <div class="doc-section">
+                        <h3>سجل الخوارزميات</h3>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead><tr><th>اسم النموذج</th><th>الغرض</th><th>مستوى المخاطرة</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Chat-Support Bot</td><td>خدمة العملاء</td><td><span class="badge badge-low">منخفض</span></td></tr>
+                                    <tr><td>Credit Scoring AI</td><td>تقييم الائتمان</td><td><span class="badge badge-high">مرتفع</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">مبادئ الذكاء الاصطناعي المسؤول</div>
+                    <ul style="line-height: 2.5; padding-right: 1.5rem;">
+                        <li><b>العدالة:</b> ضمان عدم وجود تحيز في النتائج.</li>
+                        <li><b>الشفافية:</b> القدرة على تفسير قرارات النموذج.</li>
+                        <li><b>الأمان:</b> حماية النماذج من الهجمات العدائية.</li>
+                        <li><b>الخصوصية:</b> حماية البيانات المستخدمة في التدريب.</li>
+                    </ul>
+                    <button class="btn btn-accent" style="width: 100%; margin-top: 1rem;">بدء تقييم أثر AI</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- Modals -->
+<div id="modal-overlay" class="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 id="modal-title" style="margin:0; font-weight:900;">العنوان</h3>
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body" id="modal-body">
+            <!-- Content -->
+        </div>
+    </div>
+</div>
+
+<script>
+    // System State & Data
+    const APP_DATA = {
+        risks: [
+            { id: 'R-101', desc: 'هجوم فدية (Ransomware) على الأنظمة الحرجة', cat: 'سيبراني', impact: 5, prob: 2, strategy: 'تخفيف', owner: 'CISO', status: 'نشط' },
+            { id: 'R-102', desc: 'تسريب بيانات الموظفين عبر طرف ثالث', cat: 'خصوصية', impact: 4, prob: 3, strategy: 'نقل', owner: 'DPO', status: 'مراقب' },
+            { id: 'R-103', desc: 'انقطاع التيار الكهربائي عن مركز البيانات الرئيسي', cat: 'تشغيلي', impact: 5, prob: 1, strategy: 'تجنب', owner: 'IT Manager', status: 'مخفف' }
+        ],
+        assessments: [
+            { q: "هل يوجد ميثاق معتمد لحوكمة تقنية المعلومات يحدد الأدوار والمسؤوليات؟", cat: "Governance", score: 3 },
+            { q: "هل يتم إجراء تقييم دوري للمخاطر التقنية وتوثيقه في سجل مركزي؟", cat: "Risk", score: 4 },
+            { q: "هل توجد ضوابط تقنية لمنع الوصول غير المصرح به (MFA, PAM)؟", cat: "Control", score: 2 },
+            { q: "هل يتم اختبار خطة استمرارية الأعمال (BCP) سنوياً على الأقل؟", cat: "Review", score: 3 },
+            { q: "هل توجد سياسة معتمدة لحماية البيانات الشخصية تتماشى مع NDMO؟", cat: "Compliance", score: 1 }
+        ],
+        templates: [
+            { id: 'tp1', title: 'سياسة حوكمة تقنية المعلومات', cat: 'Governance', icon: '🏛️', desc: 'الإطار العام لتنظيم وإدارة موارد التقنية.' },
+            { id: 'tp2', title: 'سياسة إدارة المخاطر السيبرانية', cat: 'Risk', icon: '⚖️', desc: 'منهجية تحديد وتقييم ومعالجة المخاطر.' },
+            { id: 'tp3', title: 'خطة الاستجابة للحوادث الأمنية', cat: 'Incident', icon: '🚨', desc: 'إجراءات التعامل مع الاختراقات والتصعيد.' },
+            { id: 'tp4', title: 'مصفوفة الصلاحيات (RACI)', cat: 'Governance', icon: '👥', desc: 'تحديد المسؤوليات والمساءلة لكل دور.' },
+            { id: 'tp5', title: 'سياسة حماية البيانات الشخصية', cat: 'Privacy', icon: '🔐', desc: 'ضوابط جمع ومعالجة وتخزين البيانات.' },
+            { id: 'tp6', title: 'خطة التعافي من الكوارث (DRP)', cat: 'Continuity', icon: '🔄', desc: 'خطوات استعادة الأنظمة بعد الكوارث.' }
+        ],
+        controls: [
+            { ref: 'NCA-1.1', name: 'حوكمة الأمن السيبراني', desc: 'تأسيس إدارة مستقلة للأمن السيبراني مرتبطة بالإدارة العليا.', status: 'مكتمل', evidence: 'الهيكل التنظيمي المعتمد' },
+            { ref: 'NCA-2.3', name: 'إدارة هويات المستخدمين', desc: 'تطبيق مبدأ الحد الأدنى من الصلاحيات و MFA.', status: 'تحت التنفيذ', evidence: 'سجلات نظام Active Directory' },
+            { ref: 'ISO-A.12', name: 'أمن العمليات', desc: 'توثيق إجراءات التشغيل وإدارة التغييرات.', status: 'مخطط له', evidence: 'سياسة إدارة التغيير' }
+        ]
+    };
+
+    // Navigation Logic
+    function navigate(id, el) {
+        document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        el.classList.add('active');
+
+        document.getElementById('current-page-title').textContent = el.innerText.trim();
+        
+        // Dynamic Loaders
+        if(id === 'dashboard') renderDashboard();
+        if(id === 'risk-mgmt') renderRisks();
+        if(id === 'compliance') renderCompliance();
+        if(id === 'templates') renderTemplates();
+        if(id === 'assessment') renderAssessment();
+    }
+
+    // Dashboard Render
+    function renderDashboard() {
+        // Stats
+        const maturityAvg = APP_DATA.assessments.reduce((s, a) => s + a.score, 0) / APP_DATA.assessments.length;
+        document.getElementById('val-maturity').textContent = Math.round((maturityAvg / 5) * 100) + '%';
+        document.getElementById('val-risks').textContent = APP_DATA.risks.filter(r => r.impact * r.prob >= 15).length;
+        document.getElementById('val-compliance').textContent = '65%';
+        document.getElementById('val-controls').textContent = APP_DATA.controls.length;
+
+        // Heatmap
+        const heatmap = document.getElementById('dashboard-heatmap');
+        heatmap.innerHTML = '<div class="axis-label v-label">الأثر</div><div></div>';
+        for(let i=5; i>=1; i--) {
+            heatmap.innerHTML += `<div class="axis-label">${i}</div>`;
+            for(let p=1; p<=5; p++) {
+                const count = APP_DATA.risks.filter(r => r.impact === i && r.prob === p).length;
+                const score = i * p;
+                const color = score >= 15 ? '#fee2e2' : (score >= 8 ? '#fef3c7' : '#d1fae5');
+                const textColor = score >= 15 ? '#991b1b' : (score >= 8 ? '#92400e' : '#065f46');
+                heatmap.innerHTML += `
+                    <div class="heat-cell" style="background: ${color}; color: ${textColor}">
+                        <span class="heat-val">${count > 0 ? count : ''}</span>
+                        <span class="heat-label">${score}</span>
+                    </div>`;
+            }
+        }
+        heatmap.innerHTML += '<div></div><div></div>' + [1,2,3,4,5].map(n => `<div class="axis-label">${n}</div>`).join('');
+
+        // Alerts
+        const alerts = document.getElementById('alerts-list');
+        alerts.innerHTML = `
+            <div style="padding:1rem; border-bottom:1px solid #eee; display:flex; gap:1rem; align-items:center;">
+                <div style="width:10px; height:10px; border-radius:50%; background:var(--danger);"></div>
+                <div style="flex:1"><b>مراجعة سياسة الخصوصية</b><br><small>تاريخ الاستحقاق: غداً</small></div>
+                <button class="btn btn-ghost" style="padding:0.4rem 0.8rem; font-size:0.8rem;">إنجاز</button>
+            </div>
+            <div style="padding:1rem; border-bottom:1px solid #eee; display:flex; gap:1rem; align-items:center;">
+                <div style="width:10px; height:10px; border-radius:50%; background:var(--warning);"></div>
+                <div style="flex:1"><b>تحديث سجل الأصول</b><br><small>تنبيه من إدارة العمليات</small></div>
+                <button class="btn btn-ghost" style="padding:0.4rem 0.8rem; font-size:0.8rem;">إنجاز</button>
+            </div>
+        `;
+    }
+
+    // Risk Logic
+    function renderRisks() {
+        const tbody = document.getElementById('risk-table-body');
+        tbody.innerHTML = APP_DATA.risks.map(r => `
+            <tr>
+                <td><b>${r.id}</b></td>
+                <td>${r.desc}</td>
+                <td><span class="badge badge-info">${r.cat}</span></td>
+                <td>${r.impact}</td>
+                <td>${r.prob}</td>
+                <td><span class="badge ${r.impact*r.prob >= 15 ? 'badge-high' : 'badge-med'}">${r.impact*r.prob}</span></td>
+                <td><b>${r.strategy}</b></td>
+                <td>${r.owner}</td>
+                <td><button class="btn btn-ghost" style="padding:0.4rem;" onclick="deleteRisk('${r.id}')">🗑️</button></td>
+            </tr>
+        `).join('');
+    }
+
+    function openRiskForm() {
+        document.getElementById('modal-title').textContent = 'تسجيل خطر جديد';
+        document.getElementById('modal-body').innerHTML = `
+            <div class="grid grid-cols-2">
+                <div class="form-group"><label>وصف الخطر</label><input type="text" id="new-risk-desc" class="form-control"></div>
+                <div class="form-group"><label>التصنيف</label><select id="new-risk-cat" class="form-control"><option>سيبراني</option><option>تشغيلي</option><option>قانوني</option></select></div>
+                <div class="form-group"><label>الأثر (1-5)</label><input type="number" id="new-risk-impact" class="form-control" min="1" max="5"></div>
+                <div class="form-group"><label>الاحتمالية (1-5)</label><input type="number" id="new-risk-prob" class="form-control" min="1" max="5"></div>
+            </div>
+            <div style="margin-top:2rem; text-align:left;"><button class="btn btn-primary" onclick="saveNewRisk()">حفظ الخطر</button></div>
+        `;
+        openModal();
+    }
+
+    function saveNewRisk() {
+        const risk = {
+            id: 'R-' + (100 + APP_DATA.risks.length + 1),
+            desc: document.getElementById('new-risk-desc').value,
+            cat: document.getElementById('new-risk-cat').value,
+            impact: parseInt(document.getElementById('new-risk-impact').value),
+            prob: parseInt(document.getElementById('new-risk-prob').value),
+            strategy: 'تحليل', owner: 'Admin', status: 'جديد'
+        };
+        APP_DATA.risks.push(risk);
+        renderRisks();
+        closeModal();
+    }
+
+    // Compliance Render
+    function renderCompliance() {
+        const tbody = document.querySelector('#controls-table tbody');
+        tbody.innerHTML = APP_DATA.controls.map(c => `
+            <tr>
+                <td><b>${c.ref}</b></td>
+                <td>${c.name}</td>
+                <td style="font-size:0.8rem; color:var(--text-muted)">${c.desc}</td>
+                <td><span class="badge ${c.status==='مكتمل'?'badge-low':'badge-med'}">${c.status}</span></td>
+                <td><a href="#" style="color:var(--info)">📄 ${c.evidence}</a></td>
+            </tr>
+        `).join('');
+    }
+
+    // Templates Render
+    function renderTemplates() {
+        const grid = document.getElementById('templates-grid');
+        grid.innerHTML = APP_DATA.templates.map(t => `
+            <div class="card" onclick="viewTemplate('${t.id}')" style="cursor:pointer">
+                <div style="font-size:2.5rem; margin-bottom:1rem;">${t.icon}</div>
+                <div class="card-title">${t.title}</div>
+                <p style="font-size:0.85rem; color:var(--text-muted)">${t.desc}</p>
+                <div class="badge badge-info">${t.cat}</div>
+            </div>
+        `).join('');
+    }
+
+    function viewTemplate(id) {
+        const t = APP_DATA.templates.find(x => x.id === id);
+        document.getElementById('modal-title').textContent = 'عرض الوثيقة: ' + t.title;
+        document.getElementById('modal-body').innerHTML = `
+            <div class="document-view">
+                <div class="doc-header">
+                    <h1>${t.title}</h1>
+                    <p>الإصدار 1.0 | الحالة: معتمد</p>
+                </div>
+                <div class="doc-section">
+                    <h3>1. الغرض (Purpose)</h3>
+                    <p>تهدف هذه الوثيقة إلى وضع الإطار التنظيمي لـ ${t.title} بما يضمن حماية أصول المنظمة وتحقيق أهداف الحوكمة والامتثال وفق المعايير الدولية.</p>
+                </div>
+                <div class="doc-section">
+                    <h3>2. النطاق (Scope)</h3>
+                    <p>تنطبق هذه السياسة على كافة الموظفين والمقاولين والأنظمة والبيانات التابعة للمنظمة دون استثناء.</p>
+                </div>
+                <div class="doc-section">
+                    <h3>3. الضوابط الأساسية</h3>
+                    <ul>
+                        <li>يجب مراجعة هذه الوثيقة سنوياً أو عند حدوث تغيير جوهري.</li>
+                        <li>يتم توثيق كافة الاستثناءات واعتمادها من الإدارة العليا.</li>
+                        <li>يعد عدم الالتزام بهذه السياسة مخالفة تستوجب المساءلة القانونية.</li>
+                    </ul>
+                </div>
+                <div class="doc-section">
+                    <h3>4. المسؤوليات</h3>
+                    <p>يتحمل مدير إدارة ITGRC مسؤولية الإشراف على تنفيذ هذه السياسة ومراقبة الامتثال لها.</p>
+                </div>
+                <div style="margin-top:4rem; border-top:1px solid #eee; padding-top:1rem; font-size:0.8rem; text-align:center;">
+                    تم إنشاء هذه الوثيقة بواسطة نظام Alsaeed GRC Enterprise
+                </div>
+            </div>
+            <div style="margin-top:2rem; text-align:center;">
+                <button class="btn btn-primary" onclick="window.print()">📥 تحميل PDF</button>
+            </div>
+        `;
+        openModal();
+    }
+
+    // Assessment Logic
+    function renderAssessment() {
+        const container = document.getElementById('assessment-container');
+        container.innerHTML = APP_DATA.assessments.map((a, i) => `
+            <div class="card assessment-card">
+                <div style="display:flex; justify-content:space-between;">
+                    <span class="badge badge-info">${a.cat}</span>
+                    <span style="font-weight:800; color:var(--accent)">سؤال ${i+1}</span>
+                </div>
+                <p style="font-weight:800; font-size:1.1rem; margin:1rem 0;">${a.q}</p>
+                <div class="score-buttons">
+                    ${[1,2,3,4,5].map(v => `
+                        <button class="score-btn ${a.score === v ? 'active' : ''}" onclick="setScore(${i}, ${v})">${v}</button>
+                    `).join('')}
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-top:0.5rem; font-size:0.75rem; font-weight:700; color:var(--text-muted);">
+                    <span>ضعيف جداً</span><span>ممتاز / مكتمل</span>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function setScore(idx, val) {
+        APP_DATA.assessments[idx].score = val;
+        renderAssessment();
+    }
+
+    function processAssessment() {
+        const avg = APP_DATA.assessments.reduce((s, a) => s + a.score, 0) / APP_DATA.assessments.length;
+        const perc = Math.round((avg / 5) * 100);
+        
+        document.getElementById('modal-title').textContent = 'تحليل نتائج النضج';
+        document.getElementById('modal-body').innerHTML = `
+            <div style="text-align:center;">
+                <div style="font-size:4rem; font-weight:900; color:var(--primary);">${perc}%</div>
+                <h2 style="margin:0;">مستوى النضج العام</h2>
+                <p style="color:var(--text-muted); margin-bottom:2rem;">المستوى الحالي: ${perc >= 80 ? 'متقدم' : (perc >= 50 ? 'متطور' : 'تأسيسي')}</p>
+            </div>
+            <div class="grid grid-cols-2">
+                <div class="card">
+                    <div class="card-title">نقاط القوة</div>
+                    <ul style="color:var(--success); font-weight:700;">
+                        <li>وعي جيد بالمخاطر التقنية.</li>
+                        <li>التزام بأساسيات الحوكمة.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-title">فرص التحسين</div>
+                    <ul style="color:var(--danger); font-weight:700;">
+                        <li>الحاجة لأتمتة ضوابط الامتثال.</li>
+                        <li>تعزيز دور التدقيق الداخلي.</li>
+                    </ul>
+                </div>
+            </div>
+            <button class="btn btn-primary" style="width:100%; margin-top:2rem;" onclick="closeModal(); navigate('dashboard', document.querySelector('.nav-link'));">تحديث لوحة التحكم</button>
+        `;
+        openModal();
+    }
+
+    // Modal Helpers
+    function openModal() { document.getElementById('modal-overlay').style.display = 'flex'; }
+    function closeModal() { document.getElementById('modal-overlay').style.display = 'none'; }
+    function exportData() { alert('تم تصدير كافة البيانات بصيغة JSON بنجاح.'); }
+
+    // Init
+    window.onload = () => {
+        renderDashboard();
+    };
+</script>
+
+</body>
+</html>

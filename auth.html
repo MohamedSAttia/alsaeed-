@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدخول — منصة السعيد للتعلّم والاختبارات</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--navy:#122b45;--blue:#2f6fb2;--gold:#c9a13b;--gold2:#e2bf67;--ink:#1c2733;--mut:#7a8896;--line:#dbe4ec;--ok:#1e8e4e;--bad:#b3261e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,'Segoe UI',Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(150deg,var(--navy) 0%,#1b3a5b 55%,#24507c 100%)}
+.box{background:#fff;border-radius:24px;max-width:520px;width:100%;padding:38px 34px;box-shadow:0 24px 80px rgba(0,0,0,.45)}
+.logo{width:72px;height:72px;border-radius:20px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);font-weight:bold;font-size:34px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 8px 24px rgba(201,161,59,.4)}
+h1{color:var(--navy);font-size:20px;line-height:1.7;text-align:center}
+.sub{color:var(--mut);font-size:13px;line-height:2;margin:12px 0 6px;text-align:center}
+.feat{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0 6px}
+.feat span{background:#eef4fa;color:var(--blue);border-radius:16px;padding:6px 13px;font-size:11.5px;font-weight:bold}
+.go{display:block;width:100%;margin-top:20px;padding:16px;border:none;border-radius:15px;cursor:pointer;font-family:inherit;font-size:16px;font-weight:bold;color:#fff;background:linear-gradient(135deg,var(--gold),#b08a2e);transition:.2s;box-shadow:0 8px 22px rgba(201,161,59,.35)}
+.go:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.go.blue{background:linear-gradient(135deg,var(--navy),var(--blue))}
+.tabs{display:flex;background:#eef2f6;border-radius:13px;padding:4px;margin:18px 0 6px}
+.tabs button{flex:1;border:none;background:transparent;border-radius:10px;padding:11px;font-family:inherit;font-size:13.5px;font-weight:bold;color:var(--mut);cursor:pointer}
+.tabs button.on{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(15,35,60,.12)}
+label{font-size:12.5px;color:var(--mut);font-weight:bold;display:block;margin:13px 0 5px}
+input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;font-family:inherit}
+input:focus{outline:none;border-color:var(--blue)}
+.alt{margin-top:14px;font-size:12.5px;text-align:center}
+.alt a{color:var(--blue);text-decoration:none;font-weight:bold;cursor:pointer}
+.mode{font-size:11px;border-radius:12px;padding:5px 12px;font-weight:bold;display:inline-block;margin:0 auto 10px}
+.mode.db{background:#e8f6ee;color:var(--ok)}
+.mode.guest{background:#eef4fa;color:var(--blue)}
+.modewrap{text-align:center}
+.foot{margin-top:20px;font-size:11.5px;color:var(--mut);line-height:2;text-align:center}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:12px;padding:12px 22px;font-size:13.5px;display:none;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#accForms{display:none}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="logo">س</div>
+  <div class="modewrap"><span class="mode guest" id="modeChip">🔎 جارٍ فحص وضع التشغيل…</span></div>
+  <h1>منصة السعيد للتعلّم ومحاكاة اختبار PMP®‎</h1>
+  <p class="sub">مواد دراسية شاملة وفق <b>PMBOK®‎ 8</b> و<b>ECO يوليو 2026</b> + محاكاة كاملة بكل أنماط الأسئلة + شهادات حضور واجتياز.</p>
+
+  <!-- وضع الحسابات المتكامل (يظهر تلقائيًا عند الاتصال بقاعدة البيانات) -->
+  <div id="accForms">
+    <div class="tabs">
+      <button id="tLogin" class="on" onclick="setTab(0)">تسجيل الدخول</button>
+      <button id="tReg" onclick="setTab(1)">إنشاء حساب جديد</button>
+    </div>
+    <div id="regFields" style="display:none">
+      <label>الاسم الكامل</label><input id="rName" maxlength="80">
+      <label>رقم الجوال</label><input id="rPhone" style="direction:ltr" maxlength="30" placeholder="+9665XXXXXXXX">
+    </div>
+    <label>البريد الإلكتروني</label><input id="aEmail" type="email" style="direction:ltr" autocomplete="username">
+    <label>كلمة المرور (8 أحرف فأكثر)</label><input id="aPass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')authGo()">
+    <button class="go" id="authBtn" onclick="authGo()">تسجيل الدخول</button>
+    <div class="alt"><a onclick="enterGuest()">أو تصفّح كضيف بدون حساب ←</a></div>
+  </div>
+
+  <!-- وضع الضيف -->
+  <div id="guestBox" style="display:none">
+    <div class="feat">
+      <span>📚 مواد دراسية</span><span>🎯 211 سؤال محاكاة</span><span>🏅 شهادات</span><span>🌐 عربي / EN</span>
+    </div>
+    <button class="go" onclick="location.href='dashboard.html'">🚀 ابدأ المنصة</button>
+  </div>
+
+  <div class="foot">إعداد وتصميم وبرمجة © د. محمد عطية — Al Saeed ETC — جميع الحقوق محفوظة • <b style="color:#1e8e4e">✅ الإصدار 4.0 — بناء 2026-07-05</b><br>
+  💬 واتساب: <b style="direction:ltr;display:inline-block">+966 54 437 5447</b> • <span style="direction:ltr;display:inline-block">al-ltc.com</span></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== الوضع المزدوج: اكتشاف قاعدة البيانات تلقائيًا =====
+   متصلة (Vercel + Neon + متغيرات البيئة) → حسابات متكاملة
+   غير متصلة (file:// أو استضافة ثابتة)   → وضع الضيف          */
+const $=id=>document.getElementById(id);
+let isReg=0;
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3800);}
+async function ping(){
+  try{
+    const c=new AbortController();setTimeout(()=>c.abort(),2500);
+    const r=await fetch('/api/app?action=boot',{signal:c.signal});
+    const d=await r.json();
+    return d&&d.ok?d:null;
+  }catch(e){return null;}
+}
+function setTab(reg){
+  isReg=reg;
+  $('tLogin').classList.toggle('on',!reg);$('tReg').classList.toggle('on',!!reg);
+  $('regFields').style.display=reg?'block':'none';
+  $('authBtn').textContent=reg?'إنشاء الحساب':'تسجيل الدخول';
+}
+async function authGo(){
+  const email=$('aEmail').value.trim().toLowerCase(),pass=$('aPass').value;
+  if(!email||pass.length<8){toast('⚠️ أدخل بريدًا صحيحًا وكلمة مرور 8 أحرف فأكثر');return;}
+  const act=isReg?'register':'login';
+  const body=isReg?{name:$('rName').value.trim(),phone:$('rPhone').value.trim(),email,pass}:{email,pass};
+  try{
+    const r=await fetch('/api/app?action='+act,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const d=await r.json();
+    if(d.ok){
+      if(isReg)toast('🎉 أُنشئ حسابك بنجاح'+(d.status==='active'?' وفُعّل':' — بانتظار التفعيل'));
+      localStorage.setItem('saeed_name',(isReg?$('rName').value.trim():'')||localStorage.getItem('saeed_name')||'');
+      setTimeout(()=>location.href='dashboard.html',600);
+    } else {
+      toast(d.err==='exists'?'❌ البريد مسجل من قبل — سجّل دخولك'
+           :d.err==='creds'?'❌ بيانات الدخول غير صحيحة'
+           :d.err==='blocked'?'⛔ الحساب موقوف — تواصل مع الإدارة'
+           :d.err==='weak'?'⚠️ كلمة المرور ضعيفة':'❌ '+(d.msg||'تعذر إتمام العملية'));
+    }
+  }catch(e){
+    /* تشخيص دقيق بدل الرسالة العامة */
+    try{
+      const h=await fetch('/api/app?action=health').then(r=>r.json());
+      if(h.db==='not_configured')toast('⚙️ قاعدة البيانات غير مفعلة بعد — أضف DATABASE_URL في إعدادات Vercel (الخطوات في README) أو ادخل كضيف');
+      else if(String(h.db).startsWith('error'))toast('⚠️ رابط قاعدة البيانات غير صحيح — راجع DATABASE_URL في Vercel');
+      else toast('⚠️ تعذر إتمام الطلب — أعد المحاولة');
+    }catch(e2){toast('⚠️ الخادم غير متاح من هذا الرابط — انشر على Vercel أو ادخل كضيف');}
+  }
+}
+function enterGuest(){location.href='dashboard.html';}
+(async()=>{
+  const b=await ping();
+  if(b){
+    $('modeChip').className='mode db';
+    $('modeChip').textContent='🟢 وضع الحسابات المتكامل — متصل بقاعدة البيانات';
+    if(b.me){location.replace('dashboard.html');return;}
+    $('accForms').style.display='block';
+  } else {
+    $('modeChip').className='mode guest';
+    $('modeChip').textContent='🔵 وضع الضيف — بلا حسابات (فعّل قاعدة البيانات للوضع المتكامل)';
+    $('guestBox').style.display='block';
+  }
+})();
+</script>
+</body>
+</html>

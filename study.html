@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المواد الدراسية — PMP® وفق PMBOK® 8 وECO 2026 | منصة السعيد</title>
+<meta name="description" content="مواد دراسية شاملة لاختبار PMP® وفق PMBOK® الإصدار الثامن وECO يوليو 2026 — بالعربية والإنجليزية مع نقاط الاختبار المركزة.">
+<style>
+:root{--navy:#122b45;--navy2:#0b1d31;--blue:#2f6fb2;--blue2:#4a90d9;--gold:#c9a13b;--gold2:#e2bf67;
+--ink:#1c2733;--mut:#7a8896;--line:#dbe4ec;--bg:#eef2f6;--ok:#1e8e4e;--bad:#b3261e;--lilac:#f4f0fb;--purple:#4B2E83}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{font-family:Tahoma,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+body.en{direction:ltr}
+button{font-family:inherit;cursor:pointer}
+/* اللغة: .LA عربي، .LE إنجليزي */
+.LE{display:none}
+body.en .LA{display:none}
+body.en .LE{display:block}
+span.LE, b.LE, .inline .LE{display:none}
+body.en span.LE,body.en b.LE{display:inline}
+body.en span.LA,body.en b.LA{display:none}
+
+.bar{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:11px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:50;box-shadow:0 2px 14px rgba(10,25,45,.35);flex-wrap:wrap}
+.bar .logo{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);font-weight:bold;font-size:20px;display:flex;align-items:center;justify-content:center}
+.bar h1{font-size:15px}
+.bar .sub{font-size:10.5px;opacity:.75}
+.bar .spacer{flex:1}
+.sbtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;padding:7px 14px;font-size:12px;text-decoration:none;display:inline-block}
+.sbtn:hover{background:rgba(255,255,255,.24)}
+.sbtn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);border:none;font-weight:bold}
+
+.secnav{position:sticky;top:62px;z-index:40;background:#fff;border-bottom:1.5px solid var(--line);padding:9px 14px;display:flex;gap:7px;overflow-x:auto;white-space:nowrap;box-shadow:0 3px 12px rgba(15,35,60,.06)}
+.secnav a{text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:18px;padding:7px 15px;font-size:12px;transition:.15s;flex-shrink:0}
+.secnav a:hover{border-color:var(--blue);color:var(--blue)}
+.secnav a.dom{background:#f4f0fb;border-color:#d8ccee;color:var(--purple);font-weight:bold}
+
+.wrap{max-width:1000px;margin:0 auto;padding:28px 18px 90px}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#1b3a5b 55%,#24507c 100%);border-radius:22px;color:#fff;padding:34px 32px;box-shadow:0 14px 40px rgba(12,30,52,.35);position:relative;overflow:hidden;margin-bottom:26px}
+.hero::after{content:"";position:absolute;inset-inline-end:-90px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(201,161,59,.35),transparent 70%)}
+.hero h2{font-size:23px;margin-bottom:10px;line-height:1.7}
+.hero p{font-size:13.5px;line-height:2.15;opacity:.93;max-width:780px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:5px 13px;font-size:11.5px}
+
+section.ch{margin-top:44px}
+.ch-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.ch-head .ic{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;flex-shrink:0;box-shadow:0 6px 18px rgba(15,35,60,.22)}
+.ch-head h2{font-size:20px;color:var(--navy)}
+.ch-head .tag{font-size:11px;color:var(--mut)}
+.ch-intro{font-size:13.5px;line-height:2.15;color:var(--ink);background:#fff;border:1px solid var(--line);border-inline-start:5px solid var(--blue);border-radius:14px;padding:16px 20px;margin:14px 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-top:16px;box-shadow:0 4px 14px rgba(15,35,60,.06)}
+.card h3{font-size:15.5px;color:var(--navy);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h4{font-size:13.5px;color:var(--blue);margin:14px 0 6px}
+.card p,.card li{font-size:13.5px;line-height:2.15}
+.card ul{padding-inline-start:22px;margin:6px 0}
+.card li{margin:4px 0}
+.exam{background:linear-gradient(135deg,#fdf9ef,#fff);border:1.5px solid var(--gold);border-radius:12px;padding:13px 16px;margin-top:14px;font-size:13px;line-height:2.1}
+.exam b.t{color:#a07f24}
+.vs{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:480px}
+th{background:var(--navy);color:#fff;padding:9px 12px;text-align:start;font-size:12px}
+td{border:1px solid var(--line);padding:8px 12px;line-height:1.9;vertical-align:top}
+tr:nth-child(even) td{background:#f9fbfd}
+.formula{background:#0b1d31;color:#9fe0b8;border-radius:12px;padding:14px 18px;font-size:14px;direction:ltr;text-align:left;font-family:Consolas,monospace;line-height:2.1;overflow-x:auto;margin:10px 0}
+.pillrow{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.pill{background:#eef4fa;color:var(--blue);border-radius:15px;padding:5px 13px;font-size:11.5px;font-weight:bold}
+.pill.p{background:#f4f0fb;color:var(--purple)}
+.pill.g{background:#e8f6ee;color:var(--ok)}
+.tasknum{display:inline-flex;width:26px;height:26px;border-radius:8px;background:var(--purple);color:#fff;font-size:12px;font-weight:bold;align-items:center;justify-content:center;flex-shrink:0}
+.practice{display:inline-block;text-decoration:none;background:linear-gradient(135deg,var(--gold),#b08a2e);color:#fff;border-radius:12px;padding:12px 26px;font-size:13.5px;font-weight:bold;margin-top:16px;transition:.2s}
+.practice:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:12px}
+.mini{border:1.5px solid var(--line);border-radius:13px;padding:14px 16px}
+.mini b{color:var(--navy);font-size:13px}
+.mini p{font-size:12.5px;color:var(--ink);margin-top:5px}
+.toTop{position:fixed;bottom:22px;inset-inline-end:22px;width:46px;height:46px;border-radius:50%;border:none;background:var(--navy);color:#fff;font-size:19px;box-shadow:0 8px 22px rgba(12,30,52,.4);z-index:60}
+.foot{text-align:center;font-size:12px;color:var(--mut);line-height:2.2;margin-top:50px}
+@media(max-width:640px){.wrap{padding:16px 12px 70px}.hero{padding:22px 18px}.hero h2{font-size:18px}.card{padding:16px 15px}}
+@media print{.bar,.secnav,.toTop,.practice{display:none!important}body{background:#fff}}
+/* ===== نظام LMS: الأكورديون والتقدم ===== */
+.progressbar-wrap{position:sticky;top:112px;z-index:35;background:#fff;border-bottom:1.5px solid var(--line);padding:8px 16px;display:flex;align-items:center;gap:12px;font-size:12px;box-shadow:0 3px 10px rgba(15,35,60,.05)}
+.pb-track{flex:1;height:12px;background:#e7edf3;border-radius:12px;overflow:hidden}
+.pb-fill{height:100%;border-radius:12px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .6s;min-width:0}
+.pb-txt{font-weight:bold;color:var(--navy);white-space:nowrap}
+section.ch .ch-head{cursor:pointer;user-select:none;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;transition:.2s;box-shadow:0 4px 14px rgba(15,35,60,.06)}
+section.ch .ch-head:hover{border-color:var(--blue2);box-shadow:0 8px 22px rgba(15,35,60,.12)}
+.ch-head .chev{margin-inline-start:auto;font-size:17px;color:var(--mut);transition:transform .3s;flex-shrink:0}
+section.ch.open .ch-head .chev{transform:rotate(180deg)}
+section.ch.open .ch-head{border-color:var(--gold);border-bottom-left-radius:0;border-bottom-right-radius:0}
+.chprog{font-size:10.5px;background:#eef4fa;color:var(--blue);border-radius:12px;padding:3px 10px;font-weight:bold;white-space:nowrap}
+.chprog.done{background:#e8f6ee;color:var(--ok)}
+.ch-body{display:none;border:1.5px solid var(--gold);border-top:none;border-radius:0 0 16px 16px;padding:6px 16px 20px;background:#fbfcfe;animation:chOpen .35s ease}
+section.ch.open .ch-body{display:block}
+@keyframes chOpen{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.card{position:relative}
+.readbtn{position:absolute;top:14px;inset-inline-end:14px;border:1.5px solid var(--line);background:#fff;color:var(--mut);border-radius:20px;padding:6px 13px;font-size:11.5px;font-weight:bold;transition:.2s;z-index:2}
+.readbtn:hover{border-color:var(--ok);color:var(--ok)}
+.readbtn.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.card.readdone{border-inline-start:4px solid var(--ok)}
+/* تقرير التقدم */
+.repgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:14px}
+.repbox{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px}
+.repbox .big{font-size:27px;font-weight:bold;color:var(--navy)}
+.repbox .lbl2{font-size:11.5px;color:var(--mut);margin-top:3px;line-height:1.8}
+.chbar{margin:9px 0}
+.chbar .l{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px}
+.chbar .t{height:9px;background:#e7edf3;border-radius:10px;overflow:hidden}
+.chbar .f{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--blue),var(--blue2));transition:width .6s}
+.ready{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;background:linear-gradient(135deg,#fdf9ef,#fff);border:1.5px solid var(--gold);border-radius:14px;padding:14px 18px}
+.ready .gauge{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#fff;font-size:15px;flex-shrink:0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.step{background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:13px;text-align:center;font-size:12px;line-height:1.9}
+.step .n{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:center;margin:0 auto 7px}
+.step.on{border-color:var(--gold);background:#fdf9ef}
+.step.on .n{background:var(--gold)}
+@media print{.readbtn,.progressbar-wrap{display:none!important}.ch-body{display:block!important}}
+
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="logo">س</div>
+  <div><h1 class="LA" style="display:block">📚 المواد الدراسية — PMP®‎ 2026</h1><h1 class="LE">📚 Study Materials — PMP®‎ 2026</h1>
+  <div class="sub">PMBOK®‎ 8th Edition • ECO July 2026 • Al Saeed ETC</div></div>
+  <span class="spacer"></span>
+  <a class="sbtn" href="dashboard.html"><span class="LA" style="display:inline">👤 لوحتي</span><span class="LE">👤 Dashboard</span></a>
+  <a class="sbtn" href="exam.html?course=pmp"><span class="LA" style="display:inline">🎯 المحاكاة</span><span class="LE">🎯 Simulator</span></a>
+  <button class="sbtn gold" id="langBtn" onclick="toggleLang()">English</button>
+</div>
+
+<div class="secnav">
+  <a href="#framework">📘 <span class="LA" style="display:inline">إطار العمل</span><span class="LE">Framework</span></a>
+  <a href="#agile">🔄 <span class="LA" style="display:inline">الرشيق</span><span class="LE">Agile</span></a>
+  <a href="#predictive">📐 <span class="LA" style="display:inline">التنبؤي</span><span class="LE">Predictive</span></a>
+  <a href="#hybrid">🧩 <span class="LA" style="display:inline">المختلط</span><span class="LE">Hybrid</span></a>
+  <a class="dom" href="#people">👥 <span class="LA" style="display:inline">الأشخاص 33%</span><span class="LE">People 33%</span></a>
+  <a class="dom" href="#process">⚙️ <span class="LA" style="display:inline">العمليات 41%</span><span class="LE">Process 41%</span></a>
+  <a class="dom" href="#be">🌍 <span class="LA" style="display:inline">بيئة الأعمال 26%</span><span class="LE">Business Env. 26%</span></a>
+  <a href="#examinfo">🎓 <span class="LA" style="display:inline">معلومات الاختبار</span><span class="LE">Exam Info</span></a>
+</div>
+
+<div class="progressbar-wrap">
+  <span>📖</span>
+  <div class="pb-track"><div class="pb-fill" id="pbFill" style="width:0%"></div></div>
+  <span class="pb-txt" id="pbTxt">0%</span>
+</div>
+
+<div class="wrap">
+
+<div class="hero">
+  <div class="LA" style="display:block">
+    <h2>دليلك الدراسي الشامل لاختبار PMP®‎ — نسخة 2026</h2>
+    <p>محتوى أصلي مُركّز يغطي منهج <b>PMBOK®‎ الإصدار الثامن</b> ومخطط محتوى الاختبار <b>ECO يوليو 2026</b>، مقسّمًا على فصول المنهج الأربعة والمجالات الثلاثة — مع «🎯 نقاط اختبار» في كل موضوع تربط المفهوم بما يُسأل عنه فعليًا. <b>اضغط على أي فصل ليفتح</b>، وعلّم كل موضوع بزر «✓ أنهيت» ليُحتسب في شريط تقدمك وتقريرك، وجداول مقارنة، وكل الصيغ الحسابية، وزر تدريب فوري ينقلك لأسئلة الفصل في المحاكاة.</p>
+  </div>
+  <div class="LE">
+    <h2>Your Complete PMP®‎ Study Guide — 2026 Edition</h2>
+    <p>Focused original content covering the <b>PMBOK®‎ Eighth Edition</b> and the <b>July 2026 Exam Content Outline</b>, organized into the four curriculum chapters and the three exam domains — with "🎯 Exam Points" in every topic linking each concept to what is actually tested. <b>Click any chapter to open it</b> and mark topics "✓ Done" so they count toward your progress bar and report, comparison tables, every formula you need, and one-click practice buttons into the simulator.</p>
+  </div>
+  <div class="badges">
+    <span class="badge">PMBOK®‎ 8 — <span class="LA" style="display:inline">6 مبادئ • 7 مجالات أداء • 5 مناطق تركيز</span><span class="LE">6 Principles • 7 Performance Domains • 5 Focus Areas</span></span>
+    <span class="badge">ECO 2026 — People 33% • Process 41% • BE 26%</span>
+    <span class="badge">185 <span class="LA" style="display:inline">سؤالًا</span><span class="LE">questions</span> / 240 <span class="LA" style="display:inline">دقيقة</span><span class="LE">min</span></span>
+  </div>
+</div>
+
+<!-- ================= تقرير تقدمي ================= -->
+<section class="ch open" id="myreport" style="margin-top:26px">
+  <div class="ch-head" onclick="toggleCh(this)">
+    <div class="ic" style="background:linear-gradient(135deg,#122b45,#2f6fb2);width:46px;height:46px;font-size:21px">📊</div>
+    <div style="flex:1"><h2 style="font-size:17px"><span class="LA" style="display:inline">تقرير تقدمي — القراءة والاختبارات</span><span class="LE">My Progress Report — Reading & Exams</span></h2>
+    <div class="tag"><span class="LA" style="display:inline">يُحدَّث تلقائيًا على هذا الجهاز</span><span class="LE">Updates automatically on this device</span></div></div>
+    <span class="chev">▼</span>
+  </div>
+  <div class="ch-body" style="display:block">
+    <div class="steps" id="lmsSteps"></div>
+    <div class="repgrid" id="repGrid"></div>
+    <h4 style="color:var(--navy);font-size:13.5px;margin:16px 0 4px"><span class="LA" style="display:inline">تقدم القراءة حسب الفصول</span><span class="LE">Reading progress by chapter</span></h4>
+    <div id="chBars"></div>
+    <div class="ready" id="readyBox"></div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     الفصل 1: إطار عمل إدارة المشاريع
+================================================================ -->
+<section class="ch" id="framework">
+  <div class="ch-head" onclick="toggleCh(this)"><div class="ic" style="background:linear-gradient(135deg,#2f6fb2,#4a90d9)">📘</div>
+    <div style="flex:1"><h2><span class="LA" style="display:inline">الفصل الأول — إطار عمل إدارة المشاريع</span><span class="LE">Chapter 1 — Project Management Framework</span></h2>
+    <div class="tag">PMBOK®‎ 8: Principles • Performance Domains • Focus Areas • Tailoring</div></div><span class="chprog" data-chp="framework">0/0</span><span class="chev">▼</span></div>
+<div class="ch-body"></div>
+
+  <div class="ch-intro">
+    <div class="LA" style="display:block">هذا الفصل هو أساس كل ما بعده: ماهية المشروع والقيمة، مبادئ PMBOK®‎ 8 الستة الجديدة، مجالات الأداء السبعة، عودة مجموعات العمليات باسم «مناطق التركيز»، والحوكمة والتكييف. أسئلة الاختبار هنا مفاهيمية لكنها تأتي في صورة مواقف — افهم «لماذا» لا «ما» فقط.</div>
+    <div class="LE">This chapter underpins everything else: what a project and value are, the six new PMBOK®‎ 8 principles, the seven performance domains, the return of process groups as "Focus Areas," plus governance and tailoring. Exam questions here are conceptual but arrive as situations — master the "why," not just the "what."</div>
+  </div>
+
+  <div class="card" data-topic="framework-1"><button class="readbtn" data-rb="framework-1" onclick="toggleRead(event,'framework-1')"><span class="LA" style="display:inline">✓ أنهيت</span><span class="LE">✓ Done</span></button>
+    <h3>🧱 <span class="LA" style="display:inline">المشروع والقيمة ونظام إيصال القيمة</span><span class="LE">Project, Value & the Value Delivery System</span></h3>
+    <div class="LA" style="display:block">
+      <p><b>المشروع</b> مبادرة مؤقتة في سياق فريد تُنفَّذ لإيجاد قيمة: له بداية ونهاية، وينتج مخرجات فريدة، ويجري توسعه التدريجي كلما اتضحت المعلومات. تمييزه عن <b>العمليات التشغيلية</b> (مستمرة ومتكررة) سؤال دائم. <b>البرنامج</b> مشاريع مترابطة تُدار معًا لمنافع لا تتحقق بإدارتها منفردة، و<b>المحفظة</b> تجميع لتحقيق الأهداف الاستراتيجية — معيار المحفظة هو <b>المواءمة الاستراتيجية</b> لا الترابط.</p>
+      <p><b>القيمة</b> هي المحصلة النهائية: منفعة قابلة للقياس (مالية أو غير مالية) تستحق الجهد والتكلفة. <b>نظام إيصال القيمة</b> يربط الاستراتيجية بالمحافظ فالبرامج فالمشاريع فالمنتجات — المشروع ليس جزيرة بل مكوّن في منظومة تحول الاستراتيجية إلى نتائج.</p>
+    </div>
+    <div class="LE">
+      <p>A <b>project</b> is a temporary initiative in a unique context undertaken to create value: it has a start and an end, produces unique outputs, and is progressively elaborated as information emerges. Distinguishing it from <b>operations</b> (ongoing, repetitive) is a perennial question. A <b>program</b> groups related projects managed together for benefits unavailable if managed separately; a <b>portfolio</b> aggregates work to achieve strategic objectives — the portfolio criterion is <b>strategic alignment</b>, not interdependency.</p>
+      <p><b>Value</b> is the ultimate outcome: a measurable benefit (financial or not) worth the effort and expense. The <b>value delivery system</b> chains strategy → portfolios → programs → projects → products — a project is never an island but a component turning strategy into results.</p>
+    </div>
+    <div class="exam"><b class="t">🎯 <span class="LA" style="display:inline">نقاط اختبار:</span><span class="LE">Exam Points:</span></b>
+      <span class="LA" style="display:inline">«مؤقت + فريد + قيمة» = مشروع. سيناريو «فريقان لعملين متشابهين أحدهما متكرر» → المتكرر عمليات. تعريف نجاح المشروع الحديث: قيمة تستحق الجهد والتكلفة ورضا أصحاب المصلحة — لا «الوقت والميزانية» فقط.</span>
+      <span class="LE">"Temporary + unique + value" = project. A scenario contrasting repetitive vs. one-off work → the repetitive one is operations. Modern success = value worth the effort and expense plus stakeholder satisfaction — not merely "on time, on budget."</span>
+    </div>
+  </div>
+
+  <div class="card" data-topic="framework-2"><button class="readbtn" data-rb="framework-2" onclick="toggleRead(event,'framework-2')"><span class="LA" style="display:inline">✓ أنهيت</span><span class="LE">✓ Done</span></button>
+    <h3>⚖️ <span class="LA" style="display:inline">مبادئ PMBOK®‎ 8 الستة — تغيير جوهري عن الإصدار السابع</span><span class="LE">The Six PMBOK®‎ 8 Principles — a Major Shift from the 7th</span></h3>
+    <div class="LA" style="display:block"><p>اختُصرت المبادئ من 12 إلى <b>ستة</b> تحكم سلوك مدير المشروع في كل قرار:</p></div>
+    <div class="LE"><p>The principles were consolidated from 12 to <b>six</b>, governing the PM's behavior in every decision:</p></div>
+    <div class="grid2">
+      <div class="mini"><b>1) <span class="LA" style="display:inline">تبنَّ نظرة شمولية</span><span class="LE">Adopt a Holistic View</span></b>
+        <p><span class="LA" style="display:inline">المشروع نظام مترابط داخل منظومة أكبر — قراراتك تمس النظام كله والبيئة الخارجية.</span><span class="LE">The project is an interconnected system within a larger one — decisions ripple across the whole and its environment.</span></p></div>
+      <div class="mini"><b>2) <span class="LA" style="display:inline">ركّز على القيمة</span><span class="LE">Focus on Value</span></b>
+        <p><span class="LA" style="display:inline">القيمة بوصلة الأولويات: قدّم الأعلى قيمة أولًا وقس المنافع باستمرار.</span><span class="LE">Value is the prioritization compass: deliver highest value first and measure benefits continuously.</span></p></div>
+      <div class="mini"><b>3) <span class="LA" style="display:inline">ادمج الجودة في العمليات والمخرجات</span><span class="LE">Embed Quality into Processes & Deliverables</span></b>
+        <p><span class="LA" style="display:inline">الجودة تُبنى لا تُفحص فقط — منع العيوب أرخص من إصلاحها.</span><span class="LE">Quality is built in, not merely inspected — prevention beats correction.</span></p></div>
+      <div class="mini"><b>4) <span class="LA" style="display:inline">كن قائدًا خاضعًا للمساءلة</span><span class="LE">Be an Accountable Leader</span></b>
+        <p><span class="LA" style="display:inline">تحمّل نتائج قراراتك بنزاهة، وراعِ الأثر على الموارد والمجتمع (روح الإشراف المسؤول).</span><span class="LE">Own your decisions' outcomes with integrity; steward resources and society responsibly.</span></p></div>
+      <div class="mini"><b>5) <span class="LA" style="display:inline">ادمج الاستدامة في جميع مجالات المشروع</span><span class="LE">Integrate Sustainability within All Project Areas</span></b>
+        <p><span class="LA" style="display:inline">مبدأ جديد كليًا: الأبعاد البيئية والاجتماعية والاقتصادية تدخل في كل قرار — لا تُقايَض بوفر قصير الأمد.</span><span class="LE">Entirely new: environmental, social, and economic dimensions enter every decision — never traded for short-term savings.</span></p></div>
+      <div class="mini"><b>6) <span class="LA" style="display:inline">ابنِ ثقافة ممكّنة</span><span class="LE">Build an Empowered Culture</span></b>
+        <p><span class="LA" style="display:inline">أمان نفسي، تفويض، وملكية جماعية — الفرق الممكّنة تتخذ قرارات أفضل وأسرع.</span><span class="LE">Psychological safety, delegation, shared ownership — empowered teams decide better and faster.</span></p></div>
+    </div>
+    <div class="exam"><b class="t">🎯 <span class="LA" style="display:inline">نقاط اختبار:</span><span class="LE">Exam Points:</span></b>
+      <span class="LA" style="display:inline">راعٍ يطلب حذف إجراءات بيئية «لتوفير 3%» → استحضر مبدأ الاستدامة والنظرة الشمولية: حلّل الأثر الكامل واعرض بدائل. مدير يتنصّل من نتائج قراراته → إخلال بمبدأ «القائد الخاضع للمساءلة». احذف من ذهنك «المبادئ الاثني عشر» — الاختبار الجديد على الستة.</span>
+      <span class="LE">A sponsor cutting green measures "to save 3%" → invoke Sustainability + Holistic View: analyze full impact, offer alternatives. A PM disowning outcomes → violates Accountable Leader. Forget "the twelve principles" — the new exam tests the six.</span>
+    </div>
+  </div>
+
+  <div class="card" data-topic="framework-3"><button class="readbtn" data-rb="framework-3" onclick="toggleRead(event,'framework-3')"><span class="LA" style="display:inline">✓ أنهيت</span><span class="LE">✓ Done</span></button>
+    <h3>🗂️ <span class="LA" style="display:inline">مجالات الأداء السبعة ومناطق التركيز الخمس</span><span class="LE">Seven Performance Domains & Five Focus Areas</span></h3>
+    <div class="LA" style="display:block"><p>أعاد الإصدار الثامن هيكلة المعيار حول <b>سبعة مجالات أداء</b> تصف «ماذا نُدير»، وأعاد مجموعات العمليات الخمس باسم <b>مناطق التركيز</b> تصف «متى وكيف تتدفق الإدارة»:</p></div>
+    <div class="LE"><p>The Eighth Edition restructures the Standard around <b>seven performance domains</b> ("what we manage") and brings back the five process groups as <b>Focus Areas</b> ("when/how management flows"):</p></div>
+    <div class="pillrow">
+      <span class="pill">1 <span class="LA" style="display:inline">الحوكمة</span><span class="LE">Governance</span></span>
+      <span class="pill">2 <span class="LA" style="display:inline">النطاق</span><span class="LE">Scope</span></span>
+      <span class="pill">3 <span class="LA" style="display:inline">الجدول الزمني</span><span class="LE">Schedule</span></span>
+      <span class="pill">4 <span class="LA" style="display:inline">الشؤون المالية</span><span class="LE">Finance</span></span>
+      <span class="pill">5 <span class="LA" style="display:inline">أصحاب المصلحة</span><span class="LE">Stakeholders</span></span>
+      <span class="pill">6 <span class="LA" style="display:inline">الموارد</span><span class="LE">Resources</span></span>
+      <span class="pill">7 <span class="LA" style="display:inline">المخاطر</span><span class="LE">Risk</span></span>
+    </div>
+    <div class="pillrow">
+      <span class="pill g"><span class="LA" style="display:inline">البدء</span><span class="LE">Initiating</span></span>
+      <span class="pill g"><span class="LA" style="display:inline">التخطيط</span><span class="LE">Planning</span></span>
+      <span class="pill g"><span class="LA" style="display:inline">التنفيذ</span><span class="LE">Executing</span></span>
+      <span class="pill g"><span class="LA" style="display:inline">المراقبة والتحكم</span><span class="LE">Monitoring & Controlling</span></span>
+      <span class="pill g"><span class="LA" style="display:inline">الإغلاق</span><span class="LE">Closing</span></span>
+    </div>
+    <div class="exam"><b class="t">🎯</b> <span class="LA" style="display:inline">لاحظ أن «الجودة» أصبحت مبدأً مدمجًا لا مجالًا مستقلًا، وأن «الشؤون المالية» أوسع من «التكلفة» القديمة (تشمل التمويل والاحتياطيات والتقارير المالية). الملاحق المهمة: X2 مكاتب إدارة المشاريع، X3 الذكاء الاصطناعي، X4 المشتريات.</span>
+    <span class="LE">Note that Quality became an embedded principle (not a standalone domain) and "Finance" is broader than the old "Cost" (funding, reserves, financial reporting). Key appendices: X2 PMOs, X3 Artificial Intelligence, X4 Procurement.</span></div>
+  </div>
+
+  <div class="card" data-topic="framework-4"><button class="readbtn" data-rb="framework-4" onclick="toggleRead(event,'framework-4')"><span class="LA" style="display:inline">✓ أنهيت</span><span class="LE">✓ Done</span></button>
+    <h3>🏛️ <span class="LA" style="display:inline">الحوكمة والأدوار والوثائق التأسيسية</span><span class="LE">Governance, Roles & Founding Documents</span></h3>
+    <div class="grid2">
+      <div class="mini"><b><span class="LA" style="display:inline">الراعي Sponsor</span><span class="LE">Sponsor</span></b><p><span class="LA" style="display:inline">يموّل، يعتمد الميثاق، يدافع عن المشروع أمام الإدارة العليا، ويحسم ما يتجاوز صلاحيات المدير.</span><span class="LE">Funds the project, approves the charter, champions it to executives, and decides beyond the PM's authority.</span></p></div>
+      <div class="mini"><b>PMO</b><p><span class="LA" style="display:inline">داعم (قوالب واستشارة) / ضابط (امتثال ومنهجية) / موجِّه (يدير المشاريع مباشرة). في البيئات الحديثة: مركز تمكين للقيمة.</span><span class="LE">Supportive (templates/advice) / Controlling (compliance) / Directive (manages projects). Modern stance: a value-enabling center.</span></p></div>
+      <div class="mini"><b><span class="LA" style="display:inline">حالة العمل Business Case</span><span class="LE">Business Case</span></b><p><span class="LA" style="display:inline">تبرير الاستثمار (المشكلة/الفرصة، الخيارات، الجدوى). تُراجع عند البوابات — وقد توصي بإيقاف المشروع.</span><span class="LE">Justifies the investment (problem/opportunity, options, feasibility). Revisited at gates — may recommend termination.</span></p></div>
+      <div class="mini"><b><span class="LA" style="display:inline">خطة إدارة المنافع</span><span class="LE">Benefits Management Plan</span></b><p><span class="LA" style="display:inline">من يملك كل منفعة؟ كيف ومتى تُقاس؟ تمتد لما بعد الإغلاق — مالك المنافع غالبًا الراعي أو الإدارة المستفيدة.</span><span class="LE">Who owns each benefit? How/when measured? Extends beyond closure — owner is usually the sponsor or benefiting unit.</span></p></div>
+    </div>
+    <div class="exam"><b class="t">🎯</b> <span class="LA" style="display:inline">«من يقيس المنافع بعد ستة أشهر من الإغلاق؟» → مالك المنافع في الخطة، وليس مدير المشروع الذي غادر. «مشروع بلا دعم تنفيذي يتعثر» → المشكلة رعاية Sponsorship.</span>
+    <span class="LE">"Who measures benefits six months post-closure?" → the benefits owner named in the plan, not the departed PM. "A project stalling without executive backing" → a sponsorship problem.</span></div>
+  </div>
+
+  <div class="card" data-topic="framework-5"><button class="readbtn" data-rb="framework-5" onclick="toggleRead(event,'framework-5')"><span class="LA" style="display:inline">✓ أنهيت</span><span class="LE">✓ Done</span></button>
+    <h3>🔧 <span class="LA" style="display:inline">التكييف ودورات الحياة</span><span class="LE">Tailoring & Life Cycles</span></h3>
+    <div class="LA" style="display:block"><p><b>التكييف</b> فصل مستقل في PMBOK®‎ 8: اختيار وموازنة العمليات والأدوات والنهج بما يناسب حجم المشروع ومخاطره وثقافة المنظمة — لا منهجية واحدة تناسب الجميع، ولا حذف عشوائي للحوكمة. <b>دورات الحياة:</b> تنبؤية (خطة مسبقة، تغيير مضبوط)، تكرارية (نموذج يُصقل دورة بعد دورة)، تزايدية (أجزاء مكتملة تتراكم)، تكيفية (تكرارية + تزايدية بتغذية راجعة سريعة)، وهجينة.</p></div>
+    <div class="LE"><p><b>Tailoring</b> gets its own PMBOK®‎ 8 chapter: selecting and balancing processes, tools, and approach to fit project size, risk, and organizational culture — no one-size-fits-all, and no reckless stripping of governance. <b>Life cycles:</b> predictive (upfront plan, controlled change), iterative (a model refined cycle by cycle), incremental (finished pieces accumulate), adaptive (iterative + incremental with rapid feedback), and hybrid.</p></div>
+    <div class="exam"><b class="t">🎯</b> <span class="LA" style="display:inline">تكراري = «نصقل الشيء نفسه»، تزايدي = «نسلّم قطعًا مكتملة تتراكم». مدير طبّق كل القوالب حرفيًا على مشروع صغير → فشل في التكييف.</span>
+    <span class="LE">Iterative = "refining the same thing"; incremental = "delivering accumulating finished pieces." A PM applying every template verbatim to a tiny project → a tailoring failure.</span></div>
+    <a class="practice" href="exam.html?course=pmp"><span class="LA" style="display:inline">🎯 تدرب على أسئلة هذا الفصل (35+ سؤالًا)</span><span class="LE">🎯 Practice this chapter (35+ questions)</span></a>
+  </div>
+</div>
+</section>
+
+<!-- ================================================================
+     الفصل 2: النهج الرشيق
+================================================================ -->
+<section class="ch" id="agile">
+  <div class="ch-head" onclick="toggleCh(this)"><div class="ic" style="background:linear-gradient(135deg,#1e8e4e,#34b26b)">🔄</div>
+    <div style="flex:1"><h2><span class="LA" style="display:inline">الفصل الثاني — النهج الرشيق Agile</span><span class="LE">Chapter 2 — The Agile Approach</span></h2>
+    <div class="tag">Scrum • Kanban • Estimation • Metrics — ~60% <span class="LA" style="display:inline">من الاختبار رشيق/هجين</span><span class="LE">of the exam is agile/hybrid</span></div></div><span class="chprog" data-chp="agile">0/0</span><span class="chev">▼</span></div>
+<div class="ch-body"></div>
+
+  <div class="ch-intro">
+    <div class="LA" style="display:block">نحو 60% من أسئلة الاختبار تمثل النهجين التكيفي والهجين. المطلوب ليس حفظ المصطلحات بل «التفكير الرشيق»: قيمة مبكرة، تغذية راجعة قصيرة الدورات، فريق ممكّن منظم ذاتيًا، وقائد خادم يزيل العوائق بدل أن يوزع الأوامر.</div>
+    <div class="LE">Roughly 60% of exam items represent adaptive and hybrid approaches. What's tested isn't vocabulary but "agile thinking": early value, short feedback loops, an empowered self-organizing team, and a servant leader who removes impediments rather than issuing orders.</div>
+  </div>
+
+  <div class="card" data-topic="agile-1"><button class="readbtn" data-rb="agile-1" onclick="toggleRead(event,'agile-1')"><span class="LA" style="display:inline">✓ أنهيت</span><span class="LE">✓ Done</span></button>
+    <h3>📜 <span class="LA" style="display:inline">التفكير الرشيق وقيم البيان</span><span class="LE">Agile Thinking & the Manifesto Values</span></h3>
+    <div class="LA" style="display:block"><p>بيان أجايل يقدّم أربع موازنات — الطرف الأيسر <b>أعلى قيمة</b> عند التعارض، دون إلغاء الأيمن: الأفراد وتفاعلاتهم فوق العمليات والأدوات، منتج يعمل فوق التوثيق الشامل، تعاون العميل فوق التفاوض التعاقدي، والاستجابة للتغيير فوق اتباع الخطة. الرشاقة لا تعني «بلا توثيق ولا عقود» — بل توثيقًا كافيًا وعقودًا تدعم التعاون.</p></div>
+    <div class="LE"><p>The Agile Manifesto states four trade-offs — the left side is <b>valued more</b> when in tension, without abolishing the right: individuals and interactions over processes and tools; working product over comprehensive documentation; customer collaboration over contract negotiation; responding to change over following a plan. Agile never means "no documentation, no contracts" — it means just-enough documentation and collaboration-friendly contracts.</p></div>
+    <div class="exam"><b class="t">🎯</b> <span class="LA" style="display:inline">أي خيار يقول «الأجايل يلغي التوثيق/العقود/الخطط» خيار خاطئ مصمم لاصطيادك.</span><span class="LE">Any option claiming "agile abolishes documentation/contracts/plans" is a trap.</span></div>
+  </div>
+
+  <div class="card" data-topic="agile-2"><button class="readbtn" data-rb="agile-2" onclick="toggleRead(event,'agile-2')"><span class="LA" style="display:inline">✓ أنهيت</span><span class="LE">✓ Done</span></button>
+    <h3>🌀 <span class="LA" style="display:inline">سكرم: المساءلات والفعاليات والقطع الأثرية</span><span class="LE">Scrum: Accountabilities, Events & Artifacts</span></h3>
+    <div class="vs"><table>
+      <tr><th><span class="LA" style="display:inline">العنصر</span><span class="LE">Element</span></th><th><span class="LA" style="display:inline">الجوهر</span><span class="LE">Essence</span></th><th>🎯</th></tr>
+      <tr><td><b>Product Owner</b></td><td><span class="LA" style="display:inline">يملك القيمة وترتيب قائمة الأعمال — صوت العميل الواحد</span><span class="LE">Owns value and backlog ordering — the single customer voice</span></td><td><span class="LA" style="display:inline">من يقرر الأولوية؟ دائمًا PO</span><span class="LE">Who sets priority? Always the PO</span></td></tr>
+      <tr><td><b>Scrum Master</b></td><td><span class="LA" style="display:inline">قائد خادم: ييسر، يدرّب، يزيل العوائق، يحمي الفريق</span><span class="LE">Servant leader: facilitates, coaches, removes impediments, shields the team</span></td><td><span class="LA" style="display:inline">لا يوزع مهامًا ولا يقيّم أفرادًا</span><span class="LE">Never assigns tasks or appraises people</span></td></tr>
+      <tr><td><b>Developers</b></td><td><span class="LA" style="display:inline">فريق متعدد المهارات منظم ذاتيًا يملك «كيف»</span><span class="LE">Cross-functional self-managing team owning the "how"</span></td><td><span class="LA" style="display:inline">هم من يقدّرون العمل — لا المدير</span><span class="LE">They estimate the work — not the manager</span></td></tr>
+      <tr><td><b>Sprint</b></td><td><span class="LA" style="display:inline">صندوق زمني ثابت ≤ شهر واحد (الشائع 1–4 أسابيع)</span><span class="LE">Fixed timebox ≤ one month (commonly 1–4 weeks)</span></td><td><span class="LA" style="display:inline">لا يُمدَّد ولا يُلغى هدفه عبثًا</span><span class="LE">Not extended; goal not casually voided</span></td></tr>
+      <tr><td><b>Daily Scrum</b></td><td><span class="LA" style="display:inline">15 دقيقة للفريق لمزامنة خطة اليوم وكشف العوائق</span><span class="LE">15 min for the team to sync the day's plan and surface blockers</span></td><td><span class="LA" style="display:inline">ليس تقرير حالة للمدير</span><span class="LE">Not a status report to management</span></td></tr>
+      <tr><td><b>Sprint Review</b></td><td><span class="LA" style="display:inline">فحص الناتج مع أصحاب المصلحة وجمع التغذية الراجعة</span><span class="LE">Inspect the increment with stakeholders; gather feedback</span></td><td><span class="LA" style="display:inline">عن «المنتج»</span><span class="LE">About the product</span></td></tr>
+      <tr><td><b>Retrospective</b></td><td><span class="LA" style="display:inline">تحسين «طريقة العمل» نفسها — آخر فعالية في السبرنت</span><span class="LE">Improve the way of working — last event of the sprint</span></td><td><span class="LA" style="display:inline">عن «العملية» لا المنتج</span><span class="LE">About the process, not the product</span></td></tr>
+      <tr><td><b>Backlog / Increment / DoD</b></td><td><span class="LA" style="display:inline">قائمة مرتبة حية • ناتج قابل للاستخدام • تعريف موحّد لمعنى «منجز»</span><span class="LE">A living ordered list • a usable increment • a shared Definition of Done</span></td><td><span class="LA" style="display:inline">خلاف «هل انتهت القصة؟» يحسمه DoD</span><span class="LE">"Is it done?" disputes → DoD decides</span></td></tr>
+    </table></div>
+    <div class="exam"><b class="t">🎯</b> <span class="LA" style="display:inline">اجتماع يومي تحول لتقرير حالة طويل للمدير → أعد الغرض: مزامنة الفريق لنفسه. مطوّر يعتبر القصة منجزة بلا اختبارات → المرجع DoD. من يحمي الفريق من مقاطعات الإدارة أثناء السبرنت؟ سكرم ماستر.</span>
+    <span class="LE">A daily that became a long status report → restore its purpose: the team syncing for itself. "Code done, no tests" → DoD decides. Who shields the team mid-sprint? The Scrum Master.</span></div>
+  </div>
+
+  <div class="card" data-topic="agile-3"><button class="readbtn" data-rb="agile-3" onclick="toggleRead(event,'agile-3')"><span class="LA" style="display:inline">✓ أنهيت</span><span class="LE">✓ Done</span></button>
+    <h3>📝 <span class="LA" style="display:inline">قصص المستخدم والتقدير</span><span class="LE">User Stories & Estimation</span></h3>
+    <div class="LA" style="display:block"><p>الصيغة: «بصفتي <b>[دورًا]</b> أريد <b>[وظيفة]</b> حتى <b>[قيمة]</b>» + معايير قبول. جودة القصة بمعيار <b>INVEST</b>: مستقلة، قابلة للتفاوض، ذات قيمة، قابلة للتقدير، صغيرة، قابلة للاختبار. <b>نقاط القصة</b> وحدة نسبية (حجم + تعقيد + غموض) تُقدَّر جماعيًا (بوكر التخطيط) — قيمتها في الفهم المشترك والتزام الفريق، لذا لا تُفرَض من خارج الفريق ولا يعوضها رقم آلي. ترتيب الأولويات: <b>MoSCoW</b> (M = لا يُطلق الإصدار بدونها)، وقيمة/جهد، وWSJF في البيئات الموسعة.</p></div>
+    <div class="LE"><p>Format: "As a <b>[role]</b> I want <b>[capability]</b> so that <b>[value]</b>" + acceptance criteria. Story quality via <b>INVEST</b>: Independent, Negotiable, Valuable, Estimable, Small, Testable. <b>Story points</b> are a relative unit (size + complexity + uncertainty) estimated collectively (planning poker) — their value lies in shared understanding and team commitment, so they're never imposed from outside nor replaced by an automated number. Prioritization: <b>MoSCoW</b> (M = the release can't ship without it), value/effort, and WSJF at scale.</p></div>
+    <div class="exam"><b class="t">🎯</b> <span class="LA" style="display:inline">قصة تمتد ثلاثة سبرنتات وتعتمد على أربع قصص → تنتهك Small وIndependent فتُقسَّم. مدير مالي يريد فرض تقدير آلي بالساعات → الذكاء الاصطناعي مدخل استرشادي والفريق يملك التقدير النهائي.</span>
+    <span class="LE">A story spanning three sprints with four dependencies → violates Small & Independent, so split it. A CFO forcing automated hour estimates → AI can inform; the team owns the final estimate.</span></div>
+  </div>
+
+  <div class="card" data-topic="agile-4"><button class="readbtn" data-rb="agile-4" onclick="toggleRead(event,'agile-4')"><span class="LA" style="display:inline">✓ أنهيت</span><span class="LE">✓ Done</span></button>
+    <h3>📊 <span class="LA" style="display:inline">كانبان والمقاييس الرشيقة</span><span class="LE">Kanban & Agile Metrics</span></h3>
+    <div class="grid2">
+      <div class="mini"><b>WIP Limits</b><p><span class="LA" style="display:inline">حدود العمل الجاري تكشف الاختناقات وتفرض «أنهِ قبل أن تبدأ» — اتساع حزام WIP في مخطط CFD = اختناق.</span><span class="LE">Work-in-progress limits expose bottlenecks and enforce "finish before you start" — a widening WIP band on a CFD = a bottleneck.</span></p></div>
+      <div class="mini"><b>Lead vs Cycle Time</b><p><span class="LA" style="display:inline">Lead من تسجيل الطلب للتسليم (منظور العميل)؛ Cycle من بدء العمل للإنجاز (منظور الفريق).</span><span class="LE">Lead: request-to-delivery (customer view); Cycle: start-to-finish (team view).</span></p></div>
+      <div class="mini"><b>Velocity</b><p><span class="LA" style="display:inline">متوسط النقاط المنجزة/سبرنت — للتنبؤ الداخلي، ولا تُقارن بين الفرق. المتبقي ÷ السرعة = عدد السبرنتات.</span><span class="LE">Average completed points/sprint — for internal forecasting; never compare teams. Remaining ÷ velocity = sprints needed.</span></p></div>
+      <div class="mini"><b>Burndown / Burnup</b><p><span class="LA" style="display:inline">التنازلي: المتبقي (فوق الخط المثالي = تأخر). التصاعدي: المنجز مقابل خط النطاق — يكشف زحف النطاق الذي يخفيه التنازلي.</span><span class="LE">Burndown: remaining (above ideal = behind). Burnup: completed vs. a scope line — reveals scope creep the burndown hides.</span></p></div>
+      <div class="mini"><b><span class="LA" style="display:inline">الدين التقني</span><span class="LE">Technical Debt</span></b><p><span class="LA" style="display:inline">تكلفة مؤجلة لاختصارات تقنية — يُسدَّد بإعادة الهيكلة المستمرة وسعة مخصصة كل سبرنت.</span><span class="LE">Deferred cost of shortcuts — repaid via continuous refactoring and reserved sprint capacity.</span></p></div>
+      <div class="mini"><b><span class="LA" style="display:inline">ميثاق الفريق</span><span class="LE">Team Charter</span></b><p><span class="LA" style="display:inline">قيم وقواعد يضعها الفريق بنفسه (يختلف عن ميثاق المشروع الذي يعتمده الراعي).</span><span class="LE">Values and ground rules the team writes itself (distinct from the sponsor-approved project charter).</span></p></div>
+    </div>
+    <div class="exam"><b class="t">🎯</b> <span class="LA" style="display:inline">حساب جاهز: سرعة 30، متبقٍ 90 → 3 سبرنتات. سرعة 25 (سبرنتات أسبوعين)، متبقٍ 150، والمعلم بعد 10 أسابيع → يلزم 12 أسبوعًا = تأخر متوقع، صارح الحوكمة الآن بخيارات النطاق/الموعد.</span>
+    <span class="LE">Quick math: velocity 30, 90 remaining → 3 sprints. Velocity 25 (2-week sprints), 150 remaining, milestone in 10 weeks → 12 weeks needed = forecast late; raise scope/date options with governance now.</span></div>
+    <a class="practice" href="exam.html?course=pmp"><span class="LA" style="display:inline">🎯 تدرب على أسئلة النهج الرشيق (50+ سؤالًا)</span><span class="LE">🎯 Practice the Agile chapter (50+ questions)</span></a>
+  </div>
+</div>
+</section>
+
+<!-- ================================================================
+     الفصل 3: النهج التنبؤي
+================================================================ -->
+<section class="ch" id="predictive">
+  <div class="ch-head" onclick="toggleCh(this)"><div class="ic" style="background:linear-gradient(135deg,#2f6fb2,#1b3a5b)">📐</div>
+    <div style="flex:1"><h2><span class="LA" style="display:inline">الفصل الثالث — النهج التنبؤي Predictive</span><span class="LE">Chapter 3 — The Predictive Approach</span></h2>
+    <div class="tag">Scope • Schedule/CPM • EVM • Quality • Risk Responses • Contracts — ~40% <span class="LA" style="display:inline">من الاختبار</span><span class="LE">of the exam</span></div></div><span class="chprog" data-chp="predictive">0/0</span><span class="chev">▼</span></div>
+<div class="ch-body"></div>
+
+  <div class="ch-intro">
+    <div class="LA" style="display:block">النهج التنبؤي يناسب المتطلبات الواضحة المستقرة: خطة شاملة مسبقة، خطوط أساس معتمدة، وتغيير مضبوط رسميًا. هنا تتركز الأسئلة الحسابية (EVM، المسار الحرج، قنوات الاتصال) وأسئلة «ما أول خطوة؟» في التغيير والمخاطر.</div>
+    <div class="LE">Predictive fits clear, stable requirements: an upfront comprehensive plan, approved baselines, and formal change control. This is where the calculations live (EVM, critical path, communication channels) and the classic "what is the FIRST step?" questions on change and risk.</div>
+  </div>
+
+  <div class="card" data-topic="predictive-1"><button class="readbtn" data-rb="predictive-1" onclick="toggleRead(event,'predictive-1')"><span class="LA" style="display:inline">✓ أنهيت</span><span class="LE">✓ Done</span></button>
+    <h3>📋 <span class="LA" style="display:inline">الميثاق والنطاق وهيكل تجزئة العمل</span><span class="LE">Charter, Scope & the WBS</span></h3>
+    <div class="LA" style="display:block"><p><b>الميثاق</b> يخوّل المشروع ومديره رسميًا — مدخلاته الأساسية وثائق العمل (حالة العمل + خطة المنافع) والاتفاقيات. <b>بيان النطاق</b> يوثق النطاق والتسليمات ومعايير القبول <b>والاستثناءات صراحةً</b>. <b>WBS</b> تفكيك هرمي للتسليمات بقاعدة 100% (كل النطاق ولا شيء غيره)، وأدنى مستوياته <b>حزمة العمل</b> حيث يُقدَّر ويُسنَد ويُراقَب. <b>Gold Plating</b> إضافة غير مطلوبة «لإسعاد العميل» = خطأ يستهلك موارد ويضيف مخاطر، و<b>Scope Creep</b> تغييرات غير مضبوطة. <b>التحقق من صحة النطاق</b> = قبول العميل الرسمي للتسليمات (يختلف عن رقابة الجودة = مطابقة المواصفات داخليًا).</p></div>
+    <div class="LE"><p>The <b>charter</b> formally authorizes the project and its PM — key inputs are the business documents (business case + benefits plan) and agreements. The <b>scope statement</b> records scope, deliverables, acceptance criteria, <b>and explicit exclusions</b>. The <b>WBS</b> hierarchically decomposes deliverables under the 100% rule (all the scope, nothing but the scope); its lowest level is the <b>work package</b> where estimating, assignment, and control happen. <b>Gold plating</b> = unrequested extras "to please the client" — a mistake adding cost and risk; <b>scope creep</b> = uncontrolled change. <b>Validate Scope</b> = the customer's formal acceptance (distinct from Control Quality = internal spec conformance).</p></div>
+    <div class="exam"><b class="t">🎯</b> <span class="LA" style="display:inline">«فحصت الجودة المخرج فطابق المواصفات لكن العميل رفضه» → الفحص QC والرفض في Validate Scope: المطابقة ≠ الملاءمة للاحتياج.</span>
+    <span class="LE">"QC passed it against specs, yet the customer refused acceptance" → inspection is QC; refusal happens in Validate Scope: conformance ≠ fitness for need.</span></div>
+  </div>
+
+  <div class="card" data-topic="predictive-2"><button class="readbtn" data-rb="predictive-2" onclick="toggleRead(event,'predictive-2')"><span class="LA" style="display:inline">✓ أنهيت</span><span class="LE">✓ Done</span></button>
+    <h3>🗓️ <span class="LA" style="display:inline">الجدول الزمني والمسار الحرج</span><span class="LE">Schedule & the Critical Path</span></h3>
+    <div class="LA" style="display:block"><p><b>المسار الحرج</b> أطول مسار عبر الشبكة وأقصر مدة ممكنة للمشروع — أنشطته <b>فائضها صفر</b>: أي تأخير فيها يؤخر المشروع كله. <b>الفائض الكلي Total Float</b> ما يحتمله النشاط دون تأخير المشروع. <b>ضغط الجدول:</b> Fast Tracking (توازي الأنشطة → يزيد المخاطر) وCrashing (موارد إضافية → يزيد التكلفة). <b>Lag</b> انتظار مفروض بين نشاطين، و<b>Lead</b> تعجيل بالتداخل. <b>PERT:</b> (متفائل + 4×الأرجح + متشائم) ÷ 6.</p></div>
+    <div class="LE"><p>The <b>critical path</b> is the longest network path and the shortest possible project duration — its activities have <b>zero float</b>: any delay delays the whole project. <b>Total float</b> is what an activity can absorb without delaying the project. <b>Compression:</b> fast tracking (parallelize → more risk) vs. crashing (add resources → more cost). <b>Lag</b> = imposed wait between activities; <b>lead</b> = overlap acceleration. <b>PERT:</b> (O + 4M + P) ÷ 6.</p></div>
+    <div class="formula">PERT = (O + 4M + P) / 6    |    Channels = n(n−1)/2    |    Critical Path ⇒ Float = 0</div>
+    <div class="exam"><b class="t">🎯</b> <span class="LA" style="display:inline">اقتراح تأجيل نشاط فائضه صفر «لتفريغ مورد» → رفض فوري: إنه على المسار الحرج. قنوات الاتصال تحسب بالمدير: 6 أعضاء + المدير = 7 ⇒ 21 قناة؛ انضم 3 ⇒ 10 أشخاص = 45 ⇒ الزيادة 24.</span>
+    <span class="LE">Delaying a zero-float activity "to free a resource" → refuse: it's on the critical path. Channels include the PM: 6 members + PM = 7 ⇒ 21; add 3 ⇒ 10 people = 45 ⇒ increase of 24.</span></div>
+  </div>
+
+  <div class="card" data-topic="predictive-3"><button class="readbtn" data-rb="predictive-3" onclick="toggleRead(event,'predictive-3')"><span class="LA" style="display:inline">✓ أنهيت</span><span class="LE">✓ Done</span></button>
+    <h3>💰 <span class="LA" style="display:inline">القيمة المكتسبة EVM — كل الصيغ في مكان واحد</span><span class="LE">Earned Value — Every Formula in One Place</span></h3>
+    <div class="formula">CV = EV − AC          SV = EV − PV
+CPI = EV / AC         SPI = EV / PV
+EAC = BAC / CPI       (typical variance)
+EAC = AC + (BAC − EV) (atypical / one-off)
+ETC = EAC − AC        VAC = BAC − EAC
+TCPI = (BAC − EV) / (BAC − AC)</div>
+    <div class="LA" style="display:block"><p>القراءة: سالب/أقل من 1 = سيئ، موجب/أكبر من 1 = جيد. <b>CPI 0.85</b> = كل ريال يُنفق ينتج 85 هللة قيمة (تجاوز للتكلفة). <b>TCPI أكبر من 1</b> = الأداء المطلوب مستقبلًا أصعب من الحالي لإنهاء العمل بالميزانية. <b>الاحتياطيات:</b> الطوارئ Contingency للمخاطر المعروفة (يملكها مدير المشروع وتدخل خط الأساس)، والإدارية Management للمجهول-المجهول (تتطلب موافقة الإدارة وخارج خط الأساس).</p></div>
+    <div class="LE"><p>Reading: negative/&lt;1 = bad; positive/&gt;1 = good. <b>CPI 0.85</b> = every unit spent earns 0.85 of value (over budget). <b>TCPI &gt; 1</b> = required future efficiency exceeds current to finish within budget. <b>Reserves:</b> contingency for known-unknowns (PM-controlled, inside the baseline) vs. management reserve for unknown-unknowns (needs management approval, outside the baseline).</p></div>
+    <div class="exam"><b class="t">🎯</b> <span class="LA" style="display:inline">EV=60k وPV=75k ⇒ SPI=0.8 متأخر. BAC=400k وCPI=0.8 ⇒ EAC=500k. «CV سالب وSV موجب» = متجاوز للميزانية ومتقدم عن الجدول — احفظ اتجاهات الإشارات.</span>
+    <span class="LE">EV=60k, PV=75k ⇒ SPI=0.8 (behind). BAC=400k, CPI=0.8 ⇒ EAC=500k. "CV negative, SV positive" = over budget yet ahead of schedule — memorize the sign directions.</span></div>
+  </div>
+
+  <div class="card" data-topic="predictive-4"><button class="readbtn" data-rb="predictive-4" onclick="toggleRead(event,'predictive-4')"><span class="LA" style="display:inline">✓ أنهيت</span><span class="LE">✓ Done</span></button>
+    <h3>🛡️ <span class="LA" style="display:inline">استجابات المخاطر والجودة</span><span class="LE">Risk Responses & Quality</span></h3>
+    <div class="vs"><table>
+      <tr><th><span class="LA" style="display:inline">تهديد</span><span class="LE">Threat</span></th><th><span class="LA" style="display:inline">فرصة</span><span class="LE">Opportunity</span></th><th><span class="LA" style="display:inline">المعنى</span><span class="LE">Meaning</span></th></tr>
+      <tr><td><span class="LA" style="display:inline">تجنّب Avoid</span><span class="LE">Avoid</span></td><td><span class="LA" style="display:inline">استغلال Exploit</span><span class="LE">Exploit</span></td><td><span class="LA" style="display:inline">إلغاء عدم اليقين: منع التهديد كليًا / ضمان الفرصة 100%</span><span class="LE">Remove uncertainty: eliminate the threat / guarantee the opportunity</span></td></tr>
+      <tr><td><span class="LA" style="display:inline">نقل Transfer (تأمين/عقد)</span><span class="LE">Transfer (insurance/contract)</span></td><td><span class="LA" style="display:inline">مشاركة Share</span><span class="LE">Share</span></td><td><span class="LA" style="display:inline">تحويل الأثر/المكسب لطرف ثالث</span><span class="LE">Shift the impact/gain to a third party</span></td></tr>
+      <tr><td><span class="LA" style="display:inline">تخفيف Mitigate</span><span class="LE">Mitigate</span></td><td><span class="LA" style="display:inline">تعزيز Enhance</span><span class="LE">Enhance</span></td><td><span class="LA" style="display:inline">تقليل/زيادة الاحتمالية أو الأثر دون ضمان</span><span class="LE">Reduce/raise probability or impact, no guarantee</span></td></tr>
+      <tr><td colspan="2"><span class="LA" style="display:inline">قبول Accept (سلبي أو باحتياطي)</span><span class="LE">Accept (passive or with reserve)</span></td><td><span class="LA" style="display:inline">لا إجراء استباقي</span><span class="LE">No proactive action</span></td></tr>
+    </table></div>
+    <div class="LA" style="display:block"><p><b>خطر ثانوي</b> ينشأ من تنفيذ استجابة؛ <b>متبقٍ</b> ما يبقى بعدها. <b>تكلفة الجودة:</b> منع (تدريب/معايرة) + تقييم (فحص/اختبار) = تكلفة المطابقة؛ فشل داخلي (إعادة عمل) + خارجي (ضمانات/استدعاء/سمعة) = عدم المطابقة — والخارجي الأغلى دائمًا. <b>مخطط التحكم:</b> نقطة خارج الحدود أو «قاعدة السبعة» (7 نقاط متتالية بجانب واحد) = خارج السيطرة فابحث عن سبب خاص. <b>باريتو</b> يرتب الأسباب لكشف القلة الحيوية 80/20، و<b>إيشيكاوا</b> يستكشف الأسباب الجذرية.</p></div>
+    <div class="LE"><p><b>Secondary risk</b> arises from executing a response; <b>residual</b> remains after it. <b>Cost of Quality:</b> prevention (training/calibration) + appraisal (inspection/testing) = conformance; internal failure (rework) + external failure (warranty/recall/reputation) = non-conformance — external is always costliest. <b>Control chart:</b> a point beyond limits or the "rule of seven" (7 consecutive points on one side) = out of control; hunt the assignable cause. <b>Pareto</b> ranks causes (vital few, 80/20); <b>Ishikawa</b> explores root causes.</p></div>
+  </div>
+
+  <div class="card" data-topic="predictive-5"><button class="readbtn" data-rb="predictive-5" onclick="toggleRead(event,'predictive-5')"><span class="LA" style="display:inline">✓ أنهيت</span><span class="LE">✓ Done</span></button>
+    <h3>📜 <span class="LA" style="display:inline">العقود والتغيير والفريق</span><span class="LE">Contracts, Change & the Team</span></h3>
+    <div class="vs"><table>
+      <tr><th><span class="LA" style="display:inline">العقد</span><span class="LE">Contract</span></th><th><span class="LA" style="display:inline">آلية الدفع</span><span class="LE">Payment</span></th><th><span class="LA" style="display:inline">أعلى مخاطر التكلفة على</span><span class="LE">Highest cost risk on</span></th><th><span class="LA" style="display:inline">متى</span><span class="LE">When</span></th></tr>
+      <tr><td>FFP</td><td><span class="LA" style="display:inline">سعر ثابت</span><span class="LE">Fixed price</span></td><td><b><span class="LA" style="display:inline">البائع</span><span class="LE">Seller</span></b></td><td><span class="LA" style="display:inline">نطاق واضح تمامًا</span><span class="LE">Fully clear scope</span></td></tr>
+      <tr><td>CPFF / CPIF</td><td><span class="LA" style="display:inline">التكاليف + أتعاب/حافز</span><span class="LE">Costs + fee/incentive</span></td><td><b><span class="LA" style="display:inline">المشتري</span><span class="LE">Buyer</span></b></td><td><span class="LA" style="display:inline">نطاق غامض/بحثي — CPIF بصيغة تقاسم وفر</span><span class="LE">Uncertain/R&D scope — CPIF adds a sharing formula</span></td></tr>
+      <tr><td>T&M</td><td><span class="LA" style="display:inline">معدل زمني + مواد</span><span class="LE">Time rate + materials</span></td><td><span class="LA" style="display:inline">مشترك (بسقف عادة)</span><span class="LE">Shared (usually capped)</span></td><td><span class="LA" style="display:inline">تعزيز كوادر وبدء سريع</span><span class="LE">Staff augmentation, quick start</span></td></tr>
+    </table></div>
+    <div class="LA" style="display:block"><p><b>التغيير — التسلسل الذهبي:</b> وثّق الطلب ← <b>قيّم الأثر أولًا</b> على كل القيود ← اعرضه على CCB ← نفّذ المعتمد وحدّث الوثائق وأبلغ. لا تنفيذ فوري إرضاءً للعميل ولا رفض تلقائي ولا تصعيد قبل التحليل. <b>خط أساس قياس الأداء PMB</b> = نطاق + جدول + تكلفة. <b>الفريق:</b> مراحل تاكمان (تشكيل ← عصف/صراعات ← تقنين ← أداء ← إنهاء)؛ حل النزاع الأفضل <b>التعاون/حل المشكلة</b> (فوز-فوز يعالج الجذور)؛ هيرزبرغ: الراتب والأمان عوامل صحية تمنع الاستياء ولا تحفّز — التحفيز من الإنجاز والتقدير والنمو؛ RACI: مساءل واحد فقط (A) لكل نشاط.</p></div>
+    <div class="LE"><p><b>Change — the golden sequence:</b> document the request → <b>assess impact FIRST</b> across all constraints → present to the CCB → implement approvals, update documents, communicate. Never instant execution to please the client, never automatic rejection, never escalation before analysis. <b>PMB</b> = scope + schedule + cost baselines. <b>Team:</b> Tuckman (forming → storming/conflict → norming → performing → adjourning); best conflict mode is <b>collaborate/problem-solve</b> (win-win at root causes); Herzberg: salary and safety are hygiene factors preventing dissatisfaction but not motivating — motivation comes from achievement, recognition, growth; RACI: exactly one Accountable per activity.</p></div>
+    <div class="exam"><b class="t">🎯</b> <span class="LA" style="display:inline">أي سؤال «طلب العميل تغييرًا — ما أول خطوة؟» ⇒ تقييم الأثر. «ارتفعت أسعار المواد 30% في FFP — من يتحمل؟» ⇒ البائع. فريق جديد بدأت فيه الصراعات ⇒ مرحلة العصف Storming وهي طبيعية تُدار لا تُقمع.</span>
+    <span class="LE">Any "customer requested a change — first step?" ⇒ impact assessment. "Materials rose 30% under FFP — who bears it?" ⇒ the seller. A new team hitting conflicts ⇒ storming: normal, to be managed not suppressed.</span></div>
+    <a class="practice" href="exam.html?course=pmp"><span class="LA" style="display:inline">🎯 تدرب على أسئلة النهج التنبؤي (50+ سؤالًا)</span><span class="LE">🎯 Practice the Predictive chapter (50+ questions)</span></a>
+  </div>
+</div>
+</section>
+
+<!-- ================================================================
+     الفصل 4: النهج المختلط
+================================================================ -->
+<section class="ch" id="hybrid">
+  <div class="ch-head" onclick="toggleCh(this)"><div class="ic" style="background:linear-gradient(135deg,#6b4fa1,#8f6fd0)">🧩</div>
+    <div style="flex:1"><h2><span class="LA" style="display:inline">الفصل الرابع — النهج المختلط Hybrid</span><span class="LE">Chapter 4 — The Hybrid Approach</span></h2>
+    <div class="tag">Tailored blends • Stacey • AgileEVM • Dual change paths</div></div><span class="chprog" data-chp="hybrid">0/0</span><span class="chev">▼</span></div>
+<div class="ch-body"></div>
+
+  <div class="ch-intro">
+    <div class="LA" style="display:block">الهجين ليس «شلالًا + اجتماعًا يوميًا» — بل مزج مقصود ومصمم: عناصر تنبؤية لما هو ثابت وتنظيمي، وتكيفية لما هو غامض ومتغير، تحت حوكمة واحدة. أسئلته من الأكثر تمييزًا للناجحين لأنها تختبر الحكم المهني في اختيار الأداة المناسبة للسياق.</div>
+    <div class="LE">Hybrid isn't "waterfall plus a daily standup" — it's a deliberate, designed blend: predictive elements for the fixed and regulated, adaptive elements for the ambiguous and changing, under one governance. Its questions best separate passers because they test professional judgment in matching tool to context.</div>
+  </div>
+
+  <div class="card" data-topic="hybrid-1"><button class="readbtn" data-rb="hybrid-1" onclick="toggleRead(event,'hybrid-1')"><span class="LA" style="display:inline">✓ أنهيت</span><span class="LE">✓ Done</span></button>
+    <h3>🧭 <span class="LA" style="display:inline">متى ولماذا وكيف تُصمَّم التوليفة</span><span class="LE">When, Why & How to Design the Blend</span></h3>
+    <div class="LA" style="display:block"><p><b>مصفوفة ستيسي:</b> كلما زاد غموض المتطلبات وعدم يقين التقنية مال القرار نحو التكيفي/الهجين؛ الوضوح التام = تنبؤي يكفي. <b>عوامل التكييف:</b> وضوح المتطلبات، تقلب التقنية، الامتثال، الثقافة، توزع الفريق، شهية المخاطر — والتكييف يجري <b>على مستوى كل تسليم</b> لا المشروع ككل. <b>الأنماط:</b> متوازٍ (ترخيص تنبؤي + برمجيات رشيقة بنقاط تكامل)، تتابعي (MVP رشيق للاستكشاف ثم توسع تنبؤي)، وبوابات مراحل تحتضن سبرنتات — تُعرض عند كل بوابة القيمة المسلَّمة فعليًا مقابل معاييرها وحالة العمل.</p></div>
+    <div class="LE"><p><b>Stacey matrix:</b> the more requirements ambiguity and technology uncertainty, the more adaptive/hybrid; full clarity = predictive suffices. <b>Tailoring factors:</b> requirements clarity, tech volatility, compliance, culture, team distribution, risk appetite — applied <b>per deliverable</b>, not only per project. <b>Patterns:</b> parallel (predictive licensing + agile software with planned integration points), sequential (agile MVP for discovery, then predictive scale-up), and stage gates wrapping sprints — each gate reviews actually delivered value against its criteria and the business case.</p></div>
+  </div>
+
+  <div class="card" data-topic="hybrid-2"><button class="readbtn" data-rb="hybrid-2" onclick="toggleRead(event,'hybrid-2')"><span class="LA" style="display:inline">✓ أنهيت</span><span class="LE">✓ Done</span></button>
+    <h3>🔗 <span class="LA" style="display:inline">أدوات الهجين المميزة</span><span class="LE">Hybrid's Signature Tools</span></h3>
+    <div class="grid2">
+      <div class="mini"><b>WBS + Backlog</b><p><span class="LA" style="display:inline">مستويات WBS العليا تؤطر النطاق والحوكمة، وتتحول حزم المكونات المتغيرة إلى Epics تُفصَّل في قائمة مرتبة.</span><span class="LE">Upper WBS levels frame scope and governance; volatile component packages become epics detailed in an ordered backlog.</span></p></div>
+      <div class="mini"><b>AgileEVM</b><p><span class="LA" style="display:inline">النقاط المخططة = PV والمنجزة = EV مع AC من النظام المالي ⇒ CPI/SPI على مستوى الإصدارات — لغة القيمة للتنفيذيين دون إثقال الفريق.</span><span class="LE">Planned points = PV, completed = EV, AC from finance ⇒ release-level CPI/SPI — executive value language without burdening the team.</span></p></div>
+      <div class="mini"><b><span class="LA" style="display:inline">DoD مشترك</span><span class="LE">Shared DoD</span></b><p><span class="LA" style="display:inline">تعريف موحد لمعنى «منجز» ومعايير قبول عند واجهات التكامل بين الفريق الرشيق والتنبؤي — يمنع «إنجازًا» لا يقبله الآخر.</span><span class="LE">One Definition of Done and acceptance criteria at integration interfaces between agile and predictive teams — prevents "done" one side won't accept.</span></p></div>
+      <div class="mini"><b><span class="LA" style="display:inline">مساران للتغيير</span><span class="LE">Dual Change Paths</span></b><p><span class="LA" style="display:inline">خطوط الأساس التنبؤية عبر تقييم الأثر ثم CCB؛ أولويات القائمة يعيد ترتيبها مالك المنتج ضمن صلاحياته — والحوكمة تحدد حدود كل مسار.</span><span class="LE">Predictive baselines via impact assessment then CCB; backlog priorities reordered by the PO within delegated authority — governance defines each path's limits.</span></p></div>
+      <div class="mini"><b><span class="LA" style="display:inline">العقود الهجينة</span><span class="LE">Hybrid Contracts</span></b><p><span class="LA" style="display:inline">FFP للثابت + صيغ رشيقة للمتغير: سعر ثابت لكل تكرار، نطاق قابل للتبديل بسعة ثابتة، أو اتفاقية إطارية بأوامر عمل وبند إنهاء مبكر مقابل قيمة.</span><span class="LE">FFP for the stable + agile structures for the variable: fixed price per iteration, swappable scope at fixed capacity, or a master agreement with work orders and early-termination-for-value.</span></p></div>
+      <div class="mini"><b><span class="LA" style="display:inline">طبقة ترجمة القياس</span><span class="LE">Metric Translation Layer</span></b><p><span class="LA" style="display:inline">تحويل مقاييس الفريق (سرعة/حرق) إلى مؤشرات معالم وقيمة وتكلفة يفهمها التنفيذيون — مدير المشروع الهجين «مترجم».</span><span class="LE">Convert team metrics (velocity/burn) into milestone, value, and cost indicators executives grasp — the hybrid PM is a translator.</span></p></div>
+    </div>
+    <div class="exam"><b class="t">🎯</b> <span class="LA" style="display:inline">قصة رشيقة تعتمد على مخرَج تنبؤي بعد شهرين → أبرز الاعتمادية على خارطة الطريق، أعد الترتيب، وحل مرحلي (Mock) مع مزامنة. حوكمة «كل شيء يُصعَّد للجنة» → البديل الصحيح عتبات ومسارات تصعيد معلنة لكل مستوى.</span>
+    <span class="LE">An agile story depending on a predictive deliverable two months out → surface the dependency on the roadmap, reorder, stub/mock interim, synchronize. "Everything escalates to the committee" governance → the right alternative is declared thresholds and escalation paths per level.</span></div>
+    <a class="practice" href="exam.html?course=pmp"><span class="LA" style="display:inline">🎯 تدرب على أسئلة النهج المختلط (50+ سؤالًا)</span><span class="LE">🎯 Practice the Hybrid chapter (50+ questions)</span></a>
+  </div>
+</div>
+</section>
+
+<!-- ================================================================
+     مجالات ECO الثلاثة
+================================================================ -->
+<section class="ch" id="people">
+  <div class="ch-head" onclick="toggleCh(this)"><div class="ic" style="background:linear-gradient(135deg,#4B2E83,#6C4AB6)">👥</div>
+    <div style="flex:1"><h2><span class="LA" style="display:inline">مجال الأشخاص — People (33%)</span><span class="LE">People Domain — 33%</span></h2>
+    <div class="tag">ECO 2026 • 8 <span class="LA" style="display:inline">مهام</span><span class="LE">tasks</span> ≈ 61 <span class="LA" style="display:inline">سؤالًا في الاختبار</span><span class="LE">questions on the exam</span></div></div><span class="chprog" data-chp="people">0/0</span><span class="chev">▼</span></div>
+<div class="ch-body"></div>
+  <div class="ch-intro">
+    <div class="LA" style="display:block">ثلث الاختبار تقريبًا. القاعدة الذهبية في كل سيناريوهاته: <b>تواصل مباشرة أولًا، افهم قبل أن تحكم، أشرك قبل أن تفرض، وصعّد آخر الحلول</b>. أي خيار يتجاهل أو يعاقب أو يتجاوز الحوار غالبًا خاطئ.</div>
+    <div class="LE">About a third of the exam. The golden rule across its scenarios: <b>communicate directly first, understand before judging, involve before imposing, escalate last</b>. Options that ignore, punish, or bypass dialogue are usually wrong.</div>
+  </div>
+  <div class="card" data-topic="people-1"><button class="readbtn" data-rb="people-1" onclick="toggleRead(event,'people-1')"><span class="LA" style="display:inline">✓ أنهيت</span><span class="LE">✓ Done</span></button><div class="grid2">
+    <div class="mini"><b><span class="tasknum">1</span> <span class="LA" style="display:inline">تطوير رؤية مشتركة</span><span class="LE">Develop a Common Vision</span></b>
+      <p><span class="LA" style="display:inline">اعتماد الرؤية رسميًا ≠ فهمها المشترك؛ عالج التفسيرات المتباعدة بجلسات مواءمة مبكرة وأبقِ الرؤية حية ومحدّثة، وفكك سوء الفهم لجذوره.</span><span class="LE">Formal sign-off ≠ shared understanding; fix divergent interpretations with early alignment sessions, keep the vision current, and break misunderstandings down to root cause.</span></p></div>
+    <div class="mini"><b><span class="tasknum">2</span> <span class="LA" style="display:inline">إدارة النزاعات</span><span class="LE">Manage Conflicts</span></b>
+      <p><span class="LA" style="display:inline">حدد المصدر وحلّل السياق ثم استراتيجية متفقًا عليها. التعاون/حل المشكلة هو المفضل؛ قواعد أرضية مشتركة تُدار خروقاتها بحزم هادئ. النزاع الصحي على الأفكار مفيد.</span><span class="LE">Identify the source, analyze context, apply an agreed strategy. Collaborate/problem-solve is preferred; shared ground rules with calmly enforced violations. Healthy task conflict is useful.</span></p></div>
+    <div class="mini"><b><span class="tasknum">3</span> <span class="LA" style="display:inline">قيادة فريق المشروع</span><span class="LE">Lead the Project Team</span></b>
+      <p><span class="LA" style="display:inline">توقعات واضحة، تمكين وتفويض، تمثيل صوت الفريق أمام الإدارة، ودعم التنوع. اختر أسلوب القيادة حسب الموقف — القائد الخادم للفرق الرشيقة الناضجة.</span><span class="LE">Clear expectations, empowerment and delegation, representing the team's voice upward, supporting diversity. Match leadership style to situation — servant leadership for mature agile teams.</span></p></div>
+    <div class="mini"><b><span class="tasknum">4</span> <span class="LA" style="display:inline">إشراك أصحاب المصلحة</span><span class="LE">Engage Stakeholders</span></b>
+      <p><span class="LA" style="display:inline">حدّد وحلّل مبكرًا وباستمرار، وفصّل التواصل على مقاس كل فئة، وابنِ الثقة. المعارض المؤثر: اجتمع به لفهم مخاوفه وأشركه مبكرًا — لا تتجاهله ولا تصعّد فورًا.</span><span class="LE">Identify and analyze early and continuously, tailor communication per group, build trust. The influential resister: meet him, understand concerns, involve early — don't ignore or instantly escalate.</span></p></div>
+    <div class="mini"><b><span class="tasknum">5</span> <span class="LA" style="display:inline">مواءمة توقعات أصحاب المصلحة</span><span class="LE">Align Stakeholder Expectations</span></b>
+      <p><span class="LA" style="display:inline">صنّف، واستخرج التوقعات الصريحة والضمنية، ويسّر نقاشات المواءمة عند التعارض — وتشمل المهمة تنظيم فرص الإرشاد المهني Mentoring والتصرف حيالها.</span><span class="LE">Categorize, surface explicit and implicit expectations, facilitate alignment when they clash — the task explicitly includes organizing and acting on mentoring opportunities.</span></p></div>
+    <div class="mini"><b><span class="tasknum">6</span> <span class="LA" style="display:inline">إدارة توقعات أصحاب المصلحة</span><span class="LE">Manage Stakeholder Expectations</span></b>
+      <p><span class="LA" style="display:inline">توقعات العملاء الداخليين والخارجيين كائن حي: راقب الرضا دوريًا واستجب. المطابقة للمواصفات مع تراجع الرضا ⇒ راجع التوقعات المتغيرة بحوار وقنوات التغيير الرسمية.</span><span class="LE">Internal and external customer expectations evolve: monitor satisfaction and respond. Spec-compliant yet satisfaction falling ⇒ revisit shifted expectations via dialogue and formal change channels.</span></p></div>
+    <div class="mini"><b><span class="tasknum">7</span> <span class="LA" style="display:inline">ضمان نقل المعرفة</span><span class="LE">Help Ensure Knowledge Transfer</span></b>
+      <p><span class="LA" style="display:inline">حدد المعرفة الحرجة واجمعها وهيّئ بيئة لنقلها. المغادر الخبير: برمجة زوجية + جلسات مسجلة + توثيق القرارات الجوهرية + توزيع الملكية — لا وثيقة ضخمة في الأسبوع الأخير.</span><span class="LE">Identify critical knowledge, gather it, foster a transfer-friendly environment. A departing expert: pairing + recorded walkthroughs + decision documentation + spreading ownership — not one huge last-week document.</span></p></div>
+    <div class="mini"><b><span class="tasknum">8</span> <span class="LA" style="display:inline">تخطيط وإدارة التواصل</span><span class="LE">Plan & Manage Communication</span></b>
+      <p><span class="LA" style="display:inline">استراتيجية تواصل + شفافية + حلقة تغذية راجعة + تقارير على مقاس الراعي وأصحاب المصلحة. مصفوفة تقييم الإشراك SEAM تقارن الحالي C بالمطلوب D لتخطيط سد الفجوة.</span><span class="LE">A communication strategy + transparency + a feedback loop + reports tailored to sponsor and stakeholders. The SEAM matrix compares Current vs. Desired engagement to plan the gap.</span></p></div>
+  </div>
+  <a class="practice" href="exam.html?course=pmp"><span class="LA" style="display:inline">🎯 تدرب على سيناريوهات الأشخاص</span><span class="LE">🎯 Practice People scenarios</span></a>
+  </div>
+</div>
+</section>
+
+<section class="ch" id="process">
+  <div class="ch-head" onclick="toggleCh(this)"><div class="ic" style="background:linear-gradient(135deg,#1e8e4e,#2fb26b)">⚙️</div>
+    <div style="flex:1"><h2><span class="LA" style="display:inline">مجال العمليات — Process (41%)</span><span class="LE">Process Domain — 41%</span></h2>
+    <div class="tag">ECO 2026 • 10 <span class="LA" style="display:inline">مهام</span><span class="LE">tasks</span> ≈ 76 <span class="LA" style="display:inline">سؤالًا</span><span class="LE">questions</span></div></div><span class="chprog" data-chp="process">0/0</span><span class="chev">▼</span></div>
+<div class="ch-body"></div>
+  <div class="ch-intro">
+    <div class="LA" style="display:block">أكبر المجالات — التقنيات والأدوات عبر النهجين. لاحظ ملامح 2026: <b>القيمة</b> مهمة مستقلة، <b>الشؤون المالية</b> أوسع من التكلفة، وجمع وتحليل البيانات لقرارات مستنيرة (بما فيها أدوات الذكاء الاصطناعي بمراجعة بشرية) داخل التخطيط المتكامل.</div>
+    <div class="LE">The largest domain — techniques and tools across both approaches. Note 2026's flavor: <b>value delivery</b> is its own task, <b>finance</b> is broader than cost, and collecting/analyzing data for informed decisions (including AI tools under human review) sits inside integrated planning.</div>
+  </div>
+  <div class="card" data-topic="process-1"><button class="readbtn" data-rb="process-1" onclick="toggleRead(event,'process-1')"><span class="LA" style="display:inline">✓ أنهيت</span><span class="LE">✓ Done</span></button><div class="grid2">
+    <div class="mini"><b><span class="tasknum">1</span> <span class="LA" style="display:inline">الخطة المتكاملة وتخطيط التسليم</span><span class="LE">Integrated Plan & Delivery Planning</span></b><p><span class="LA" style="display:inline">قيّم الاحتياج والتعقيد، أوصِ بالنهج (تنبؤي/تكيفي/هجين)، وادمج الخطط الفرعية بفحص الاعتماديات والفجوات واستمرار قيمة الأعمال.</span><span class="LE">Assess needs and complexity, recommend the approach, and integrate subplans checking dependencies, gaps, and continued business value.</span></p></div>
+    <div class="mini"><b><span class="tasknum">2</span> <span class="LA" style="display:inline">النطاق</span><span class="LE">Scope</span></b><p><span class="LA" style="display:inline">تعريف واتفاق أصحاب المصلحة ثم التفكيك (WBS أو Backlog حسب النهج).</span><span class="LE">Define, obtain stakeholder agreement, then break down (WBS or backlog per approach).</span></p></div>
+    <div class="mini"><b><span class="tasknum">3</span> <span class="LA" style="display:inline">التسليم القائم على القيمة</span><span class="LE">Value-Based Delivery</span></b><p><span class="LA" style="display:inline">حدد مكونات القيمة، رتّب بها الأولويات، سلّم تزايديًا، وتحقق من نظام قياس المنافع — أقوى رافعة للتسريع بلا ميزانية إضافية: الأعلى قيمة أولًا.</span><span class="LE">Identify value components, prioritize by them, deliver incrementally, verify a benefits-tracking system — the strongest no-budget accelerator: highest value first.</span></p></div>
+    <div class="mini"><b><span class="tasknum">4</span> <span class="LA" style="display:inline">الموارد</span><span class="LE">Resources</span></b><p><span class="LA" style="display:inline">خطط وفق المتطلبات وحسّن التوفر — نزاع المورد المشترك يُحل بالمواءمة وقواعد تخصيص لا بالانحياز.</span><span class="LE">Plan per requirements and optimize availability — shared-resource clashes resolve via alignment and allocation rules, not favoritism.</span></p></div>
+    <div class="mini"><b><span class="tasknum">5</span> <span class="LA" style="display:inline">المشتريات</span><span class="LE">Procurement</span></b><p><span class="LA" style="display:inline">اختيار نوع العقد، استراتيجية التفاوض، إدارة الموردين والتحقق من أهداف الاتفاقية — راجع جدول العقود في الفصل الثالث.</span><span class="LE">Contract selection, negotiation strategy, supplier management, verifying agreement objectives — see the contracts table in Chapter 3.</span></p></div>
+    <div class="mini"><b><span class="tasknum">6</span> <span class="LA" style="display:inline">الشؤون المالية</span><span class="LE">Finance</span></b><p><span class="LA" style="display:inline">تحليل الاحتياجات، تكميم مخصصات المخاطر والطوارئ، تتبع الإنفاق، التقارير المالية، وإدارة الاحتياطيات — وكل حسابات EVM هنا.</span><span class="LE">Needs analysis, quantifying risk/contingency allocations, spend tracking, financial reporting, reserve management — all EVM math lives here.</span></p></div>
+    <div class="mini"><b><span class="tasknum">7</span> <span class="LA" style="display:inline">الجودة</span><span class="LE">Quality</span></b><p><span class="LA" style="display:inline">متطلبات وأدوات، امتثال تنظيمي، تكلفة الجودة والاستدامة، مراجعات مستمرة وتحسين — QA للعمليات وQC للمنتج.</span><span class="LE">Requirements and tools, regulatory compliance, CoQ and sustainability, ongoing reviews and improvement — QA for process, QC for product.</span></p></div>
+    <div class="mini"><b><span class="tasknum">8</span> <span class="LA" style="display:inline">الجدول الزمني</span><span class="LE">Schedule</span></b><p><span class="LA" style="display:inline">جدول على مقاس النهج (معالم/اعتماديات/نقاط قصة)، خط أساس، وتحليل الانحراف — CPM والضغط والسرعة هنا.</span><span class="LE">A schedule fit to the approach (milestones/dependencies/story points), baselining, variance analysis — CPM, compression, velocity live here.</span></p></div>
+    <div class="mini"><b><span class="tasknum">9</span> <span class="LA" style="display:inline">تقييم حالة المشروع</span><span class="LE">Evaluate Project Status</span></b><p><span class="LA" style="display:inline">مقاييس وقطع أثرية مكيّفة، تحديث مستمر، وإبلاغ الحالة — تجميع آلي بالذكاء الاصطناعي جائز مع تحقق بشري قبل النشر وبقاء المساءلة للإنسان.</span><span class="LE">Tailored metrics and artifacts, continual updates, status communication — AI aggregation is fine with human validation before publishing; accountability stays human.</span></p></div>
+    <div class="mini"><b><span class="tasknum">10</span> <span class="LA" style="display:inline">إغلاق المشروع</span><span class="LE">Project Closure</span></b><p><span class="LA" style="display:inline">قبول رسمي ← جاهزية الانتقال للعمليات (نقل معرفة + Hypercare) ← إنهاء المشتريات والماليات ← دروس نهائية ← تحرير الموارد والأرشفة. الإغلاق إلزامي حتى عند الإلغاء المبكر.</span><span class="LE">Formal acceptance → transition readiness (knowledge transfer + hypercare) → close procurement/financials → final lessons → release resources and archive. Mandatory even on early termination.</span></p></div>
+  </div>
+  <a class="practice" href="exam.html?course=pmp"><span class="LA" style="display:inline">🎯 تدرب على سيناريوهات العمليات</span><span class="LE">🎯 Practice Process scenarios</span></a>
+  </div>
+</div>
+</section>
+
+<section class="ch" id="be">
+  <div class="ch-head" onclick="toggleCh(this)"><div class="ic" style="background:linear-gradient(135deg,#c9a13b,#a07f24)">🌍</div>
+    <div style="flex:1"><h2><span class="LA" style="display:inline">مجال بيئة الأعمال — Business Environment (26%)</span><span class="LE">Business Environment Domain — 26%</span></h2>
+    <div class="tag">ECO 2026 • 8 <span class="LA" style="display:inline">مهام</span><span class="LE">tasks</span> ≈ 48 <span class="LA" style="display:inline">سؤالًا</span><span class="LE">questions</span></div></div><span class="chprog" data-chp="be">0/0</span><span class="chev">▼</span></div>
+<div class="ch-body"></div>
+  <div class="ch-intro">
+    <div class="LA" style="display:block"><b>أكبر مفاجآت ECO 2026:</b> قفز هذا المجال من 8% إلى 26%، وانتقلت إليه المخاطر وضبط التغيير والعوائق والتحسين المستمر — لم تعد «عمليات». من ذاكر على المخطط القديم سيفاجأ بثقل هذا المجال.</div>
+    <div class="LE"><b>ECO 2026's biggest surprise:</b> this domain jumped from 8% to 26%, absorbing risk, change control, impediments, and continuous improvement — they're no longer "Process." Anyone studying the old outline will be blindsided by its weight.</div>
+  </div>
+  <div class="card" data-topic="be-1"><button class="readbtn" data-rb="be-1" onclick="toggleRead(event,'be-1')"><span class="LA" style="display:inline">✓ أنهيت</span><span class="LE">✓ Done</span></button><div class="grid2">
+    <div class="mini"><b><span class="tasknum">1</span> <span class="LA" style="display:inline">حوكمة المشروع</span><span class="LE">Project Governance</span></b><p><span class="LA" style="display:inline">هيكل وقواعد وتقارير وأخلاقيات عبر أصول العمليات، مقاييس نجاح، <b>ومسارات وعتبات تصعيد</b> معلنة — قرارات في أدنى مستوى مؤهل، وما يتجاوز عتبة يصعد تلقائيًا.</span><span class="LE">Structure, rules, reporting, ethics via OPAs, success metrics, and <b>declared escalation paths and thresholds</b> — decisions at the lowest capable level; beyond a threshold, they rise automatically.</span></p></div>
+    <div class="mini"><b><span class="tasknum">2</span> <span class="LA" style="display:inline">الامتثال</span><span class="LE">Compliance</span></b><p><span class="LA" style="display:inline">أكّد المتطلبات (سلامة/صحة/استدامة/تنظيم)، صنّف الفئات، حدد التهديدات، حلّل عواقب الإخلال، وقِس مستوى الامتثال دوريًا بمصفوفة تتبع — لا فحصًا ختاميًا شكليًا. نظام جديد أثناء التنفيذ ⇒ حلّل الأثر وقدّم طلب تغيير.</span><span class="LE">Confirm requirements (safety/health/sustainability/regulatory), classify categories, identify threats, analyze noncompliance consequences, measure compliance periodically with traceability — not a token final check. A new regulation mid-flight ⇒ impact analysis then a change request.</span></p></div>
+    <div class="mini"><b><span class="tasknum">3</span> <span class="LA" style="display:inline">إدارة التغييرات والتحكم فيها</span><span class="LE">Manage & Control Changes</span></b><p><span class="LA" style="display:inline">نفّذ عملية ضبط التغيير، أبلغ حالة المقترحات، طبّق المعتمد، وحدّث الوثائق — تسلسل «قيّم الأثر أولًا ثم CCB» صار من أسئلة بيئة الأعمال.</span><span class="LE">Execute the change process, communicate proposal status, implement approvals, update documentation — the "assess impact first, then CCB" sequence is now a BE question.</span></p></div>
+    <div class="mini"><b><span class="tasknum">4</span> <span class="LA" style="display:inline">إزالة العوائق وإدارة المشكلات</span><span class="LE">Remove Impediments & Manage Issues</span></b><p><span class="LA" style="display:inline">قيّم الأثر، رتّب الأولوية، تدخّل، وأعد التقييم باستمرار — <b>وأدرك متى يتحول الخطر إلى مشكلة</b>: الخطر المحتمل إذا وقع صار Issue ينتقل لسجل المشكلات وتُفعَّل خطته.</span><span class="LE">Assess impact, prioritize, intervene, reassess continually — and <b>recognize when a risk becomes an issue</b>: once a potential risk materializes it's an Issue, moved to the issue log with its response activated.</span></p></div>
+    <div class="mini"><b><span class="tasknum">5</span> <span class="LA" style="display:inline">تخطيط المخاطر وإدارتها</span><span class="LE">Plan & Manage Risk</span></b><p><span class="LA" style="display:inline">تحديد وتحليل (نوعي ثم كمي) ومراقبة، سجل مخاطر حي يشمل الأمن السيبراني والاستدامة، وتنفيذ الاستجابات وإبلاغ الأثر — راجع جدول الاستجابات في الفصل الثالث.</span><span class="LE">Identify, analyze (qualitative then quantitative), monitor; a living register including IT security and sustainability risks; execute responses and communicate impact — see Chapter 3's response table.</span></p></div>
+    <div class="mini"><b><span class="tasknum">6</span> <span class="LA" style="display:inline">التحسين المستمر</span><span class="LE">Continuous Improvement</span></b><p><span class="LA" style="display:inline">وظّف الدروس المستفادة أثناء المشروع لا عند إغلاقه فقط، وحدّث أصول العمليات التنظيمية لتستفيد المشاريع القادمة — الأثر الرجعي الذي لا يغيّر شيئًا مجرد طقس.</span><span class="LE">Use lessons during the project, not only at closure, and update OPAs so future projects benefit — a retrospective that changes nothing is mere ritual.</span></p></div>
+    <div class="mini"><b><span class="tasknum">7</span> <span class="LA" style="display:inline">دعم التغيير التنظيمي</span><span class="LE">Support Organizational Change</span></b><p><span class="LA" style="display:inline">قيّم الثقافة وأثر التحولات المؤسسية (اندماج، تغيّر أولويات، فقدان رعاة) على المشروع وحدد الإجراءات — بادرة تأمين راعٍ جديد وإعادة تأكيد المواءمة قبل أن يتقرر المصير بغيابك. نجاح المخرجات = تبنّيها: تواصل وإشراك وتدريب ودعم بعد الإطلاق.</span><span class="LE">Assess culture and the impact of organizational shifts (mergers, priority changes, sponsor loss) and act — proactively secure new sponsorship and reconfirm alignment. Output success = adoption: communication, involvement, training, post-go-live support.</span></p></div>
+    <div class="mini"><b><span class="tasknum">8</span> <span class="LA" style="display:inline">تقييم تغيرات البيئة الخارجية</span><span class="LE">Evaluate External Environment Changes</span></b><p><span class="LA" style="display:inline">ارصد الأنظمة والتقنية والجيوسياسة والسوق باستمرار، وقيّم أثرها على النطاق/القائمة ورتّب الأولويات بناء عليها — منافس أطلق ميزة مغيّرة للسوق منتصف الإصدار ⇒ أعد ترتيب القائمة بالقيمة والمخاطر بشفافية، لا تجميد ولا تقليد أعمى.</span><span class="LE">Continuously survey regulation, technology, geopolitics, and market; assess scope/backlog impact and reprioritize — a competitor's game-changing mid-release feature ⇒ transparently reorder by value and risk; neither freeze nor blind copying.</span></p></div>
+  </div>
+  <a class="practice" href="exam.html?course=pmp"><span class="LA" style="display:inline">🎯 تدرب على سيناريوهات بيئة الأعمال</span><span class="LE">🎯 Practice Business Environment scenarios</span></a>
+  </div>
+</div>
+</section>
+
+<!-- ================================================================
+     معلومات الاختبار
+================================================================ -->
+<section class="ch" id="examinfo">
+  <div class="ch-head" onclick="toggleCh(this)"><div class="ic" style="background:linear-gradient(135deg,#c9a13b,#e2bf67)">🎓</div>
+    <div style="flex:1"><h2><span class="LA" style="display:inline">معلومات الاختبار ويوم الامتحان</span><span class="LE">Exam Information & Test Day</span></h2>
+    <div class="tag">ECO July 2026 — Exam Information</div></div><span class="chprog" data-chp="examinfo">0/0</span><span class="chev">▼</span></div>
+<div class="ch-body"></div>
+  <div class="card" data-topic="examinfo-1"><button class="readbtn" data-rb="examinfo-1" onclick="toggleRead(event,'examinfo-1')"><span class="LA" style="display:inline">✓ أنهيت</span><span class="LE">✓ Done</span></button>
+    <div class="grid2">
+      <div class="mini"><b><span class="LA" style="display:inline">البنية</span><span class="LE">Structure</span></b><p><span class="LA" style="display:inline"><b>185 سؤالًا في 240 دقيقة</b> — منها 175 مُسجَّلة و10 تجريبية غير محسوبة وموزعة عشوائيًا. استراحتان 5 دقائق (بعد قسم دراسة الحالة وعند منتصف الأسئلة المستقلة) — لا رجوع للقسم السابق بعد الاستراحة.</span><span class="LE"><b>185 questions in 240 minutes</b> — 175 scored plus 10 unscored pretest items placed randomly. Two 5-minute breaks (after the case-study section and mid-way through independent items) — no returning to a previous section after a break.</span></p></div>
+      <div class="mini"><b><span class="LA" style="display:inline">التوزيع</span><span class="LE">Distribution</span></b><p><span class="LA" style="display:inline">الأشخاص 33% • العمليات 41% • بيئة الأعمال 26%. ونحو 40% من الأسئلة تمثل النهج التنبؤي و60% تتوزع بين الرشيق والهجين — عبر المجالات كلها لا في مجال بعينه.</span><span class="LE">People 33% • Process 41% • Business Environment 26%. ~40% of items represent predictive and ~60% adaptive/hybrid — spread across all domains, not isolated to any.</span></p></div>
+      <div class="mini"><b><span class="LA" style="display:inline">أنماط الأسئلة</span><span class="LE">Question Types</span></b><p><span class="LA" style="display:inline">اختيار من متعدد • إجابات متعددة • دراسة حالة/سيناريو (جديد) • رسوم بيانية (جديد) • مطابقة وسحب وإفلات • مطابقة معززة على مخططات • نقر على الصورة • قوائم منسدلة — منصتنا تحاكيها جميعًا.</span><span class="LE">Multiple choice • multiple response • case/scenario (new) • graphic-based (new) • matching drag-and-drop • enhanced matching on charts • point-and-click • pull-down lists — our simulator covers them all.</span></p></div>
+      <div class="mini"><b><span class="LA" style="display:inline">استراتيجية الحل</span><span class="LE">Answering Strategy</span></b><p><span class="LA" style="display:inline">≈78 ثانية للسؤال. اقرأ السطر الأخير أولًا («ما أفضل/أول تصرف؟»)، استبعد المتطرف (تجاهُل، تصعيد فوري، رفض تلقائي)، وفضّل: قيّم/حلّل ← تواصل ← أشرك ← ثم صعّد. علّم ما يستهلكك وعُد له.</span><span class="LE">≈78 seconds per item. Read the final line first ("BEST/FIRST action?"), eliminate extremes (ignore, instant escalation, automatic refusal), and prefer: assess/analyze → communicate → involve → then escalate. Flag time-sinks and return.</span></p></div>
+    </div>
+    <div class="exam"><b class="t">🏁 <span class="LA" style="display:inline">خطة الأسبوع الأخير:</span><span class="LE">Final-Week Plan:</span></b>
+      <span class="LA" style="display:inline">محاكاة كاملة 185 سؤالًا بتوقيت حقيقي ← حلّل تقرير المجالات ← عالج الأضعف من فصول هذه المواد ← أعد محاكاة ثانية ← راجع «الملخص الذهبي» ليلة الاختبار. الاجتياز في منصتنا يقاس عند 70%+ مع «أعلى من المستهدف» في مجالين على الأقل.</span>
+      <span class="LE">One full 185-question timed simulation → analyze the domain report → remediate your weakest chapter here → run a second simulation → review the Golden Summary the night before. On our platform, target 70%+ with "Above Target" in at least two domains.</span>
+    </div>
+    <a class="practice" href="exam.html?course=pmp"><span class="LA" style="display:inline">🚀 ابدأ المحاكاة الكاملة الآن</span><span class="LE">🚀 Start the full simulation now</span></a>
+    <a class="practice" style="background:linear-gradient(135deg,#4B2E83,#6C4AB6);margin-inline-start:8px" href="summary.html"><span class="LA" style="display:inline">🏅 الملخص الذهبي ECO × PMBOK 8</span><span class="LE">🏅 Golden Summary ECO × PMBOK 8</span></a>
+  </div>
+</div>
+</section>
+
+<div class="foot">
+  <span class="LA" style="display:inline">إعداد وتصميم وبرمجة © د. محمد عطية — Al Saeed ETC — جميع الحقوق محفوظة<br>محتوى تعليمي أصلي موائم لبنية PMBOK®‎ Guide الإصدار الثامن وECO يوليو 2026 — PMI وPMP وPMBOK علامات مسجلة لمعهد إدارة المشاريع.</span>
+  <span class="LE">Prepared, designed & developed by Dr. Mohamed Attia — Al Saeed ETC — All rights reserved<br>Original educational content aligned to the structure of the PMBOK®‎ Guide 8th Edition and the July 2026 ECO — PMI, PMP and PMBOK are registered marks of the Project Management Institute.</span>
+</div>
+</div>
+
+<button class="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</button>
+
+<script>
+/* الوضع الضيف: صفحة ثابتة — لا نداءات API إطلاقًا */
+let LANG=localStorage.getItem('saeed_lang')||'ar';
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
+  document.body.classList.toggle('en',LANG==='en');
+  document.getElementById('langBtn').textContent=LANG==='ar'?'English':'العربية';
+  /* عناصر العرض المضمّن */
+  document.querySelectorAll('.LA').forEach(e=>{if(e.tagName==='SPAN'||e.tagName==='B'){e.style.display=LANG==='ar'?'inline':'none';}else{e.style.display=LANG==='ar'?'block':'none';}});
+  document.querySelectorAll('.LE').forEach(e=>{if(e.tagName==='SPAN'||e.tagName==='B'){e.style.display=LANG==='en'?'inline':'none';}else{e.style.display=LANG==='en'?'block':'none';}});
+}
+function toggleLang(){LANG=LANG==='ar'?'en':'ar';localStorage.setItem('saeed_lang',LANG);applyLang();refreshProgress();}
+
+/* ================= محرك LMS: الأكورديون + تتبع القراءة + التقرير ================= */
+const PKEY='saeed_study_progress';
+const CH_LABELS={
+ framework:{ar:'إطار العمل',en:'Framework'},agile:{ar:'الرشيق',en:'Agile'},
+ predictive:{ar:'التنبؤي',en:'Predictive'},hybrid:{ar:'المختلط',en:'Hybrid'},
+ people:{ar:'الأشخاص 33%',en:'People 33%'},process:{ar:'العمليات 41%',en:'Process 41%'},
+ be:{ar:'بيئة الأعمال 26%',en:'Business Env. 26%'},examinfo:{ar:'معلومات الاختبار',en:'Exam Info'}};
+function loadP(){try{return JSON.parse(localStorage.getItem(PKEY)||'{}');}catch(e){return {};}}
+function saveP(p){try{localStorage.setItem(PKEY,JSON.stringify(p));}catch(e){}}
+
+function toggleCh(head){
+  const sec=head.closest('section.ch');
+  sec.classList.toggle('open');
+  const body=sec.querySelector('.ch-body');
+  if(body)body.style.display=sec.classList.contains('open')?'block':'none';
+}
+function openChapter(id){
+  const sec=document.getElementById(id);
+  if(!sec)return;
+  if(!sec.classList.contains('open')){sec.classList.add('open');const b=sec.querySelector('.ch-body');if(b)b.style.display='block';}
+}
+/* روابط التنقل تفتح الفصل تلقائيًا */
+document.querySelectorAll('.secnav a').forEach(a=>a.addEventListener('click',()=>openChapter(a.getAttribute('href').slice(1))));
+if(location.hash)openChapter(location.hash.slice(1));
+
+function toggleRead(ev,tid){
+  ev.stopPropagation();
+  const p=loadP();
+  if(p[tid])delete p[tid];else p[tid]=Date.now();
+  saveP(p);refreshProgress();
+}
+function chapterOf(tid){return tid.split('-')[0];}
+function allTopics(){return [...document.querySelectorAll('[data-topic]')].map(e=>e.getAttribute('data-topic'));}
+
+function examStats(){
+  let hist=[];try{hist=JSON.parse(localStorage.getItem('saeed_guest_results')||'[]');}catch(e){}
+  const attempts=hist.length;
+  const solved=hist.reduce((a,x)=>a+(+x.total||0),0);
+  const avg=attempts?Math.round(hist.reduce((a,x)=>a+(+x.pct||0),0)/attempts):0;
+  const best=attempts?Math.max(...hist.map(x=>+x.pct||0)):0;
+  const last=attempts?String(hist[0].created).slice(0,10):null;
+  const fullSim=hist.some(x=>+x.ch===0);
+  return {attempts,solved,avg,best,last,fullSim};
+}
+
+try{localStorage.setItem('saeed_study_total',String(document.querySelectorAll('[data-topic]').length));}catch(e){}
+function refreshProgress(){
+  const p=loadP(),topics=allTopics();
+  const ar=LANG==='ar';
+  /* حالة الأزرار والبطاقات */
+  topics.forEach(tid=>{
+    const done=!!p[tid];
+    const btn=document.querySelector('[data-rb="'+tid+'"]');
+    const card=document.querySelector('[data-topic="'+tid+'"]');
+    if(btn){btn.classList.toggle('done',done);
+      btn.innerHTML=done?(ar?'✓ مقروء':'✓ Read'):(ar?'✓ أنهيت':'✓ Done');}
+    if(card)card.classList.toggle('readdone',done);
+  });
+  /* عدادات الفصول */
+  const per={};topics.forEach(t=>{const c=chapterOf(t);per[c]=per[c]||{t:0,d:0};per[c].t++;if(p[t])per[c].d++;});
+  document.querySelectorAll('[data-chp]').forEach(el=>{
+    const c=el.getAttribute('data-chp'),v=per[c]||{t:0,d:0};
+    el.textContent='📖 '+v.d+'/'+v.t;
+    el.classList.toggle('done',v.t>0&&v.d===v.t);
+  });
+  /* الشريط العلوي */
+  const total=topics.length,done=topics.filter(t=>p[t]).length;
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById('pbFill').style.width=pct+'%';
+  document.getElementById('pbTxt').textContent=(ar?'قرأت ':'Read ')+done+'/'+total+' — '+pct+'%';
+  renderReport(per,done,total,pct);
+}
+
+function renderReport(per,done,total,readPct){
+  const ar=LANG==='ar';
+  const ex=examStats();
+  /* خطوات مسار التعلم */
+  const steps=[
+    {n:1,t:ar?'ادرس المواد':'Study',on:done>0},
+    {n:2,t:ar?'تدرب بالفصول':'Practice',on:ex.attempts>0},
+    {n:3,t:ar?'محاكاة كاملة 185':'Full simulation',on:ex.fullSim},
+    {n:4,t:ar?'راجع نقاط ضعفك':'Review weaknesses',on:ex.attempts>=2}
+  ];
+  document.getElementById('lmsSteps').innerHTML=steps.map(s=>'<div class="step'+(s.on?' on':'')+'"><div class="n">'+(s.on?'✓':s.n)+'</div>'+s.t+'</div>').join('');
+  /* البطاقات الرقمية */
+  document.getElementById('repGrid').innerHTML=
+    '<div class="repbox"><div class="big">'+readPct+'%</div><div class="lbl2">'+(ar?'نسبة القراءة — '+done+' من '+total+' موضوعًا':'Reading — '+done+' of '+total+' topics')+'</div></div>'
+   +'<div class="repbox"><div class="big">'+ex.attempts+'</div><div class="lbl2">'+(ar?'محاولة اختبار'+(ex.last?' — آخرها '+ex.last:''):'exam attempts'+(ex.last?' — last '+ex.last:''))+'</div></div>'
+   +'<div class="repbox"><div class="big">'+ex.solved+'</div><div class="lbl2">'+(ar?'سؤالًا تم حله في المحاكاة':'questions answered in the simulator')+'</div></div>'
+   +'<div class="repbox"><div class="big" style="color:'+(ex.avg>=70?'var(--ok)':'var(--bad)')+'">'+(ex.attempts?ex.avg+'%':'—')+'</div><div class="lbl2">'+(ar?'متوسط النتائج (الأفضل '+(ex.attempts?ex.best+'%':'—')+')':'average score (best '+(ex.attempts?ex.best+'%':'—')+')')+'</div></div>';
+  /* أشرطة الفصول */
+  document.getElementById('chBars').innerHTML=Object.keys(CH_LABELS).map(c=>{
+    const v=per[c]||{t:0,d:0};const p2=v.t?Math.round(v.d/v.t*100):0;
+    return '<div class="chbar"><div class="l"><span>'+(ar?CH_LABELS[c].ar:CH_LABELS[c].en)+'</span><span>'+v.d+'/'+v.t+'</span></div><div class="t"><div class="f" style="width:'+p2+'%"></div></div></div>';
+  }).join('');
+  /* الجاهزية: 50% قراءة + 50% متوسط الاختبارات */
+  const ready=Math.round(readPct*0.5+(ex.attempts?ex.avg:0)*0.5);
+  const col=ready>=75?'#1e8e4e':ready>=50?'#c9a13b':'#b3261e';
+  const msg=ar
+    ?(ready>=75?'جاهزيتك ممتازة — ثبّت بمحاكاة كاملة ثانية وراجع الملخص الذهبي.':ready>=50?'تقدم جيد — أكمل قراءة الفصول الأضعف وكرر التدريب عليها.':'ابدأ رحلتك: افتح الفصل الأول وعلّم كل موضوع تنهيه، ثم تدرب عليه فورًا.')
+    :(ready>=75?'Excellent readiness — lock it in with a second full simulation and the Golden Summary.':ready>=50?'Good progress — finish the weaker chapters and re-practice them.':'Start your journey: open Chapter 1, mark each finished topic, then practice it right away.');
+  document.getElementById('readyBox').innerHTML=
+    '<div class="gauge" style="background:conic-gradient('+col+' '+(ready*3.6)+'deg,#e7edf3 0)"><span style="background:'+col+';border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center">'+ready+'%</span></div>'
+   +'<div style="flex:1;min-width:220px"><b style="color:var(--navy)">'+(ar?'مؤشر الجاهزية للاختبار':'Exam readiness index')+'</b><p style="font-size:12.5px;line-height:2;margin-top:4px">'+msg+'</p></div>'
+   +'<a class="practice" style="margin:0" href="exam.html?course=pmp">'+(ar?'🎯 تدرب الآن':'🎯 Practice now')+'</a>';
+}
+refreshProgress();refreshProgress();
+</script>
+<a style="position:fixed;bottom:20px;inset-inline-start:20px;width:54px;height:54px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;z-index:70;box-shadow:0 8px 24px rgba(37,211,102,.45);text-decoration:none" href="https://wa.me/966544375447" target="_blank" title="تواصل مع د. محمد عطية">💬</a>
+</body>
+</html>
